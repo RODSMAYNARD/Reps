@@ -187,6 +187,10 @@ Login Apple/Google/Facebook, verificação de telefone por SMS, Strava/Saúde, r
 - Apple/Google sign-in: código e contas prontos (2026-11-22), falta build novo + teste em aparelho + publicar o consentimento do Google
 - Política de privacidade: `PRIVACY_URL` = https://rodsappz4u-reps--web.expo.app/privacy (2026-11-22, a tela `/privacy` da versão web; usar essa URL na App Store Connect e no Play). Texto com login Apple/Google e dados de saúde (só no aparelho) publicado em 2026-11-22 (deploy web `n7s2r16cg2`, alias `web`). Mudou `privacy.tsx` = republicar a web
 
+## Várias conversas no mesmo checkout (2026-11-30)
+- Decisão: SEM worktree para tudo (quase toda tarefa mexe em `store.tsx`, `pt.ts`, `CLAUDE.md` = conflito em todo merge). Uma conversa mexe no código por vez; worktree só para tarefa grande em paralelo.
+- Trava real: hook `PreToolUse` (`.claude/settings.json` → `.claude/hooks/git-guard.js`) bloqueia `git add -A/./--all/-u/*`, `git commit -a`, `git stash`, `reset --hard`, `checkout .`, `restore .`, `clean -f`. Commitar só por caminho: `git add <arquivo>`.
+
 ## Regras do dono (builds)
 - NÃO disparar builds (Android/iOS) nem enviar ao TestFlight sem autorização expressa do Rodrigo na mensagem. Implementar, validar (`tsc`, lint) e commitar; perguntar antes de buildar.
 
