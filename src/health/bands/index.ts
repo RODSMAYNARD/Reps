@@ -3,15 +3,16 @@
  * Depende só de React Native (permissões Android) e, opcionalmente, de `react-native-ble-plx` (carregado com try/require).
  * Nada de telas, tema, Supabase ou i18n do app aqui dentro.
  */
+import { createBleManager } from './qc/bleClient';
+import { QcBandDriver, type HealthBandDriver } from './qc/driver';
+import type { DaySteps } from './types';
+
 export type { Battery, DaySteps, HeartRateSample, StepsInterval } from './types';
 export {
   BandError, QcBandDriver, isSupportedName,
   type BandDevice, type BleManagerLike, type HealthBandDriver, type QcDriverOptions,
 } from './qc/driver';
 export { bleAvailable, createBleManager, ensureBlePermissions } from './qc/bleClient';
-
-import { createBleManager } from './qc/bleClient';
-import { QcBandDriver, type HealthBandDriver } from './qc/driver';
 
 /** Cria o driver da pulseira QC (H59…) ou null se o Bluetooth nativo não existe (Expo Go, web, build sem o módulo). */
 export function createBandDriver(): HealthBandDriver | null {
@@ -20,6 +21,6 @@ export function createBandDriver(): HealthBandDriver | null {
 }
 
 /** Dia mais relevante para mostrar: o de hoje (AAAA-MM-DD local) ou o mais recente que a pulseira mandou. */
-export function pickDay(days: import('./types').DaySteps[], todayIso: string) {
+export function pickDay(days: DaySteps[], todayIso: string) {
   return days.find((d) => d.date === todayIso) ?? days[days.length - 1] ?? null;
 }

@@ -125,7 +125,7 @@ export default function BandScreen() {
 
   return (
     <Screen>
-      <Header title={tr('Band')} />
+      <Header title={tr('Fitness band')} />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
         {!supported && (
           <Card tone="warn">

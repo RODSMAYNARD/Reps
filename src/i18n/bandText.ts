@@ -2,7 +2,7 @@
 import { PT } from './pt';
 
 Object.assign(PT, {
-  'Band': 'Pulseira',
+  'Fitness band': 'Pulseira',
   'Your band': 'Sua pulseira',
   'Connected': 'Conectada',
   'Not connected': 'Desconectada',

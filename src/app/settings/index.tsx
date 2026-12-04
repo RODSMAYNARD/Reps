@@ -23,7 +23,7 @@ export default function Settings() {
         <ListRow icon="barbell-outline" label="Workout Settings" onPress={go('/settings/workout')} testID="open-workout-settings" />
         <ListRow icon="notifications-outline" label="Reminders" onPress={go('/settings/reminders')} testID="open-reminders" />
         <ListRow icon="heart-outline" label="Health" onPress={go('/health')} testID="open-health" />
-        <ListRow icon="watch-outline" label="Band" onPress={go('/health/band')} testID="open-band" />
+        <ListRow icon="watch-outline" label="Fitness band" onPress={go('/health/band')} testID="open-band" />
         <ListRow icon="chatbubbles-outline" label="Coach Reps" onPress={go('/settings/coach-ai')} testID="open-coach-ai" />
         <ListRow icon="moon-outline" label="Theme" onPress={go('/settings/theme')} />
         <ListRow icon="language-outline" label="Language" onPress={go('/settings/language')} />
