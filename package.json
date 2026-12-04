@@ -39,6 +39,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
+    "react-native-ble-plx": "^3.5.1",
     "react-native-body-highlighter": "^3.2.0",
     "react-native-health-connect": "^4.1.3",
     "react-native-nitro-modules": "^0.37.2",
@@ -62,7 +63,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "test:bands": "node --import ./src/health/bands/qc/__tests__/register.mjs --test src/health/bands/qc/__tests__/protocol.test.ts src/health/bands/qc/__tests__/parsers.test.ts src/health/bands/qc/__tests__/driver.test.ts src/health/bands/qc/__tests__/portable.test.ts"
   },
   "private": true
 }

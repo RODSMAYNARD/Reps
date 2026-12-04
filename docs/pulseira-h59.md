@@ -1,0 +1,44 @@
+# Pulseira H59_9302 no Rod's Health (Reps, depois ProteinWay)
+
+Data: 04/12/2026. **Nada disto foi testado na pulseira de verdade.** Só testes automáticos com a pulseira "de mentira" (mock) e com quadros reais gravados no log do seu celular.
+
+## O que ficou pronto
+- **Módulo portátil** `src/health/bands/` (sem nada do Reps): `index.ts` (API pública), `types.ts` (tipos normalizados `Battery`, `HeartRateSample`, `StepsInterval`, `DaySteps`) e `qc/` (protocolo, parsers, driver, ponte Bluetooth, testes). Um teste (`portable.test.ts`) falha se alguém importar algo de fora da pasta.
+- **Protocolo** (`src/health/bands/qc/protocol.ts`): monta e confere os pacotes de 16 bytes, UUIDs, e os 5 comandos confirmados (hora, bateria, passos, histórico de batimentos, medir batimentos). Os pacotes gerados são idênticos, byte a byte, aos do log.
+- **Leitura das respostas** (`parsers.ts`): bateria (68% = `03 44`), passos e distância por intervalo, batimentos (histórico e medição ao vivo, ex.: 75 bpm).
+- **Driver** (`driver.ts`): procura só pulseiras `H59_…`, conecta, liga as notificações, acerta o relógio, e usa uma fila (um comando por vez, com tempo limite). Usa a biblioteca Bluetooth injetada, por isso dá para testar sem Bluetooth. `bleClient.ts` liga isso à biblioteca real e pede as permissões do Android.
+- **Tela "Pulseira"** (só esta parte é do Reps: `src/components/BandScreen.tsx` + textos em `src/i18n/bandText.ts`; usa o módulo só pelo `index.ts`; rota `/health/band`, aberta em **Ajustes > Band**): cartão com nome, status, bateria, botões Sincronizar e Medir frequência cardíaca, resumo de passos/distância e aviso grande de que a pulseira só fala com **um app por vez** (QWatch PRO e Gadgetbridge precisam estar desconectados). Em português e inglês, com o tema do Reps. Não usa código do Gadgetbridge.
+- **Configuração:** dependência `react-native-ble-plx` no `package.json`, plugin no `app.json` (com `BLUETOOTH_SCAN` e `BLUETOOTH_CONNECT`). Precisa de **build de desenvolvimento**; não roda no Expo Go nem na web (a tela avisa).
+
+## O que foi testado
+`npm run test:bands` roda 21 testes (todos passam), sem Bluetooth:
+- todos os 788 quadros do log fecham o checksum; comandos iguais aos do log;
+- bateria 68%; dia 03/12 com 16 pacotes; batimento 75 bpm; histórico de FC com amostras plausíveis a cada 5 min;
+- driver com pulseira falsa: conexão, fila, tempo esgotado, quadro com defeito ignorado, desconexão, busca.
+Os quadros reais usados estão em `src/health/bands/qc/__tests__/fixtures/h59-notify.txt` (sem o endereço/MAC da pulseira).
+Checagem de tipos feita só nos 3 arquivos puros (sem erros). **Não rodei** `tsc` do projeto inteiro nem `expo lint`, porque esta pasta não tem `node_modules`; a tela `BandScreen.tsx` nunca foi desenhada.
+
+## Pontos que precisam da sua decisão ou atenção
+1. **Diferença nos passos:** o README da pesquisa dizia que os passos do dia somavam 2.995. No log, o dia 03/12 soma **4.132 passos / 2.848 m** (16 pacotes) e 04/12 (parcial) chegou a 3.019. Os campos estão decodificados de forma consistente, mas confira na pulseira real contra o QWatch/Gadgetbridge antes de confiar no número.
+2. **Calorias** vêm num campo cuja escala não está confirmada (parece centésimos de kcal). Marquei como experimental e a tela **não mostra**.
+3. **Parar a medição de FC:** o log só mostra o comando de iniciar; o de parar não aparece, então **não envio** nenhum comando desconhecido. A pulseira deve encerrar sozinha; vale observar no teste.
+4. **Lockfile:** adicionei `react-native-ble-plx` ao `package.json`, mas **não** atualizei o `package-lock.json`. Antes do build rode `npx expo install react-native-ble-plx` (ou `npm install`) e commite o lock.
+5. Sono, SpO2, estresse e VFC (serviço de dados grandes `de5bf728…`) **não** foram implementados: o formato ainda é inferido.
+6. Os dados lidos ainda não entram no módulo de saúde compartilhado (`rods-health`); a tela guarda só o último resumo no aparelho. Integrar exige mexer naquele repo (decisão sua).
+7. Para publicar na loja, ver a licença do protocolo QC (nota do README da pesquisa).
+
+## Como testar no celular (Android)
+1. Feche o QWatch PRO e o Gadgetbridge e desligue a conexão deles com a pulseira.
+2. Gere um build de desenvolvimento (precisa da sua autorização; não rodei nenhum) e abra o app.
+3. **Ajustes > Band > Search for band** (acorde a pulseira tocando na tela). Aceite as permissões de Bluetooth.
+4. Toque em **Connect**: deve aparecer "Connected" e a bateria (compare com o app original).
+5. **Sync**: compare passos/distância com o QWatch. **Measure heart rate**: mantenha a pulseira justa e espere até ~40 s.
+6. Se não conectar, é quase sempre outro app ainda conectado à pulseira.
+
+## Como copiar para outro app (ProteinWay)
+1. Copie a pasta `src/health/bands/` inteira (inclui testes e a fixture) para o mesmo caminho no outro app. Ela só depende de `react-native` e, opcionalmente, de `react-native-ble-plx`.
+2. No outro app: instale `react-native-ble-plx` (`npx expo install react-native-ble-plx`), adicione o plugin no `app.json` (veja o do Reps: `isBackgroundEnabled: false`, `neverForLocation: true`, texto do Bluetooth) e as permissões Android `BLUETOOTH_SCAN` e `BLUETOOTH_CONNECT`. Precisa de build de desenvolvimento.
+3. Use pela API pública: `import { createBandDriver, ensureBlePermissions, pickDay } from '.../health/bands'`. `createBandDriver()` devolve `null` onde não há Bluetooth nativo.
+4. Faça a tela do próprio app (use `src/components/BandScreen.tsx` do Reps como modelo; troque tema, textos e armazenamento). Não copie o `bandText.ts`: lá só tem as traduções do Reps.
+5. Para testar: copie o script `test:bands` do `package.json` (Node 22.18+ ou 24, sem Jest).
+6. Mantenha uma só cópia como fonte (hoje o Reps); depois pode virar o repo `rods-health` ou pacote próprio.

@@ -1313,6 +1313,7 @@ export const PT: Record<string, string> = {
   'Outside your range': 'Fora da sua faixa',
   'Compared with your average of the previous 14 days.': 'Comparado com a sua média dos 14 dias anteriores.',
   'avg': 'média',
+  'Band': 'Pulseira',
   'Health': 'Saúde',
   'No health data yet': 'Ainda sem dados de saúde',
   'All your health in one place': 'Toda a sua saúde em um só lugar',
