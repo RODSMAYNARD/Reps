@@ -1,0 +1,411 @@
+[
+ {
+  "id": "N001",
+  "n": "Barbell hip thrust",
+  "en": "barbell hip thrust",
+  "m": "Glutes",
+  "e": "Barbell",
+  "k": "weight_reps",
+  "t": "Glutes",
+  "s": [
+   "Hamstrings",
+   "Quadriceps",
+   "Adductors"
+  ],
+  "i": [
+   "Sit on the ground with your upper back resting against the edge of a bench and a barbell over your hips, padded if needed.",
+   "Plant your feet flat on the floor about shoulder-width apart, with your knees bent.",
+   "Hold the bar steady with both hands, tuck your chin slightly and brace your core.",
+   "Drive through your heels and lift your hips until your torso is parallel to the floor and your shins are vertical.",
+   "Squeeze your glutes hard at the top for a moment.",
+   "Lower your hips under control until they are just above the floor.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt": {
+   "n": "Elevação pélvica com barra",
+   "i": [
+    "Sente-se no chão com a parte superior das costas apoiada na borda de um banco e uma barra sobre os quadris, com proteção se necessário.",
+    "Apoie os pés totalmente no chão, afastados na largura dos ombros, com os joelhos flexionados.",
+    "Segure a barra com as duas mãos, incline levemente o queixo em direção ao peito e contraia o abdômen.",
+    "Empurre pelos calcanhares e eleve os quadris até o tronco ficar paralelo ao chão e as canelas na vertical.",
+    "Contraia os glúteos com força no topo por um momento.",
+    "Abaixe os quadris de forma controlada até ficarem logo acima do chão.",
+    "Repita pelo número de repetições desejado."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Keep your ribs down and avoid overarching your lower back at the top; the work should come from your glutes.",
+    "Keep your shins vertical at the top, so your feet are not too close or too far from your body.",
+    "Use a pad on the bar and brace it with your hands so it does not roll onto your hip bones."
+   ],
+   "pt": [
+    "Mantenha as costelas para baixo e evite arquear demais a lombar no topo; o trabalho deve vir dos glúteos.",
+    "Mantenha as canelas na vertical no topo, com os pés nem muito perto nem muito longe do corpo.",
+    "Use uma proteção na barra e segure-a com as mãos para que ela não role sobre os ossos do quadril."
+   ]
+  }
+ },
+ {
+  "id": "N002",
+  "n": "Dumbbell bulgarian split squat",
+  "en": "dumbbell bulgarian split squat",
+  "m": "Quads",
+  "e": "Dumbbell",
+  "k": "weight_reps",
+  "t": "Quadriceps",
+  "s": [
+   "Glutes",
+   "Hamstrings",
+   "Adductors",
+   "Calves"
+  ],
+  "i": [
+   "Stand about two feet in front of a bench, holding a dumbbell in each hand at your sides.",
+   "Place the top of one foot on the bench behind you, with your front foot flat on the floor.",
+   "Keeping your chest up and core engaged, bend your front knee and lower your body straight down.",
+   "Lower until your front thigh is about parallel to the floor, with your knee tracking over your toes.",
+   "Push through your front heel to return to the starting position.",
+   "Complete all repetitions, then switch legs and repeat."
+  ],
+  "pt": {
+   "n": "Agachamento búlgaro com halteres",
+   "i": [
+    "Fique em pé a cerca de dois pés de distância de um banco, segurando um halter em cada mão ao lado do corpo.",
+    "Apoie o peito do pé de uma perna no banco atrás de você, com o pé da frente totalmente apoiado no chão.",
+    "Mantendo o peito erguido e o core contraído, flexione o joelho da frente e desça o corpo na vertical.",
+    "Desça até a coxa da frente ficar aproximadamente paralela ao chão, com o joelho alinhado com os dedos dos pés.",
+    "Empurre pelo calcanhar da frente para voltar à posição inicial.",
+    "Complete todas as repetições, depois troque de perna e repita."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Step far enough forward so your front knee does not travel far past your toes and your torso can stay upright.",
+    "Keep your front knee tracking in line with your toes and do not let it collapse inward.",
+    "Start with light weight to find your balance before loading heavier."
+   ],
+   "pt": [
+    "Dê um passo grande o suficiente para que o joelho da frente não avance muito além dos dedos dos pés e o tronco fique ereto.",
+    "Mantenha o joelho da frente alinhado com os dedos dos pés e não deixe que ele caia para dentro.",
+    "Comece com pouca carga para encontrar o equilíbrio antes de aumentar o peso."
+   ]
+  }
+ },
+ {
+  "id": "N003",
+  "n": "Cable face pull",
+  "en": "cable face pull",
+  "m": "Shoulders",
+  "e": "Cable",
+  "k": "weight_reps",
+  "t": "Deltoids",
+  "s": [
+   "Traps",
+   "Upper back",
+   "Rotator cuff"
+  ],
+  "i": [
+   "Attach a rope handle to a cable pulley set at about face height or slightly above.",
+   "Grasp the rope with an overhand grip, thumbs toward you, and step back until your arms are extended and the cable is taut.",
+   "Stand with your feet shoulder-width apart, knees slightly bent and core braced.",
+   "Pull the rope toward your face, flaring your elbows out and high as you separate the ends of the rope.",
+   "Squeeze your shoulder blades together at the end of the movement.",
+   "Slowly extend your arms to return to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt": {
+   "n": "Face pull na polia com corda",
+   "i": [
+    "Prenda uma corda em uma polia ajustada na altura do rosto ou ligeiramente acima.",
+    "Segure a corda com pegada pronada, polegares voltados para você, e dê um passo para trás até os braços ficarem estendidos e o cabo tensionado.",
+    "Fique com os pés na largura dos ombros, joelhos levemente flexionados e abdômen contraído.",
+    "Puxe a corda em direção ao rosto, abrindo os cotovelos para fora e para cima enquanto separa as pontas da corda.",
+    "Contraia as escápulas uma contra a outra no final do movimento.",
+    "Estenda lentamente os braços para voltar à posição inicial.",
+    "Repita pelo número de repetições desejado."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Use a light weight and avoid leaning back or swinging to move the load.",
+    "Lead with your elbows high and keep them above your wrists so the rear delts and upper back do the work.",
+    "Keep your neck relaxed and do not shrug your shoulders toward your ears."
+   ],
+   "pt": [
+    "Use uma carga leve e evite se inclinar para trás ou balançar o corpo para mover o peso.",
+    "Conduza o movimento com os cotovelos altos, acima dos punhos, para que os deltoides posteriores e a parte superior das costas façam o trabalho.",
+    "Mantenha o pescoço relaxado e não encolha os ombros em direção às orelhas."
+   ]
+  }
+ },
+ {
+  "id": "N004",
+  "n": "Bird dog",
+  "en": "bird dog",
+  "m": "Back",
+  "e": "Body weight",
+  "k": "reps",
+  "t": "Spine",
+  "s": [
+   "Glutes",
+   "Abs",
+   "Deltoids",
+   "Hamstrings"
+  ],
+  "i": [
+   "Start on all fours with your hands under your shoulders and your knees under your hips.",
+   "Brace your core and keep your spine in a neutral position, with your gaze on the floor.",
+   "Extend your right arm forward and your left leg backward at the same time until both are in line with your torso.",
+   "Pause for a moment without letting your hips rotate or your lower back sag.",
+   "Slowly bring your arm and leg back to the starting position.",
+   "Repeat on the opposite side, alternating sides for the desired number of repetitions."
+  ],
+  "pt": {
+   "n": "Bird dog (quadrúpede alternado)",
+   "i": [
+    "Comece de quatro apoios, com as mãos embaixo dos ombros e os joelhos embaixo dos quadris.",
+    "Contraia o abdômen e mantenha a coluna em posição neutra, olhando para o chão.",
+    "Estenda o braço direito à frente e a perna esquerda para trás ao mesmo tempo, até ficarem alinhados com o tronco.",
+    "Pause por um momento sem deixar os quadris girarem nem a lombar ceder.",
+    "Traga lentamente o braço e a perna de volta à posição inicial.",
+    "Repita do lado oposto, alternando os lados pelo número de repetições desejado."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Move slowly and keep your hips level, as if a glass of water were balanced on your lower back.",
+    "Do not lift your leg higher than your hips, which would arch your lower back.",
+    "Push the floor away with your supporting hand to keep your shoulder stable."
+   ],
+   "pt": [
+    "Mova-se devagar e mantenha os quadris nivelados, como se houvesse um copo de água equilibrado na lombar.",
+    "Não eleve a perna acima da altura dos quadris, pois isso arqueia a lombar.",
+    "Empurre o chão com a mão de apoio para manter o ombro estável."
+   ]
+  }
+ },
+ {
+  "id": "N005",
+  "n": "Nordic hamstring curl",
+  "en": "nordic hamstring curl",
+  "m": "Hamstrings",
+  "e": "Body weight",
+  "k": "reps",
+  "t": "Hamstrings",
+  "s": [
+   "Calves",
+   "Glutes",
+   "Lower back"
+  ],
+  "i": [
+   "Kneel on a padded surface and anchor your heels firmly, either under a fixed bar or with a partner holding them.",
+   "Keep your body straight from your knees to your head, with your arms bent in front of your chest.",
+   "Brace your glutes and core, then slowly lean forward, using your hamstrings to resist the fall.",
+   "Lower as far as you can while keeping your hips extended and your back straight.",
+   "Catch yourself with your hands at the bottom, then push off the floor to help return.",
+   "Use your hamstrings to pull yourself back to the starting position and repeat."
+  ],
+  "pt": {
+   "n": "Flexão nórdica de posteriores",
+   "i": [
+    "Ajoelhe-se em uma superfície acolchoada e prenda os calcanhares firmemente, embaixo de uma barra fixa ou com um parceiro segurando.",
+    "Mantenha o corpo reto dos joelhos até a cabeça, com os braços flexionados na frente do peito.",
+    "Contraia os glúteos e o abdômen e incline-se lentamente para a frente, usando os posteriores de coxa para resistir à queda.",
+    "Desça o máximo que conseguir mantendo os quadris estendidos e as costas retas.",
+    "Amorteça a queda com as mãos embaixo e empurre o chão para ajudar na volta.",
+    "Use os posteriores de coxa para voltar à posição inicial e repita."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Do not bend at the hips; keep a straight line from knees to head throughout.",
+    "Start with a small range of motion or use a band for assistance if you are a beginner.",
+    "Progress gradually, as this exercise is very demanding and can cause muscle soreness."
+   ],
+   "pt": [
+    "Não flexione o quadril; mantenha uma linha reta dos joelhos à cabeça durante todo o movimento.",
+    "Se for iniciante, comece com uma amplitude menor ou use uma faixa elástica de assistência.",
+    "Progrida aos poucos, pois este exercício é muito intenso e pode causar bastante dor muscular."
+   ]
+  }
+ },
+ {
+  "id": "N006",
+  "n": "Plank",
+  "en": "plank",
+  "m": "Abs",
+  "e": "Body weight",
+  "k": "duration",
+  "t": "Abs",
+  "s": [
+   "Shoulders",
+   "Glutes",
+   "Lower back"
+  ],
+  "i": [
+   "Lie face down on the floor and place your forearms on the ground with your elbows directly under your shoulders.",
+   "Curl your toes under and lift your body off the floor so that only your forearms and toes support you.",
+   "Keep your body in a straight line from your head to your heels.",
+   "Brace your abs, squeeze your glutes and keep your neck neutral by looking at the floor.",
+   "Hold the position for the desired amount of time, breathing steadily.",
+   "Lower your knees to the floor to finish."
+  ],
+  "pt": {
+   "n": "Prancha",
+   "i": [
+    "Deite de bruços no chão e apoie os antebraços no solo, com os cotovelos diretamente abaixo dos ombros.",
+    "Apoie os dedos dos pés no chão e eleve o corpo de modo que apenas os antebraços e as pontas dos pés o sustentem.",
+    "Mantenha o corpo em linha reta da cabeça aos calcanhares.",
+    "Contraia o abdômen, aperte os glúteos e mantenha o pescoço neutro olhando para o chão.",
+    "Segure a posição pelo tempo desejado, respirando de forma constante.",
+    "Apoie os joelhos no chão para finalizar."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Do not let your hips sag or pike up; keep a straight line from head to heels.",
+    "Keep breathing and avoid holding your breath during the hold.",
+    "Stop the set when your form breaks down instead of pushing through with a sagging lower back."
+   ],
+   "pt": [
+    "Não deixe os quadris caírem nem subirem demais; mantenha uma linha reta da cabeça aos calcanhares.",
+    "Continue respirando e evite prender o ar durante a sustentação.",
+    "Encerre a série quando a postura começar a falhar, em vez de insistir com a lombar cedendo."
+   ]
+  }
+ },
+ {
+  "id": "N007",
+  "n": "Dumbbell floor press",
+  "en": "dumbbell floor press",
+  "m": "Chest",
+  "e": "Dumbbell",
+  "k": "weight_reps",
+  "t": "Pectorals",
+  "s": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "i": [
+   "Lie on your back on the floor with your knees bent and feet flat, holding a dumbbell in each hand.",
+   "Bring the dumbbells to chest level with your palms facing forward or toward each other.",
+   "Press the dumbbells up until your arms are fully extended over your chest.",
+   "Pause briefly at the top, squeezing your chest.",
+   "Slowly lower the dumbbells until your upper arms lightly touch the floor.",
+   "Pause for a moment without relaxing, then press up again and repeat."
+  ],
+  "pt": {
+   "n": "Supino no chão com halteres",
+   "i": [
+    "Deite-se de costas no chão com os joelhos flexionados e os pés apoiados, segurando um halter em cada mão.",
+    "Leve os halteres à altura do peito, com as palmas voltadas para a frente ou uma para a outra.",
+    "Empurre os halteres para cima até estender totalmente os braços sobre o peito.",
+    "Pause brevemente no topo, contraindo o peitoral.",
+    "Abaixe lentamente os halteres até a parte superior dos braços tocar de leve o chão.",
+    "Pause por um momento sem relaxar os músculos, depois empurre novamente e repita."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Do not bounce your arms off the floor; pause briefly at the bottom to keep the tension on your chest.",
+    "Keep your elbows at about a 45-degree angle from your torso rather than flared straight out.",
+    "Keep your wrists straight and stacked over your elbows."
+   ],
+   "pt": [
+    "Não quique os braços no chão; faça uma breve pausa embaixo para manter a tensão no peitoral.",
+    "Mantenha os cotovelos a cerca de 45 graus em relação ao tronco, sem abri-los totalmente para os lados.",
+    "Mantenha os punhos retos e alinhados sobre os cotovelos."
+   ]
+  }
+ },
+ {
+  "id": "N008",
+  "n": "Dumbbell overhead triceps extension",
+  "en": "dumbbell overhead triceps extension",
+  "m": "Triceps",
+  "e": "Dumbbell",
+  "k": "weight_reps",
+  "t": "Triceps",
+  "s": [
+   "Shoulders",
+   "Forearms"
+  ],
+  "i": [
+   "Stand or sit with your back straight, holding one dumbbell with both hands under the top plate.",
+   "Press the dumbbell overhead until your arms are fully extended, keeping your biceps close to your ears.",
+   "Keeping your upper arms still, bend your elbows to lower the dumbbell behind your head.",
+   "Lower until you feel a deep stretch in your triceps.",
+   "Extend your elbows to raise the dumbbell back to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt": {
+   "n": "Tríceps francês com halter",
+   "i": [
+    "Fique em pé ou sentado com as costas retas, segurando um halter com as duas mãos sob o disco superior.",
+    "Eleve o halter acima da cabeça até estender totalmente os braços, mantendo os bíceps próximos às orelhas.",
+    "Mantendo os braços parados, flexione os cotovelos para abaixar o halter atrás da cabeça.",
+    "Desça até sentir um alongamento profundo nos tríceps.",
+    "Estenda os cotovelos para levar o halter de volta à posição inicial.",
+    "Repita pelo número de repetições desejado."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Keep your elbows pointing forward and close to your head rather than flaring out.",
+    "Do not arch your lower back; brace your core and keep your ribs down.",
+    "Hold the dumbbell firmly with both hands and choose a weight you can control behind your head."
+   ],
+   "pt": [
+    "Mantenha os cotovelos apontando para a frente e próximos à cabeça, sem abri-los para os lados.",
+    "Não arqueie a lombar; contraia o abdômen e mantenha as costelas para baixo.",
+    "Segure o halter firmemente com as duas mãos e escolha uma carga que consiga controlar atrás da cabeça."
+   ]
+  }
+ },
+ {
+  "id": "N009",
+  "n": "Dumbbell reverse lunge",
+  "en": "dumbbell reverse lunge",
+  "m": "Quads",
+  "e": "Dumbbell",
+  "k": "weight_reps",
+  "t": "Quadriceps",
+  "s": [
+   "Glutes",
+   "Hamstrings",
+   "Calves"
+  ],
+  "i": [
+   "Stand tall with your feet hip-width apart, holding a dumbbell in each hand at your sides.",
+   "Brace your core and take a big step backward with one foot.",
+   "Lower your body by bending both knees until your front thigh is parallel to the floor and your back knee hovers just above it.",
+   "Keep your torso upright and your front heel planted.",
+   "Push through your front heel to drive back up and bring your rear foot back to the starting position.",
+   "Repeat on the other leg, alternating sides for the desired number of repetitions."
+  ],
+  "pt": {
+   "n": "Avanço reverso com halteres",
+   "i": [
+    "Fique em pé com os pés afastados na largura dos quadris, segurando um halter em cada mão ao lado do corpo.",
+    "Contraia o abdômen e dê um passo grande para trás com um dos pés.",
+    "Abaixe o corpo flexionando os dois joelhos até a coxa da frente ficar paralela ao chão e o joelho de trás pairar logo acima dele.",
+    "Mantenha o tronco ereto e o calcanhar da frente apoiado no chão.",
+    "Empurre pelo calcanhar da frente para subir e traga o pé de trás de volta à posição inicial.",
+    "Repita com a outra perna, alternando os lados pelo número de repetições desejado."
+   ]
+  },
+  "tips": {
+   "en": [
+    "Take a long enough step back so your front knee stays roughly over your ankle.",
+    "Do not let your front knee cave inward; keep it in line with your toes.",
+    "Avoid slamming your back knee on the floor; lower with control."
+   ],
+   "pt": [
+    "Dê um passo para trás longo o bastante para que o joelho da frente fique aproximadamente alinhado com o tornozelo.",
+    "Não deixe o joelho da frente cair para dentro; mantenha-o alinhado com os dedos dos pés.",
+    "Evite bater o joelho de trás no chão; desça de forma controlada."
+   ]
+  }
+ }
+]

@@ -1,6 +1,6 @@
 # Relatório Reps — Catálogo e Coach (04/12/2026)
 
-Tudo ficou na branch local `catalogo-coach-2026-12-04`, **sem commit, sem push, sem deploy e sem tocar no Supabase**. O catálogo original (`src/data/catalog.json`) não foi alterado; há backup em `data/proposals/backup/`.
+Tudo ficou na branch local `catalogo-coach-2026-12-04`. **Atualização (fim do dia):** a pedido do Rod, o prompt v2 foi publicado na função `coach` do Supabase (versão 6) e a web foi republicada; ver a seção "Adendo" no fim. O catálogo original (`src/data/catalog.json`) **não foi alterado**; há backup em `data/proposals/backup/`. Não houve push.
 
 ## Resumo em 5 linhas
 1. Revisei os **1.324 exercícios** com a IA (Sonnet 5.5): **985 (74%)** têm pelo menos um problema apontado, **2.204 apontamentos** no total.
@@ -131,4 +131,14 @@ As 8 respostas ruins viraram aceitáveis ou boas, e nenhuma resposta que era boa
 - `data/proposals/coach-questions.json`, `raw/coach/` (respostas + veredito, prompt atual), `raw/coach-v2/` (prompt v2), `coach-system-v2.txt`, `coach-system-v2-changelog.json`, `coach-exercise-names.json`
 - `scripts/ai/` — todos os scripts (reexecutáveis; pulam o que já foi feito)
 - `docs/api-usage-2026-12-04.md` — gasto de API
-- Nada disso foi commitado. O `git status` também mostra `.claude/launch.json` modificado, que não é meu.
+- O `git status` também mostra `.claude/launch.json` modificado, que não é meu (não entra nos commits).
+
+---
+
+## Adendo (04/12, depois do relatório)
+- **`resolveName` melhorado e commitado** (`src/lib/nameMatch.ts` + `src/lib/coach.ts`): acha o exercício por palavras em qualquer ordem, com sinônimos (smith machine, pec deck, leg curl machine...), sem trocar halter por barra. Dos 19 nomes distintos que falhavam, **15 passam a ser achados**; os 4 restantes não existem no catálogo.
+- **Prompt v2 publicado** na função `coach` (versão 6 no Supabase, `verify_jwt` ligado, mesmo código e segredos; só o texto do prompt mudou). O prompt agora ensina nomes "equipamento primeiro" (nomes achados: 85% contra 61%). O repositório e a função estão iguais.
+- **Prompt v3 (mais curto) testado e rejeitado:** só 9% menor e pior que o v2 (v2: 63 boas, 62 aceitáveis, 0 ruins; v3: 48 boas, 76 aceitáveis, 1 ruim). Ficou em `data/proposals/coach-system-v3.txt` só como registro.
+- **Exercícios que faltam:** 9 propostas prontas (nome, músculo, equipamento, passo a passo en/pt, dicas) em `data/proposals/catalog-new-exercises.json` (ids N001–N009). Não entraram no `catalog.json`.
+- **Continua dependendo do Rod:** trocar `catalog.json` por `catalog.fixed.json` (precisa de uma conferida por amostra) e incluir os 9 exercícios novos. Nada de build de loja foi disparado.
+- Gasto total de API: 977 chamadas, ≈ US$ 43 estimados (ver `docs/api-usage-2026-12-04.md`).
