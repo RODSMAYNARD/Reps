@@ -63,7 +63,13 @@ export type Goals = { steps: number; moveKcal: number; exerciseMin: number; slee
 export const DEFAULT_GOALS: Goals = { steps: 8000, moveKcal: 500, exerciseMin: 30, sleepMin: 480, floors: 10 };
 
 export type WorkoutHr = { avg: number; max: number; min: number; points: HrPoint[] };
-type Saved = { connected: boolean; writeWorkouts: boolean; sample: boolean; days: DayHealth[]; today: Intraday | null; syncedAt: number | null; goals: Goals };
+type Saved = { connected: boolean; writeWorkouts: boolean; sample: boolean; days: DayHealth[]; today: Intraday | null; syncedAt: number | null; goals: Goals; backfilledAt?: number | null };
+
+/** Histórico: 1ª leitura puxa 180 dias; depois só os últimos 30 e o resto acumula no aparelho (até 1 ano). */
+export const HISTORY_DAYS = 180;
+const RECENT_DAYS = 30;
+const KEEP_DAYS = 365;
+const STAGE_NIGHTS = 7;
 
 const KEY = 'reps:health:v1';
 const EMPTY: Saved = { connected: false, writeWorkouts: true, sample: false, days: [], today: null, syncedAt: null, goals: DEFAULT_GOALS };
@@ -129,14 +135,15 @@ async function hcStatus(): Promise<Status> {
 async function hcConnect(): Promise<boolean> {
   if (!HC || (await hcStatus()) !== 'ready') return false;
   const perms = [...HC_READ.map((recordType) => ({ accessType: 'read' as const, recordType })), { accessType: 'write' as const, recordType: 'ExerciseSession' as const }];
-  const granted = await HC.requestPermission(perms);
-  return granted.some((p) => p.accessType === 'read');
+  // Sem "ReadHealthDataHistory" o Health Connect só entrega 30 dias antes da 1ª permissão; negar não impede o resto.
+  const granted = await HC.requestPermission([...perms, { accessType: 'read', recordType: 'ReadHealthDataHistory' }] as any);
+  return granted.some((p: any) => p.accessType === 'read' && p.recordType !== 'ReadHealthDataHistory');
 }
 
 async function hcRead(type: HcType, start: Date, end: Date): Promise<any[]> {
   const out: any[] = [];
   let pageToken: string | undefined;
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 100; i++) {
     const r: any = await HC!.readRecords(type as any, { timeRangeFilter: { operator: 'between', startTime: start.toISOString(), endTime: end.toISOString() }, pageToken });
     out.push(...r.records);
     pageToken = r.pageToken;
@@ -157,12 +164,14 @@ async function hcFetch(start: Date, end: Date): Promise<{ days: DayHealth[]; tod
   const map = new Map<string, DayHealth>();
   const day = (k: string) => { let d = map.get(k); if (!d) { d = { date: k }; map.set(k, d); } return d; };
   const safe = <T,>(p: Promise<T>, dflt: T) => p.catch(() => dflt); // permissão negada para um tipo não derruba os outros
-  const recentNights = new Date(end.getTime() - 7 * 86400000);
+  const recentNights = new Date(end.getTime() - STAGE_NIGHTS * 86400000);
+  // Batimentos brutos são pesados: só os últimos 30 dias (o resto do histórico vem sem média/mín/máx de FC do dia).
+  const hrStart = new Date(Math.max(start.getTime(), end.getTime() - RECENT_DAYS * 86400000));
   const [sleep, rest, hrv, spo2, resp, vo2, weight, fat, hr, steps, active, total, dist, floors, exer] = await Promise.all([
     safe(hcRead('SleepSession', start, end), []), safe(hcRead('RestingHeartRate', start, end), []),
     safe(hcRead('HeartRateVariabilityRmssd', start, end), []), safe(hcRead('OxygenSaturation', start, end), []),
     safe(hcRead('RespiratoryRate', start, end), []), safe(hcRead('Vo2Max', start, end), []),
-    safe(hcRead('Weight', start, end), []), safe(hcRead('BodyFat', start, end), []), safe(hcRead('HeartRate', start, end), []),
+    safe(hcRead('Weight', start, end), []), safe(hcRead('BodyFat', start, end), []), safe(hcRead('HeartRate', hrStart, end), []),
     safe(hcDaily('Steps', start, end), []), safe(hcDaily('ActiveCaloriesBurned', start, end), []), safe(hcDaily('TotalCaloriesBurned', start, end), []),
     safe(hcDaily('Distance', start, end), []), safe(hcDaily('FloorsClimbed', start, end), []), safe(hcDaily('ExerciseSession', start, end), []),
   ]);
@@ -258,7 +267,7 @@ async function hkFetch(start: Date, end: Date): Promise<{ days: DayHealth[]; tod
   ]);
 
   // Sono: várias fontes (relógio + celular) repetem a mesma noite → fica a fonte com mais minutos dormindo por noite.
-  const recentNights = new Date(end.getTime() - 7 * 86400000);
+  const recentNights = new Date(end.getTime() - STAGE_NIGHTS * 86400000);
   const perNight = new Map<string, Map<string, SleepSeg[]>>();
   for (const s of sleep as any[]) {
     const st = HK_STAGE[s.value as number];
@@ -379,7 +388,7 @@ export async function connect(): Promise<boolean> {
   } catch { return false; }
 }
 
-export function disconnect() { set({ connected: false, days: [], today: null, syncedAt: null }); }
+export function disconnect() { set({ connected: false, days: [], today: null, syncedAt: null, backfilledAt: null }); }
 export function setWriteWorkouts(v: boolean) { set({ writeWorkouts: v }); }
 export function setSample(v: boolean) { set({ sample: v }); }
 export function setGoals(g: Partial<Goals>) { set({ goals: { ...state.goals, ...g } }); }
@@ -395,17 +404,43 @@ export function installHealthConnect() {
 }
 
 let syncing: Promise<void> | null = null;
-/** Lê os últimos `days` dias (padrão 30) e guarda no aparelho. Uma sincronização por vez. */
-export function sync(days = 30): Promise<void> {
+/** Junta o que já estava guardado com a leitura nova: dia novo ganha por campo, dia fora da janela fica. */
+function mergeDays(old: DayHealth[], fresh: DayHealth[], end: Date): DayHealth[] {
+  const map = new Map<string, DayHealth>();
+  old.forEach((d) => map.set(d.date, d));
+  fresh.forEach((d) => map.set(d.date, { ...(map.get(d.date) ?? {}), ...d }));
+  const stageFrom = dayKey(new Date(end.getTime() - STAGE_NIGHTS * 86400000));
+  const keepFrom = dayKey(new Date(end.getTime() - KEEP_DAYS * 86400000));
+  return [...map.values()]
+    .filter((d) => d.date >= keepFrom)
+    .map((d) => (d.stages && d.date < stageFrom ? { ...d, stages: undefined } : d)) // estágios (pesados) só das últimas noites
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+async function fetchRange(days: number, end: Date) {
+  const start = new Date(end); start.setDate(start.getDate() - days); start.setHours(0, 0, 0, 0);
+  return PROVIDER === 'apple' ? hkFetch(start, end) : hcFetch(start, end);
+}
+
+/**
+ * Sincroniza e ACUMULA no aparelho. Sem `days`: a 1ª vez lê 180 dias (histórico), as seguintes só 30 (os dias
+ * mais antigos já estão guardados). Uma sincronização por vez.
+ */
+export function sync(days?: number): Promise<void> {
   if (!state.connected) return Promise.resolve();
   if (syncing) return syncing;
   syncing = (async () => {
     try {
       if ((await getStatus()) !== 'ready') return;
       const end = new Date();
-      const start = new Date(end); start.setDate(start.getDate() - days); start.setHours(0, 0, 0, 0);
-      const r = PROVIDER === 'apple' ? await hkFetch(start, end) : await hcFetch(start, end);
-      set({ days: r.days.sort((a, b) => a.date.localeCompare(b.date)), today: r.today, syncedAt: Date.now() });
+      let want = days ?? (state.backfilledAt ? RECENT_DAYS : HISTORY_DAYS);
+      let r = await fetchRange(want, end);
+      // Android sem a permissão de histórico pode recusar o período longo: tenta de novo só com os últimos 30 dias.
+      if (!r.days.length && want > RECENT_DAYS) { want = RECENT_DAYS; r = await fetchRange(want, end); }
+      set({
+        days: mergeDays(state.days, r.days, end), today: r.today, syncedAt: Date.now(),
+        backfilledAt: want >= HISTORY_DAYS && r.days.length ? Date.now() : state.backfilledAt ?? null,
+      });
     } catch {} finally { syncing = null; }
   })();
   return syncing;
