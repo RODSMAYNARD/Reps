@@ -1,0 +1,220 @@
+{
+ "groups": [
+  {
+   "ids": [
+    "0409",
+    "0727"
+   ],
+   "is_duplicate": false,
+   "reason": "Um é feito com o antepé elevado em um degrau (maior amplitude), o outro é feito no chão, então a execução e a amplitude diferem.",
+   "suggested_pt_names": [
+    {
+     "id": "0409",
+     "pt_name": "Elevação de panturrilha unilateral com halter no degrau"
+    },
+    {
+     "id": "0727",
+     "pt_name": "Elevação de panturrilha unilateral com halter no chão"
+    }
+   ]
+  },
+  {
+   "ids": [
+    "0422",
+    "1680"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesma rosca unilateral em pé com halter apoiada no banco inclinado, apenas com grafia diferente.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "3220",
+    "3223"
+   ],
+   "is_duplicate": false,
+   "reason": "O polichinelo é um movimento rítmico de abrir e fechar pernas e braços, enquanto o salto estrela parte de um agachamento e é um salto explosivo com abertura em estrela.",
+   "suggested_pt_names": [
+    {
+     "id": "3220",
+     "pt_name": "Polichinelo com agachamento"
+    },
+    {
+     "id": "3223",
+     "pt_name": "Salto estrela explosivo"
+    }
+   ]
+  },
+  {
+   "ids": [
+    "0048",
+    "1257"
+   ],
+   "is_duplicate": true,
+   "reason": "Ambos são o supino inclinado com barra e pegada supinada; só muda o músculo principal indicado.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0088",
+    "1371"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesmo exercício de panturrilha sentado com barra, com descrição idêntica e sufixo (2).",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "2799",
+    "2800"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesma elevação alternada de perna sentado com barra, só há uma versão duplicada marcada com (2).",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0161",
+    "0162"
+   ],
+   "is_duplicate": true,
+   "reason": "Forward raise e front raise na polia são o mesmo movimento de elevação frontal.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0674",
+    "1326"
+   ],
+   "is_duplicate": true,
+   "reason": "Barra fixa com pegada supinada e chin-up são o mesmo exercício.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0277",
+    "0282"
+   ],
+   "is_duplicate": false,
+   "reason": "O crunch declinado é uma flexão curta do tronco, enquanto o sit-up declinado sobe o tronco por toda a amplitude.",
+   "suggested_pt_names": [
+    {
+     "id": "0277",
+     "pt_name": "Abdominal crunch no banco declinado"
+    },
+    {
+     "id": "0282",
+     "pt_name": "Abdominal completo (sit-up) no banco declinado"
+    }
+   ]
+  },
+  {
+   "ids": [
+    "0296",
+    "1731"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesmo supino de pegada fechada com halteres, com descrição idêntica e grafia diferente.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0310",
+    "0834"
+   ],
+   "is_duplicate": true,
+   "reason": "Ambos são elevação frontal com halteres, com instruções idênticas.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0316",
+    "0319"
+   ],
+   "is_duplicate": true,
+   "reason": "Breeding é uma tradução ruim de fly; ambos são crucifixo inclinado com halteres.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "1281",
+    "1289"
+   ],
+   "is_duplicate": true,
+   "reason": "Ambos são supino inclinado unilateral com halter, apenas com nome escrito de forma diferente.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0454",
+    "1628"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesma rosca spider com barra W, com instruções idênticas e sufixo (2).",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "3201",
+    "3202"
+   ],
+   "is_duplicate": true,
+   "reason": "Quarter e half sit-up têm instruções idênticas e correspondem ao mesmo abdominal parcial.",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0576",
+    "0577"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesmo supino na máquina (lever chest press), com instruções idênticas e sufixo (2).",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0655",
+    "0656"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesma flexão de braço com as mãos na bola suíça, com sufixo (2).",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "0697",
+    "1766"
+   ],
+   "is_duplicate": false,
+   "reason": "Um é feito deitado de costas no solo e o outro de bruços na máquina flexora, sendo execuções diferentes.",
+   "suggested_pt_names": [
+    {
+     "id": "0697",
+     "pt_name": "Flexão inversa de pernas autoassistida no solo"
+    },
+    {
+     "id": "1766",
+     "pt_name": "Mesa flexora autoassistida na máquina"
+    }
+   ]
+  },
+  {
+   "ids": [
+    "0763",
+    "1394"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesma elevação de panturrilha reversa no Smith, com instruções idênticas e sufixo (2).",
+   "suggested_pt_names": []
+  },
+  {
+   "ids": [
+    "2801",
+    "2802"
+   ],
+   "is_duplicate": true,
+   "reason": "Mesma elevação de pernas com torção, a segunda é apenas uma versão repetida marcada com (2).",
+   "suggested_pt_names": []
+  }
+ ]
+}
