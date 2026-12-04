@@ -1,0 +1,1818 @@
+[
+ {
+  "id": "0002",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Abs is an acceptable target for a side bend, and Obliques is already listed as a secondary muscle. Changing the target would be a style choice, not a fix for a clear error.",
+  "name": "45° side bend"
+ },
+ {
+  "id": "0010",
+  "field": "e",
+  "outcome": "apply_modified",
+  "final_text": "Body weight",
+  "why": "The steps describe hanging from a pull-up bar, so Machine is wrong. Body weight is the standard label for a hanging knee raise and is more precise than Other.",
+  "name": "Assisted hanging knee raise with throw down"
+ },
+ {
+  "id": "0011",
+  "field": "e",
+  "outcome": "apply_modified",
+  "final_text": "Body weight",
+  "why": "The steps describe hanging from a pull-up bar, not a machine. Body weight describes the movement best.",
+  "name": "Assisted hanging knee raise"
+ },
+ {
+  "id": "0013",
+  "field": "e",
+  "outcome": "apply_modified",
+  "final_text": "Body weight",
+  "why": "This is a floor leg raise with no machine, so Body weight is the correct equipment label.",
+  "name": "Assisted lying leg raise with throw down"
+ },
+ {
+  "id": "0016",
+  "field": "e",
+  "outcome": "apply_modified",
+  "final_text": "Body weight",
+  "why": "No machine is used. The band is only an optional alternative to a partner, so Body weight is the safest accurate label.",
+  "name": "Assisted prone hamstring"
+ },
+ {
+  "id": "0016",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The legs stay straight, so this is not a knee curl. 'Flexão de joelhos' would misdescribe the exercise, and the current name is acceptable.",
+  "name": "Assisted prone hamstring"
+ },
+ {
+  "id": "0029",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No concrete fix was proposed. Swapping Glutes into the secondary list only makes sense if the target is changed too, and the target is not under review here. Changing the secondary list alone would leave Glutes as both target and secondary.",
+  "name": "Barbell clean-grip front squat"
+ },
+ {
+  "id": "0035",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is awkward but it is an established catalog name and matches the steps (lower to the forehead, then press). Renaming it is a style preference.",
+  "name": "Barbell decline close grip to skull press"
+ },
+ {
+  "id": "0041",
+  "field": "s",
+  "outcome": "custom",
+  "final_text": "Chest, Trapezius",
+  "why": "Biceps and triceps are wrong for a straight-arm front raise, while the upper chest and traps do assist. The list must be clean with no parenthetical, using the catalog's existing naming (Chest is already used as a secondary elsewhere).",
+  "name": "Barbell front raise"
+ },
+ {
+  "id": "0060",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Extensão de tríceps testa com barra' is natural and clear Brazilian Portuguese. Shortening it to 'Tríceps testa' is a matter of taste.",
+  "name": "Barbell lying triceps extension skull crusher"
+ },
+ {
+  "id": "0077",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Lunges are conventionally grouped under Quads, and a Quads group with a Glutes target is defensible rather than clearly wrong.",
+  "name": "Barbell rear lunge v. 2"
+ },
+ {
+  "id": "0078",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Quads is an acceptable app group for a lunge. The target already shows the glute emphasis, so changing the group is not a clear correction.",
+  "name": "Barbell rear lunge"
+ },
+ {
+  "id": "0085",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The RDL heavily loads both glutes and hamstrings. Glutes as target matches the app group Glutes, and Hamstrings is already listed as secondary, so this is not clearly wrong.",
+  "name": "Barbell romanian deadlift"
+ },
+ {
+  "id": "0089",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "A two-handed barbell concentration curl with arms braced on the thighs is a real variation. Renaming would drop its defining feature.",
+  "name": "Barbell seated close-grip concentration curl"
+ },
+ {
+  "id": "0089",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The Portuguese name matches the English name and the exercise. 'Rosca direta' would misdescribe it.",
+  "name": "Barbell seated close-grip concentration curl"
+ },
+ {
+  "id": "0108",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The wording is slightly awkward but not wrong. Removing 'leg' risks making it look like a duplicate of the standard standing calf raise entry.",
+  "name": "Barbell standing leg calf raise"
+ },
+ {
+  "id": "0110",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Biceps is a defensible group for a reverse curl, and the change is a judgment call. The grip mismatch in the steps is a separate issue this proposal does not cover.",
+  "name": "Barbell standing reverse grip curl"
+ },
+ {
+  "id": "0124",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "In Brazilian gyms, 'agachamento sumô com barra' commonly refers to a wide-stance barbell squat, so the current name is acceptable.",
+  "name": "Barbell wide squat"
+ },
+ {
+  "id": "0125",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No replacement was proposed, and loose secondary tags are not a clear error.",
+  "name": "Barbell wrist curl v. 2"
+ },
+ {
+  "id": "0126",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No replacement was proposed, and loose secondary tags are not a clear error.",
+  "name": "Barbell wrist curl"
+ },
+ {
+  "id": "0138",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Bottoms-up' is a recognized ab exercise name and is not wrong. Renaming it is a style preference.",
+  "name": "Bottoms-up"
+ },
+ {
+  "id": "0138",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The current name already includes a Portuguese descriptor that matches the movement.",
+  "name": "Bottoms-up"
+ },
+ {
+  "id": "0151",
+  "field": "n",
+  "outcome": "apply_original",
+  "final_text": "Cable standing chest press",
+  "why": "The steps describe a standing press with no bench, so 'bench press' is wrong. Both reviewers agree on this name. The pt_n 'Supino na polia' should also be flagged for review separately.",
+  "name": "Cable bench press"
+ },
+ {
+  "id": "0155",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is vague but not wrong and still recognizable as a cable crossover. Renaming it is a style change, not a clear error fix.",
+  "name": "Cable cross-over variation"
+ },
+ {
+  "id": "0155",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name stays consistent with the kept English name and is not incorrect.",
+  "name": "Cable cross-over variation"
+ },
+ {
+  "id": "0161",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No concrete replacement was proposed. Triceps and forearms work isometrically in a straight-arm raise, so the tag is defensible.",
+  "name": "Cable forward raise"
+ },
+ {
+  "id": "0162",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This is the same reasoning as 0161: the tag is defensible and no concrete fix was given.",
+  "name": "Cable front raise"
+ },
+ {
+  "id": "0173",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Incline' can refer to the torso lean, so the name is a legitimate variant label. Renaming it risks colliding with the existing overhead extension entry.",
+  "name": "Cable incline triceps extension"
+ },
+ {
+  "id": "0173",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name mirrors the kept English name.",
+  "name": "Cable incline triceps extension"
+ },
+ {
+  "id": "0192",
+  "field": "s",
+  "outcome": "apply_modified",
+  "final_text": "Traps",
+  "why": "Triceps do not meaningfully assist a lateral raise, and Traps is a valid synergist. Removing Triceps is a clear, minimal fix.",
+  "name": "Cable one arm lateral raise"
+ },
+ {
+  "id": "0193",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Remada unilateral na polia alta (de joelhos)",
+  "why": "'Remada alta' means upright row in pt-BR. Putting 'alta' on the pulley removes that ambiguity and drops the awkward literal phrase.",
+  "name": "Cable one arm straight back high row (kneeling)"
+ },
+ {
+  "id": "0204",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Renaming it a kickback is speculative and could duplicate an existing entry.",
+  "name": "Cable rear drive"
+ },
+ {
+  "id": "0206",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The steps describe a supinated curl that loads the biceps. Reclassifying m would contradict them; the grip issue belongs in the steps.",
+  "name": "Cable reverse curl"
+ },
+ {
+  "id": "0208",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Remada sentada na polia alta com pegada supinada (costas retas)",
+  "why": "This fixes the misleading 'remada alta' (upright row) while keeping the original qualifier.",
+  "name": "Cable reverse-grip straight back seated high row"
+ },
+ {
+  "id": "0209",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The steps describe an underhand curl that loads the biceps, so the reclassification is not a clear error fix.",
+  "name": "Cable reverse preacher curl"
+ },
+ {
+  "id": "0213",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Remada sentada na polia alta com barra V",
+  "why": "In pt-BR, 'remada alta' means upright row, so the current name is misleading. The modified text removes that confusion and keeps 'polia alta' to preserve the 'high' of the English name.",
+  "name": "Cable seated high row (v-bar)"
+ },
+ {
+  "id": "0215",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The current name is understandable and accurate. 'Crucifixo inverso' is already used for the reverse fly (0225), so renaming would blur the two exercises.",
+  "name": "Cable seated rear lateral raise"
+ },
+ {
+  "id": "0224",
+  "field": "s",
+  "outcome": "custom",
+  "final_text": "Brachioradialis",
+  "why": "Biceps and brachialis do not assist wrist extension, so the list is clearly wrong. Neither reviewer supplied usable text, so this replaces them with the brachioradialis, the main assisting muscle.",
+  "name": "Cable standing back wrist curl"
+ },
+ {
+  "id": "0228",
+  "field": "s",
+  "outcome": "custom",
+  "final_text": "Hamstrings, Lower back",
+  "why": "Quadriceps do not assist hip extension, so the list is clearly wrong. Hamstrings stay and lower back is added; neither reviewer supplied usable text.",
+  "name": "Cable standing hip extension"
+ },
+ {
+  "id": "0253",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Plural versus singular is a style issue. The name is clear and not wrong.",
+  "name": "Chin-ups (narrow parallel grip)"
+ },
+ {
+  "id": "0257",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is awkward but understandable, and a rename is not clearly required.",
+  "name": "Circles knee stretch"
+ },
+ {
+  "id": "0257",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is kept, so the Portuguese name should stay in sync with it.",
+  "name": "Circles knee stretch"
+ },
+ {
+  "id": "0257",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The drill is done on the balls of the feet with heels raised, so the Calves classification is defensible.",
+  "name": "Circles knee stretch"
+ },
+ {
+  "id": "0287",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Removing 'v. 2' would duplicate the existing Arnold press entry. The suffix marks a distinct catalog variant.",
+  "name": "Dumbbell arnold press v. 2"
+ },
+ {
+  "id": "0291",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes are a legitimate primary mover in a bench squat. Changing the target would duplicate Quadriceps, which is already in the secondary list.",
+  "name": "Dumbbell bench squat"
+ },
+ {
+  "id": "0295",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The clean is a full-body lift, so both Quads and Glutes are defensible groupings. The change is not clearly needed.",
+  "name": "Dumbbell clean"
+ },
+ {
+  "id": "0305",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The setup is already corrected in the steps. Renaming only the English name would leave the Portuguese name out of sync.",
+  "name": "Dumbbell decline shrug"
+ },
+ {
+  "id": "0323",
+  "field": "s",
+  "outcome": "custom",
+  "final_text": "Trapezius",
+  "why": "Triceps is not a meaningful secondary muscle in a lateral raise. Dropping it and keeping Trapezius matches the decision on 0395 for the same movement.",
+  "name": "Dumbbell incline one arm lateral raise"
+ },
+ {
+  "id": "0338",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Press de tríceps deitado com halteres",
+  "why": "'Supino de cotovelos' is unnatural Portuguese. 'Supino fechado' would misdescribe a triceps elbow-flexion movement, while 'Press de tríceps' keeps the meaning.",
+  "name": "Dumbbell lying elbow press"
+ },
+ {
+  "id": "0371",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes is a legitimate target for a squat jump and Quadriceps is already listed as a secondary. The change is not clearly necessary.",
+  "name": "Dumbbell plyo squat"
+ },
+ {
+  "id": "0381",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Quads as the app group with Glutes as the target is a common, acceptable pairing for lunges.",
+  "name": "Dumbbell rear lunge"
+ },
+ {
+  "id": "0389",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This rename is a style preference. The current name is understandable, and changing it would leave the Portuguese name out of sync.",
+  "name": "Dumbbell seated bench extension"
+ },
+ {
+  "id": "0395",
+  "field": "s",
+  "outcome": "apply_modified",
+  "final_text": "Traps",
+  "why": "Removing Triceps is correct. Upper back is a dubious secondary for a lateral raise.",
+  "name": "Dumbbell seated lateral raise v. 2"
+ },
+ {
+  "id": "0400",
+  "field": "s",
+  "outcome": "apply_modified",
+  "final_text": "Soleus",
+  "why": "Hamstrings and glutes are not relevant secondaries here. The soleus is the key contributor in a seated, knee-bent calf raise.",
+  "name": "Dumbbell seated one leg calf raise"
+ },
+ {
+  "id": "0410",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Single leg split squat' is an accepted name for this exercise. Renaming it is a style preference.",
+  "name": "Dumbbell single leg split squat"
+ },
+ {
+  "id": "0443",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Elbow-to-knee' is a recognizable exercise name. Adding 'crunch' is a stylistic change, not a correction.",
+  "name": "Elbow-to-knee"
+ },
+ {
+  "id": "0451",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Changing the group alone would conflict with the Biceps target. Reverse curls are commonly grouped under Biceps, and the grip error belongs in the steps, not the muscle group.",
+  "name": "Ez barbell reverse grip curl"
+ },
+ {
+  "id": "0452",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Biceps fits the Biceps target and how the catalog groups curls. Changing to Forearms is a judgment call, not a clear error.",
+  "name": "Ez barbell reverse grip preacher curl"
+ },
+ {
+  "id": "0456",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is unusual but not misleading, and it matches pt_n and the related exercise 0457. Renaming is a matter of taste.",
+  "name": "Flexion leg sit up (bent knee)"
+ },
+ {
+  "id": "0457",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Renaming to V-up is a guess that breaks the 0456/0457 naming family. The current name is not clearly wrong.",
+  "name": "Flexion leg sit up (straight arm)"
+ },
+ {
+  "id": "0457",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The literal translation is correct and matches the English name. Changing only pt_n would make the two names diverge.",
+  "name": "Flexion leg sit up (straight arm)"
+ },
+ {
+  "id": "0459",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Flutter kicks (batida de pernas)",
+  "why": "'Chutes flutter' is an awkward mix of Portuguese and English. The modified version keeps the plural English name and adds the natural Brazilian term.",
+  "name": "Flutter kicks"
+ },
+ {
+  "id": "0471",
+  "field": "t",
+  "outcome": "apply_modified",
+  "final_text": "Deltoids",
+  "why": "The handstand push-up mainly targets the deltoids. The target field uses specific muscle names such as Deltoids and Pectorals, so 'Deltoids' fits better than 'Shoulders'.",
+  "name": "Handstand push-up"
+ },
+ {
+  "id": "0500",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The record has a Chest group, a Pectorals target and Shoulders/Triceps/Core secondaries, which fits a push-up-position wiper, not a lying windshield wiper (an abs/oblique exercise). The proposed name would contradict the muscle data. The current name is the source name.",
+  "name": "Isometric wipers"
+ },
+ {
+  "id": "0524",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Abs is defensible given the heavy oblique and core demand of the bent press. Changing it is not a clear correction.",
+  "name": "Kettlebell bent press"
+ },
+ {
+  "id": "0524",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The Abs target is consistent with the group and the oblique secondaries. Changing it alone would create an inconsistency.",
+  "name": "Kettlebell bent press"
+ },
+ {
+  "id": "0525",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No allowed group clearly describes this hip-driven movement, and Shoulders is not clearly better than Biceps.",
+  "name": "Kettlebell bottoms up clean from the hang position"
+ },
+ {
+  "id": "0525",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The target stays consistent with the group. Changing it is debatable and does not fix a clear error.",
+  "name": "Kettlebell bottoms up clean from the hang position"
+ },
+ {
+  "id": "0543",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No replacement name was proposed. The name is likely the source's own name for a niche exercise, so any rename would be a guess.",
+  "name": "Kettlebell pirate supper legs"
+ },
+ {
+  "id": "0551",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The group does not have to equal the target. Quads is defensible for a squat-style get-up.",
+  "name": "Kettlebell turkish get up (squat style)"
+ },
+ {
+  "id": "0570",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Elevação de pernas' is an acceptable generic pt-BR name, and the steps clarify the knee-tuck movement. 'Recolhimento' is less common in gyms, so the change is stylistic.",
+  "name": "Leg pull in flat bench"
+ },
+ {
+  "id": "0574",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Renaming would change the catalog identity and could duplicate 'Barbell bent over row'. The real mismatch is in pt_n ('na máquina'), which is not an item here.",
+  "name": "Lever bent over row"
+ },
+ {
+  "id": "0609",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Renaming it to 'Rope face pull' rests on a guess and would change the exercise's identity.",
+  "name": "London bridge"
+ },
+ {
+  "id": "0609",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed translation depends on the rejected face-pull rename. Keeping the proper name is safer than mistranslating it.",
+  "name": "London bridge"
+ },
+ {
+  "id": "0624",
+  "field": "t",
+  "outcome": "apply_modified",
+  "final_text": "Quads",
+  "why": "A wall sit mainly targets the quadriceps, so Glutes is wrong. 'Quads' matches the target-label convention, while 'Quadriceps' is the wording used in the secondary list.",
+  "name": "March sit (wall)"
+ },
+ {
+  "id": "0624",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The current name is understandable, so the rename is only stylistic.",
+  "name": "March sit (wall)"
+ },
+ {
+  "id": "0624",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Marcha sentado na parede' is literal but clear and not wrong. Both proposals are stylistic, and the parenthetical form is awkward.",
+  "name": "March sit (wall)"
+ },
+ {
+  "id": "0636",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This is an established catalog entry name. Renaming it in isolation would desync the pt name and steps and change the entry's identity.",
+  "name": "Olympic barbell hammer curl"
+ },
+ {
+  "id": "0642",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The entry is categorized under Quads, with leg secondaries. Setting the target to Pectorals would contradict the muscle group and the secondary list, while Glutes is consistent with the leg-kick focus.",
+  "name": "Outside leg kick push-up"
+ },
+ {
+  "id": "0648",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Hamstrings is consistent with the target field and is defensible for hip extension. Changing only the group to Glutes would create an inconsistency, and the current value is not clearly wrong.",
+  "name": "Power clean"
+ },
+ {
+  "id": "0668",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Ponte reversa' is ambiguous, and 'Ponte de glúteos' would likely duplicate the standard glute bridge entry. The current name is literal but not wrong.",
+  "name": "Rear decline bridge"
+ },
+ {
+  "id": "0678",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Rocky pull-up' is a named variation. Renaming it to a generic wide-grip pull-up changes its identity and risks a duplicate.",
+  "name": "Rocky pull-up pulldown"
+ },
+ {
+  "id": "0678",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed name follows the rejected English rename.",
+  "name": "Rocky pull-up pulldown"
+ },
+ {
+  "id": "0688",
+  "field": "pt_n",
+  "outcome": "custom",
+  "final_text": "Barra fixa escapular",
+  "why": "The current name is confusing. However, 'Elevação escapular' wrongly implies scapular elevation, while the scapular pull-up is actually a depression/retraction. 'Barra fixa escapular' is the natural pt-BR name.",
+  "name": "Scapular pull-up"
+ },
+ {
+  "id": "0690",
+  "field": "t",
+  "outcome": "apply_original",
+  "final_text": "Spine",
+  "why": "Lats is wrong for a seated lower-back flexion stretch. 'Spine' (the erectors) fits the target-label style, and both reviewers agree on this text.",
+  "name": "Seated lower back stretch"
+ },
+ {
+  "id": "0705",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'v. 2' is the catalog's variant convention. Renaming risks clashing with the other side bridge entry.",
+  "name": "Side bridge v. 2"
+ },
+ {
+  "id": "0709",
+  "field": "pt_n",
+  "outcome": "apply_original",
+  "final_text": "Elevação lateral de pernas nas barras paralelas",
+  "why": "'Quadril lateral' is an unclear literal translation. The proposed name describes the movement in natural pt-BR, and both reviewers agree on it.",
+  "name": "Side hip (on parallel bars)"
+ },
+ {
+  "id": "0730",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The exercise is ambiguous, and changing only the group would leave the target and secondary fields inconsistent with it. Too speculative.",
+  "name": "Single leg platform slide"
+ },
+ {
+  "id": "0740",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The word order is awkward but understandable and follows the source naming pattern for sled exercises. Not clearly wrong.",
+  "name": "Sled 45° leg wide press"
+ },
+ {
+  "id": "0742",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Elevação de panturrilha inclinada na máquina",
+  "why": "The parenthetical construction is awkward. 'Na máquina' is more natural gym Portuguese than 'no trenó'.",
+  "name": "Sled forward angled calf raise"
+ },
+ {
+  "id": "0760",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes as the target of a leg press is defensible and matches similar catalog entries such as 0740. Changing it to Quadriceps would duplicate Quadriceps in the secondary list, which this item cannot fix.",
+  "name": "Smith leg press"
+ },
+ {
+  "id": "0762",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Deltoids' is the catalog's standard target label, so 'Rear deltoids' would be a style change only.",
+  "name": "Smith rear delt row"
+ },
+ {
+  "id": "0786",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Squat jerk is a legitimate exercise. Any inconsistency is in the steps, and renaming would change the exercise's identity.",
+  "name": "Squat jerk"
+ },
+ {
+  "id": "0786",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Squat jerk' is commonly used in Brazil. 'Jerk com afundo' would mean a split jerk, which is a different exercise.",
+  "name": "Squat jerk"
+ },
+ {
+  "id": "0798",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed name invents a qualifier and is not clearly better.",
+  "name": "Stationary bike walk"
+ },
+ {
+  "id": "0798",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Bicicleta ergométrica leve",
+  "why": "'Caminhada na bicicleta' is an unnatural literal translation. The shorter name is natural pt-BR and still separates this entry from the other bike entry.",
+  "name": "Stationary bike walk"
+ },
+ {
+  "id": "0809",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Agachamento afundo' is a common Brazilian gym term. It is redundant but not wrong, and the name is generic, so no change is clearly warranted.",
+  "name": "Suspended split squat"
+ },
+ {
+  "id": "0811",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes as the primary muscle is defensible for the trap bar deadlift. Changing it is a judgment call, not a clear error.",
+  "name": "Trap bar deadlift"
+ },
+ {
+  "id": "0812",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is awkward but identifies a bench dip variant. A rename is not clearly needed and could create inconsistency with sibling entries.",
+  "name": "Triceps dip (bench leg)"
+ },
+ {
+  "id": "0812",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The Portuguese name stays aligned with the unchanged English name.",
+  "name": "Triceps dip (bench leg)"
+ },
+ {
+  "id": "0815",
+  "field": "n",
+  "outcome": "apply_modified",
+  "final_text": "Bench dip (chair)",
+  "why": "The original name is ungrammatical and misleading, since the exercise uses a chair. 'Bench dip (chair)' is clear and reads like a standard exercise name.",
+  "name": "Triceps dips floor"
+ },
+ {
+  "id": "0815",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Mergulho para tríceps na cadeira",
+  "why": "'No chão' is wrong because the movement is done on a chair. The new name matches the corrected English name and the catalog's phrasing.",
+  "name": "Triceps dips floor"
+ },
+ {
+  "id": "0816",
+  "field": "e",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The steps describe a body-weight movement. Changing the equipment would contradict them.",
+  "name": "Triceps press"
+ },
+ {
+  "id": "0816",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed name refers to a different exercise (skull crusher). The literal translation is not clearly wrong.",
+  "name": "Triceps press"
+ },
+ {
+  "id": "0834",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is acceptable as it is. Adding the equipment is a style change.",
+  "name": "Weighted front raise"
+ },
+ {
+  "id": "0835",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This follows the catalog convention for lower-back extensions. Changing only this entry would create inconsistency.",
+  "name": "Weighted hyperextension (on stability ball)"
+ },
+ {
+  "id": "0845",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Giro russo' is understood in Brazil. The proposed change is a style preference.",
+  "name": "Weighted russian twist (legs up)"
+ },
+ {
+  "id": "0846",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Giro russo' is understood in Brazil. The proposed change is a style preference.",
+  "name": "Weighted russian twist"
+ },
+ {
+  "id": "0858",
+  "field": "t",
+  "outcome": "apply_original",
+  "final_text": "Quadriceps",
+  "why": "Abs is clearly the wrong target for sprints. The t field is stored in English in the other records, so the correct value is 'Quadriceps' rather than the accented Portuguese form.",
+  "name": "Wind sprints"
+ },
+ {
+  "id": "0859",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Rolo de punho' is an acceptable Portuguese name. The proposed change is a preference, not a correction.",
+  "name": "Wrist rollerer"
+ },
+ {
+  "id": "0860",
+  "field": "pt_n",
+  "outcome": "apply_original",
+  "final_text": "Coice de tríceps na polia",
+  "why": "'Coice na polia' usually means the glute kickback, so the name is ambiguous. Adding 'de tríceps' resolves this. Both reviewers agree on the text.",
+  "name": "Cable kickback"
+ },
+ {
+  "id": "0863",
+  "field": "s",
+  "outcome": "custom",
+  "final_text": "Rotator cuff",
+  "why": "Triceps are not a meaningful secondary in a lying external rotation, so they should be removed. The rotator cuff stays as the secondary. Restructuring the target field is outside this item's scope.",
+  "name": "Dumbbell lying external shoulder rotation"
+ },
+ {
+  "id": "0866",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The current name is understandable. The proposed name drops the hip component, which changes the meaning.",
+  "name": "Weighted hanging leg-hip raise"
+ },
+ {
+  "id": "0870",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Butt-ups' is the exercise's established name. The proposed name is a renaming preference, not a fix.",
+  "name": "Butt-ups"
+ },
+ {
+  "id": "0978",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No concrete replacement was given, and the current secondaries are not clearly wrong enough to change.",
+  "name": "Band front raise"
+ },
+ {
+  "id": "1000",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The steps describe a plantarflexion calf raise, so changing only the target would contradict them. A fuller review of the exercise is needed instead.",
+  "name": "Band single leg reverse calf raise"
+ },
+ {
+  "id": "1253",
+  "field": "s",
+  "outcome": "custom",
+  "final_text": "Soleus",
+  "why": "Hamstrings and glutes are not meaningful movers in a donkey calf raise because the hips only hold a bent position. The soleus is the relevant secondary muscle.",
+  "name": "Lever donkey calf raise"
+ },
+ {
+  "id": "1270",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed 'polia baixa' contradicts the steps, which set the cables at chest height. The current name is acceptable.",
+  "name": "Cable upper chest crossovers"
+ },
+ {
+  "id": "1290",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Supino unilateral com halter na bola suíça",
+  "why": "'Desenvolvimento' means an overhead shoulder press, but this is a chest press, so 'supino' is correct. 'Bola suíça' is the standard Brazilian term for the exercise ball.",
+  "name": "Dumbbell one arm press on exercise ball"
+ },
+ {
+  "id": "1292",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is a little terse but it is understandable and is the source name. Rewording it would be a preference, not a correction.",
+  "name": "Dumbbell one leg fly on exercise ball"
+ },
+ {
+  "id": "1292",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Crucifixo com halteres na bola suíça com uma perna estendida",
+  "why": "The Portuguese name omitted the dumbbells ('halteres'). The modified version restores them and uses the standard term 'bola suíça'.",
+  "name": "Dumbbell one leg fly on exercise ball"
+ },
+ {
+  "id": "1322",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is awkward but it is the source name, and the setup is ambiguous. It is not clearly wrong enough to rename.",
+  "name": "Cable rope extension incline bench row"
+ },
+ {
+  "id": "1322",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The Portuguese name should stay consistent with the unchanged English name.",
+  "name": "Cable rope extension incline bench row"
+ },
+ {
+  "id": "1328",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The target is Upper back and the steps cue squeezing the shoulder blades, so Back as the primary group is defensible.",
+  "name": "Dumbbell lying rear delt row"
+ },
+ {
+  "id": "1352",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Spine' is the catalog's consistent target label for back records. Changing one record would create inconsistency.",
+  "name": "Lower back curl"
+ },
+ {
+  "id": "1353",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The catalog has no full-body group, and Back with a Lats target is defensible. Shoulders is not clearly better.",
+  "name": "Medicine ball catch and overhead throw"
+ },
+ {
+  "id": "1355",
+  "field": "n",
+  "outcome": "apply_original",
+  "final_text": "One arm wall isometric press",
+  "why": "'One arm against wall' does not read as an exercise name. The fix names the movement the steps describe.",
+  "name": "One arm against wall"
+ },
+ {
+  "id": "1364",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This is a lumbar mobility drill with a Spine target, so Back is defensible.",
+  "name": "Standing pelvic tilt"
+ },
+ {
+  "id": "1371",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No replacement name was proposed. Removing the suffix would create a duplicate English name.",
+  "name": "Barbell seated calf raise (2)"
+ },
+ {
+  "id": "1373",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No replacement was supplied, and the secondary list is free text, so the current labels can stay.",
+  "name": "Bodyweight standing calf raise"
+ },
+ {
+  "id": "1374",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name describes a distinct drop-landing exercise. The mismatch should be resolved in the steps rather than by renaming it to a different exercise.",
+  "name": "Box jump down with one leg stabilization"
+ },
+ {
+  "id": "1374",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "For a landing stabilization drill, the calves are a defensible primary group. The change is not clearly better.",
+  "name": "Box jump down with one leg stabilization"
+ },
+ {
+  "id": "1374",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The Calves target is consistent with the unchanged muscle group.",
+  "name": "Box jump down with one leg stabilization"
+ },
+ {
+  "id": "1385",
+  "field": "n",
+  "outcome": "custom",
+  "final_text": "Lever seated calf raise on leg press machine",
+  "why": "'Squat' contradicts a seated calf raise and makes the name misleading. Removing only that word keeps 'seated' and the catalog's 'Lever' style, and it matches the Portuguese name.",
+  "name": "Lever seated squat calf raise on leg press machine"
+ },
+ {
+  "id": "1387",
+  "field": "s",
+  "outcome": "apply_modified",
+  "final_text": "",
+  "why": "Ankles and Feet are not muscles, and Soleus is already covered by the Calves target, so the secondary list should be cleared (empty).",
+  "name": "One leg floor calf raise"
+ },
+ {
+  "id": "1392",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is awkward but understandable and follows the catalog's parenthetical pattern. This is not clearly wrong.",
+  "name": "Sled one leg calf press on leg press"
+ },
+ {
+  "id": "1396",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Smith toe raise' is an established catalog name for a calf raise on the toes and matches the Portuguese name. Renaming is not clearly required.",
+  "name": "Smith toe raise"
+ },
+ {
+  "id": "1405",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is understandable and the Portuguese name is clear. Changing it is a style preference.",
+  "name": "Back pec stretch"
+ },
+ {
+  "id": "1411",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The literal name is accurate and clearly distinguishes palms down from palms up. 'Inversa' could be confused with the reverse curl.",
+  "name": "Barbell palms down wrist curl over a bench"
+ },
+ {
+  "id": "1412",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed name drops the palms-up distinction. The current name is accurate.",
+  "name": "Barbell palms up wrist curl over a bench"
+ },
+ {
+  "id": "1413",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Biceps as the main group with Forearms as secondary is a defensible classification for a reverse curl, and the target is consistent with it.",
+  "name": "Cable reverse one arm curl"
+ },
+ {
+  "id": "1415",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed values are not catalog muscle names, and the target Forearms already covers the wrist muscles. This is not a clear fix.",
+  "name": "Dumbbell one arm seated neutral wrist curl"
+ },
+ {
+  "id": "1419",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Iron cross stretch' is the established name for this stretch.",
+  "name": "Iron cross stretch"
+ },
+ {
+  "id": "1419",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes is an acceptable primary group for this hip and lower-back rotation stretch. Abs is not clearly more accurate.",
+  "name": "Iron cross stretch"
+ },
+ {
+  "id": "1425",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Changing 'degrees' to '°' is only a style change. The name is understandable, and the displayed Portuguese name is fine.",
+  "name": "Sled 45 degrees one leg press"
+ },
+ {
+  "id": "1459",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes and hamstrings share the work in a Romanian deadlift. Changing m alone would also break its consistency with the target (Glutes), so the current value is acceptable.",
+  "name": "Dumbbell romanian deadlift"
+ },
+ {
+  "id": "1490",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No concrete fix was proposed, and the secondary entries are harmless descriptors.",
+  "name": "Standing calf raise (on a staircase)"
+ },
+ {
+  "id": "1494",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed value matches the current one. Glutes is a reasonable fallback because no adductor group is allowed.",
+  "name": "Butterfly yoga pose"
+ },
+ {
+  "id": "1495",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Abs is acceptable as the target, with Obliques already listed as secondary.",
+  "name": "Oblique crunch v. 2"
+ },
+ {
+  "id": "1495",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'v. 2' implies another 'Oblique crunch' entry exists, so dropping the suffix risks a duplicate name. Uniqueness cannot be verified, and the actual variant difference is unknown.",
+  "name": "Oblique crunch v. 2"
+ },
+ {
+  "id": "1495",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Kept in step with the English name to avoid a possible duplicate.",
+  "name": "Oblique crunch v. 2"
+ },
+ {
+  "id": "1496",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Renaming to a tire strike adds detail not supported by the record and changes the exercise's identity. The current name is understandable.",
+  "name": "Sledge hammer"
+ },
+ {
+  "id": "1496",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Marreta' is an acceptable catalog name, and the English rename is not applied.",
+  "name": "Sledge hammer"
+ },
+ {
+  "id": "1587",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The stretch works both the hamstrings and the adductors, and Hamstrings stays consistent with m.",
+  "name": "Seated wide angle pose sequence"
+ },
+ {
+  "id": "1604",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'O maior alongamento do mundo' is the natural, commonly used translation. The proposed alternative is clumsy.",
+  "name": "World greatest stretch"
+ },
+ {
+  "id": "1621",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The steps describe a seated overhead press, not a chest press, so Chest is not supported.",
+  "name": "Dumbbell one arm hammer press on exercise ball"
+ },
+ {
+  "id": "1624",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The steps describe a pronated grip, so 'reverse grip' would contradict them.",
+  "name": "Dumbbell reverse bench press"
+ },
+ {
+  "id": "1624",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Pegada supinada' would contradict the pronated grip in the steps.",
+  "name": "Dumbbell reverse bench press"
+ },
+ {
+  "id": "1628",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The '(2)' suffix is a catalog disambiguator, and '(alternate)' is an invented label that would mislead users.",
+  "name": "Ez barbell spider curl (2)"
+ },
+ {
+  "id": "1638",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Cable curl' is too generic and would collide with the standard cable curl. The current name is acceptable.",
+  "name": "Cable pulldown bicep curl"
+ },
+ {
+  "id": "1649",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Bicep' versus 'biceps' is a stylistic variant common in gym usage and not a clear error.",
+  "name": "Dumbbell alternating bicep curl with leg raised on exercise ball"
+ },
+ {
+  "id": "1650",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Bicep' versus 'biceps' is a stylistic variant and not a clear error.",
+  "name": "Dumbbell alternating seated bicep curl on exercise ball"
+ },
+ {
+  "id": "1651",
+  "field": "s",
+  "outcome": "custom",
+  "final_text": "Quads, Glutes, Hamstrings, Forearms, Shoulders",
+  "why": "The lunge legitimately adds Quads, Glutes and Hamstrings using allowed values. Both proposals dropped Shoulders, which still assist the bowling motion and should be kept.",
+  "name": "Dumbbell bicep curl lunge with bowling motion"
+ },
+ {
+  "id": "1654",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The reverse curl still heavily trains the elbow flexors, and Forearms is already a secondary muscle, so the current primary is not clearly wrong.",
+  "name": "Dumbbell biceps curl reverse"
+ },
+ {
+  "id": "1655",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The current name is understandable. Renaming does not address the steps omitting the squat.",
+  "name": "Dumbbell biceps curl squat"
+ },
+ {
+  "id": "1655",
+  "field": "s",
+  "outcome": "apply_modified",
+  "final_text": "Quads, Glutes, Forearms",
+  "why": "The squat component makes Quads and Glutes valid secondary muscles. The modified version uses the allowed value 'Quads'.",
+  "name": "Dumbbell biceps curl squat"
+ },
+ {
+  "id": "1660",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is readable and accurate, so the change would be stylistic only.",
+  "name": "Dumbbell kneeling bicep curl exercise ball"
+ },
+ {
+  "id": "1668",
+  "field": "pt_n",
+  "outcome": "apply_original",
+  "final_text": "Rosca direta unilateral sentado na bola suíça com halter",
+  "why": "'Bola suíça' is the standard Brazilian term and is already used in the catalog, and the word order is more natural. Both reviewers agree on this text.",
+  "name": "Dumbbell one arm seated bicep curl on exercise ball"
+ },
+ {
+  "id": "1683",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Smith machine bicep curl' is a standard, widely used name. To stay consistent with keeping 'bicep' in the other names, it is not treated as an error here.",
+  "name": "Smith machine bicep curl"
+ },
+ {
+  "id": "1687",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is unusual but not wrong. The steps may describe a plain step back rather than a true lunge, so renaming it 'reverse lunge' risks changing what the exercise is.",
+  "name": "Posterior step to overhead reach"
+ },
+ {
+  "id": "1687",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This faithfully translates the English name, which is being kept.",
+  "name": "Posterior step to overhead reach"
+ },
+ {
+  "id": "1723",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Pulley' and 'na polia' overlap slightly, but this is a style issue, not a clear error. The name is understandable.",
+  "name": "Cable one arm tricep pushdown"
+ },
+ {
+  "id": "1728",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Tricep' is used throughout the catalog, so this is the dataset's convention, not an error.",
+  "name": "Cable two arm tricep kickback"
+ },
+ {
+  "id": "1735",
+  "field": "n",
+  "outcome": "apply_original",
+  "final_text": "Dumbbell lying single-arm triceps extension",
+  "why": "'Lying single extension' does not read like a standard exercise name and leaves out the muscle and the single-arm detail. The fix matches the Portuguese name.",
+  "name": "Dumbbell lying single extension"
+ },
+ {
+  "id": "1743",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The primary muscle stays Triceps, which is a common classification for this variation. Changing only the target would make it inconsistent with the primary muscle and the secondary list.",
+  "name": "Dumbbell twisting bench press"
+ },
+ {
+  "id": "1751",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Supino em pinos com barra' is understandable. The proposed rewording is a style preference.",
+  "name": "Barbell pin presses"
+ },
+ {
+  "id": "1753",
+  "field": "n",
+  "outcome": "apply_original",
+  "final_text": "Bench dip",
+  "why": "The steps describe a single bench, so 'three bench' is misleading. 'Bench dip' is the standard name.",
+  "name": "Three bench dip"
+ },
+ {
+  "id": "1754",
+  "field": "n",
+  "outcome": "apply_original",
+  "final_text": "Weighted bench dip",
+  "why": "The steps use one bench, and 'Weighted bench dip' is the standard name.",
+  "name": "Weighted three bench dips"
+ },
+ {
+  "id": "2133",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The primary muscle is Quads, and the record follows a common catalog classification of the farmers walk. Changing only the target would create an inconsistency. 'Traps' and 'Forearms' are both debatable choices.",
+  "name": "Farmers walk"
+ },
+ {
+  "id": "2138",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed rename invents an intensity the record does not specify. The reviewer's modified text is identical to the original, so this is effectively a keep.",
+  "name": "Stationary bike run v. 3"
+ },
+ {
+  "id": "2138",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This matches the English name, which is being kept. 'Ritmo intenso' would be an invented detail.",
+  "name": "Stationary bike run v. 3"
+ },
+ {
+  "id": "2143",
+  "field": "n",
+  "outcome": "apply_original",
+  "final_text": "Dumbbell standing around the world",
+  "why": "The exercise is called 'around the world'. Without 'the', the English name is ungrammatical and does not read like a standard exercise name.",
+  "name": "Dumbbell standing around world"
+ },
+ {
+  "id": "2189",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The English name uses 'Dumbbells' (plural), so 'halteres' matches the source. Using one dumbbell is not established, and 'Extensão de tríceps' is a valid name.",
+  "name": "Dumbbells seated triceps extension"
+ },
+ {
+  "id": "2203",
+  "field": "m",
+  "outcome": "apply_original",
+  "final_text": "Shoulders",
+  "why": "Both reviewers agree: the name describes shoulder flexion, depression and retraction, not a chest movement.",
+  "name": "Roller seated shoulder flexor depresor retractor"
+ },
+ {
+  "id": "2207",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is not clearly wrong. Renaming would also require changing the Portuguese name and is speculative.",
+  "name": "Roller side lat stretch"
+ },
+ {
+  "id": "2288",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Preensão' is a legitimate term and the name is understandable. Switching to the anglicism is a preference.",
+  "name": "Lever gripper hands"
+ },
+ {
+  "id": "2289",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Panturrilha na máquina' is a common, understood name in Brazilian gyms.",
+  "name": "Lever calf press"
+ },
+ {
+  "id": "2331",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This is the source catalog name, and the proposed replacement is not clearly better.",
+  "name": "Cycle cross trainer"
+ },
+ {
+  "id": "2335",
+  "field": "s",
+  "outcome": "apply_modified",
+  "final_text": "Soleus",
+  "why": "Hamstrings contribute little in a seated calf raise. The first fix duplicated Soleus and added a vague 'Ankle stabilizers' term.",
+  "name": "Lever seated calf press"
+ },
+ {
+  "id": "2355",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This is the source catalog name. 'Arm slingers' identifies the hanging-strap equipment, so a generic rename would lose that information. The Portuguese name is a separate issue.",
+  "name": "Arm slingers hanging bent knee legs"
+ },
+ {
+  "id": "2368",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Plural names appear elsewhere in the catalog. Changing to singular is style, not an error.",
+  "name": "Split squats"
+ },
+ {
+  "id": "2399",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Abs as the target with Obliques as secondary is acceptable for a seated cable twist. Changing the target would duplicate the secondary list.",
+  "name": "Cable seated twist"
+ },
+ {
+  "id": "2406",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is clunky but clear. The rewrite is only stylistic.",
+  "name": "Cable reverse grip triceps pushdown (sz-bar) (with arm blaster)"
+ },
+ {
+  "id": "2611",
+  "field": "s",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No concrete fix was proposed for the secondary list. The secondary list is consistent with the current target, and the target itself is not the field under review.",
+  "name": "Lever horizontal one leg press"
+ },
+ {
+  "id": "3012",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Mergulho escapular",
+  "why": "This removes the literal translation without adding parallel bars, which the movement does not use.",
+  "name": "Scapula dips"
+ },
+ {
+  "id": "3019",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The English name is an established source identifier. Being conservative, the name stays as is and the mismatch is left to the content fixes.",
+  "name": "Bench pull-ups"
+ },
+ {
+  "id": "3116",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Puxada alta supinada com elástico",
+  "why": "This removes the unnatural 'costas fixas' and reads more concisely than the first fix.",
+  "name": "Band fixed back underhand pulldown"
+ },
+ {
+  "id": "3117",
+  "field": "pt_n",
+  "outcome": "apply_modified",
+  "final_text": "Puxada alta fechada com elástico",
+  "why": "This is natural Brazilian gym terminology and avoids the repeated 'com'.",
+  "name": "Band fixed back close grip pulldown"
+ },
+ {
+  "id": "3119",
+  "field": "pt_n",
+  "outcome": "apply_original",
+  "final_text": "Agachamento potty",
+  "why": "It translates 'squat' to the standard 'agachamento' and keeps the recognizable 'potty' identifier.",
+  "name": "Potty squat"
+ },
+ {
+  "id": "3132",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes as target with a Quads group matches the pattern in similar squat records. Changing it would duplicate Quadriceps in the secondary list unless that list were also edited, and that edit is not under review.",
+  "name": "Potty squat with support"
+ },
+ {
+  "id": "3132",
+  "field": "pt_n",
+  "outcome": "apply_original",
+  "final_text": "Agachamento potty com apoio",
+  "why": "This is consistent with the translation chosen for the unsupported potty squat.",
+  "name": "Potty squat with support"
+ },
+ {
+  "id": "3142",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "A Smith sumo squat in the Quads group is acceptable, and the target already reflects the glute emphasis.",
+  "name": "Smith sumo squat"
+ },
+ {
+  "id": "3145",
+  "field": "t",
+  "outcome": "apply_original",
+  "final_text": "Serratus anterior",
+  "why": "The serratus anterior is the defining target of the push-up plus. Both reviewers agree, and the secondary-list note is outside this item.",
+  "name": "Push-up plus"
+ },
+ {
+  "id": "3156",
+  "field": "n",
+  "outcome": "apply_original",
+  "final_text": "Dumbbell standing close-grip one arm row",
+  "why": "The steps use a dumbbell, so 'Bodyweight' in the name is wrong. Both reviewers agree on the text.",
+  "name": "Bodyweight standing close-grip one arm row"
+ },
+ {
+  "id": "3161",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name is acceptable. The missing anchor is a steps issue, and the proposed parenthetical is awkward.",
+  "name": "Bodyweight standing one arm row (with towel)"
+ },
+ {
+  "id": "3193",
+  "field": "e",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The GHR is conventionally a bodyweight exercise done on a GHD bench, so Body weight is the right category.",
+  "name": "Glute-ham raise"
+ },
+ {
+  "id": "3214",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "This is a minor naming nitpick. Being conservative, renaming would also force a pt_n change.",
+  "name": "Arms apart circular toe touch"
+ },
+ {
+  "id": "3223",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The steps describe a jumping-jack-like movement, and 'Polichinelo' is the common pt-BR term for it.",
+  "name": "Star jump"
+ },
+ {
+  "id": "3235",
+  "field": "n",
+  "outcome": "apply_original",
+  "final_text": "Cable lying leg curl",
+  "why": "The steps describe a prone cable leg curl. The original name is confusing, and both reviewers agree.",
+  "name": "Cable assisted inverse leg curl"
+ },
+ {
+  "id": "3235",
+  "field": "pt_n",
+  "outcome": "custom",
+  "final_text": "Flexora deitada na polia",
+  "why": "A rename is justified, but 'Mesa flexora' refers to the leg curl machine, which contradicts 'na polia'. 'Flexora deitada na polia' is natural pt-BR and matches the English name.",
+  "name": "Cable assisted inverse leg curl"
+ },
+ {
+  "id": "3303",
+  "field": "pt_n",
+  "outcome": "apply_original",
+  "final_text": "Bandeira humana",
+  "why": "'Bandeira humana' is the standard pt-BR calisthenics name and is clearer than 'Bandeira'.",
+  "name": "Flag"
+ },
+ {
+  "id": "3314",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Changing only the target would conflict with the primary muscle field (Abs). This is not a clear isolated error.",
+  "name": "Straddle maltese"
+ },
+ {
+  "id": "3318",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The proposed rename is long and not a standard exercise name. The existing label is acceptable.",
+  "name": "Swing 360"
+ },
+ {
+  "id": "3420",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'V-sit' is widely used as-is in Brazilian gyms. 'Abdominal em V' can refer to a different, dynamic movement, so the rename risks changing the meaning.",
+  "name": "V-sit on floor"
+ },
+ {
+  "id": "3433",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'v. 2' is a catalog variant disambiguator. Renaming could collide with the base entry, and the current name is not clearly wrong.",
+  "name": "Swimmer kicks v. 2"
+ },
+ {
+  "id": "3470",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes are a legitimate prime mover in a forward lunge. Changing the target would duplicate Quadriceps already in the secondary list.",
+  "name": "Forward lunge"
+ },
+ {
+  "id": "3543",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes are a valid target for a jump squat. Quads are already covered by the app group and the secondary list, so the record is not clearly wrong.",
+  "name": "Bodyweight drop jump squat"
+ },
+ {
+  "id": "3562",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name may describe a bench-supported bridge variant rather than a standard hip thrust. Renaming is uncertain and could collide with an existing hip thrust entry.",
+  "name": "Barbell glute bridge two legs on bench"
+ },
+ {
+  "id": "3562",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Ponte de glúteos' is a common pt-BR term and matches the English name. The proposed change would also drop the 'duas pernas' variant detail.",
+  "name": "Barbell glute bridge two legs on bench"
+ },
+ {
+  "id": "3637",
+  "field": "m",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "The name, the Cardio group and the duration tracking all consistently indicate a cardio exercise. The steps are the likelier error.",
+  "name": "Wheel run"
+ },
+ {
+  "id": "3641",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "It is unclear whether the name or the vague steps are at fault. Renaming would also desync the Portuguese name, so this is not a safe fix.",
+  "name": "Weighted kneeling step with swing"
+ },
+ {
+  "id": "3643",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "Glutes is a defensible target for a deep cossack squat. Changing it would duplicate Quadriceps in the secondary list.",
+  "name": "Weighted cossack squats"
+ },
+ {
+  "id": "3644",
+  "field": "t",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "A lunge works the glutes and quads together, so Glutes as target is acceptable. The change would duplicate the secondary list.",
+  "name": "Weighted lunge with swing"
+ },
+ {
+  "id": "3669",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Standing archer' is an acceptable name for this movement. Renaming is a style preference and would require a matching Portuguese change.",
+  "name": "Standing archer"
+ },
+ {
+  "id": "3758",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "No replacement name was proposed. 'Standing' is the defining feature of this machine variant, so the contradiction should be fixed in the steps, not the name.",
+  "name": "Lever standing chest press"
+ },
+ {
+  "id": "3760",
+  "field": "n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'v. 2' follows the catalog's variant-naming convention. The 'foot pads' label is speculative and would not clearly distinguish this variant.",
+  "name": "Lever seated crunch v. 2"
+ },
+ {
+  "id": "3769",
+  "field": "pt_n",
+  "outcome": "keep",
+  "final_text": "",
+  "why": "'Agachamento de reverência' is understandable and does appear in Brazilian fitness usage. Switching to 'curtsy' is a style preference, not a clear error.",
+  "name": "Curtsey squat"
+ }
+]
