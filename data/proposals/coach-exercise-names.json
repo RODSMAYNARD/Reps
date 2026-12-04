@@ -1,0 +1,136 @@
+{
+ "total": 67,
+ "ok": 41,
+ "misses": [
+  {
+   "name": "dumbbell row",
+   "closest": "dumbbell upright row",
+   "jaccard": 0.67
+  },
+  {
+   "name": "dumbbell curl",
+   "closest": "dumbbell zottman curl",
+   "jaccard": 0.67
+  },
+  {
+   "name": "incline dumbbell press",
+   "closest": "dumbbell incline palm-in press",
+   "jaccard": 0.75
+  },
+  {
+   "name": "seated dumbbell shoulder press",
+   "closest": "dumbbell seated shoulder press",
+   "jaccard": 1.0
+  },
+  {
+   "name": "dumbbell overhead triceps extension",
+   "closest": "dumbbell standing triceps extension",
+   "jaccard": 0.6
+  },
+  {
+   "name": "dumbbell floor press",
+   "closest": "dumbbell tate press",
+   "jaccard": 0.5
+  },
+  {
+   "name": "dumbbell shoulder press",
+   "closest": "dumbbell seated shoulder press",
+   "jaccard": 0.75
+  },
+  {
+   "name": "dumbbell overhead triceps extension",
+   "closest": "dumbbell standing triceps extension",
+   "jaccard": 0.6
+  },
+  {
+   "name": "barbell hip thrust",
+   "closest": "barbell lying lifting (on hip)",
+   "jaccard": 0.33
+  },
+  {
+   "name": "bulgarian split squat",
+   "closest": "suspended split squat",
+   "jaccard": 0.5
+  },
+  {
+   "name": "cable glute kickback",
+   "closest": "cable kickback",
+   "jaccard": 0.67
+  },
+  {
+   "name": "smith machine squat",
+   "closest": "smith squat",
+   "jaccard": 0.67
+  },
+  {
+   "name": "smith machine incline bench press",
+   "closest": "smith incline bench press",
+   "jaccard": 0.8
+  },
+  {
+   "name": "machine row",
+   "closest": "suspended row",
+   "jaccard": 0.33
+  },
+  {
+   "name": "hip abduction machine",
+   "closest": "side hip abduction",
+   "jaccard": 0.5
+  },
+  {
+   "name": "single leg standing calf raise",
+   "closest": "smith standing leg calf raise",
+   "jaccard": 0.67
+  },
+  {
+   "name": "bulgarian split squat",
+   "closest": "suspended split squat",
+   "jaccard": 0.5
+  },
+  {
+   "name": "hip abduction machine",
+   "closest": "side hip abduction",
+   "jaccard": 0.5
+  },
+  {
+   "name": "step up",
+   "closest": "ski step",
+   "jaccard": 0.33
+  },
+  {
+   "name": "dumbbell reverse lunge",
+   "closest": "dumbbell lunge",
+   "jaccard": 0.67
+  },
+  {
+   "name": "dumbbell shoulder press",
+   "closest": "dumbbell seated shoulder press",
+   "jaccard": 0.75
+  },
+  {
+   "name": "incline dumbbell press",
+   "closest": "dumbbell incline palm-in press",
+   "jaccard": 0.75
+  },
+  {
+   "name": "incline dumbbell press",
+   "closest": "dumbbell incline palm-in press",
+   "jaccard": 0.75
+  },
+  {
+   "name": "incline dumbbell press",
+   "closest": "dumbbell incline palm-in press",
+   "jaccard": 0.75
+  },
+  {
+   "name": "cable crossover",
+   "closest": "cable cross-over variation",
+   "jaccard": 0.67
+  },
+  {
+   "name": "face pull",
+   "closest": "snatch pull",
+   "jaccard": 0.33
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useSyncExternalStore } from 'react';
 import { CAT_BY_ID, catKey, catName, norm } from './catalog';
+import { nameTokens, tokenScore } from './nameMatch';
 import type { CState } from './challenges';
 import { MUSCLE_GROUPS, PROGRAMS } from './constants';
 import { LB, fmtVolume, fmtWeight } from './format';
@@ -706,13 +707,16 @@ function aiButtons(c: Ctx, m: Memory, acts: Record<string, unknown>[]): Btn[] {
 export function resolveName(all: Exercise[], name: string): Exercise | undefined {
   const q = norm(name).trim();
   if (!q) return undefined;
-  let best: Exercise | undefined, score = 0;
+  // 1) nome igual ou contido; 2) mesmas palavras em qualquer ordem, com sinônimos (a IA escreve "incline dumbbell press", o catálogo "dumbbell incline bench press")
+  const qt = nameTokens(name);
+  let best: Exercise | undefined, score = 0, bestLen = 0;
   for (const e of all) {
     const en = e.catalogId ? (CAT_BY_ID.get(e.catalogId)?.en ?? '').toLowerCase() : '';
     for (const k of [norm(e.name), en]) {
       if (!k) continue;
-      const s = k === q ? 100 : k.includes(q) ? 60 - Math.min(40, k.length - q.length) : q.includes(k) && k.length > 5 ? 30 : 0;
-      if (s > score) { score = s; best = e; }
+      const s0 = k === q ? 100 : k.includes(q) ? 60 - Math.min(40, k.length - q.length) : q.includes(k) && k.length > 5 ? 30 : 0;
+      const s = Math.max(s0, tokenScore(qt, nameTokens(k)));
+      if (s > score || (s === score && s > 0 && k.length < bestLen)) { score = s; best = e; bestLen = k.length; } // empate: o nome mais curto
     }
   }
   return score >= 30 ? best : undefined;

@@ -1,0 +1,30 @@
+{
+ "revisados": 1324,
+ "exercicios_com_problema": 985,
+ "problemas_total": 2204,
+ "por_tipo": {
+  "muscle": 347,
+  "kind": 102,
+  "name": 430,
+  "steps_en": 630,
+  "steps_pt": 539,
+  "equipment": 42,
+  "duplicate": 114
+ },
+ "exercicios_por_tipo": {
+  "muscle": 288,
+  "kind": 102,
+  "name": 343,
+  "steps_en": 630,
+  "steps_pt": 539,
+  "equipment": 42,
+  "duplicate": 114
+ },
+ "por_confianca": {
+  "medium": 1373,
+  "low": 267,
+  "high": 564
+ },
+ "aplicados": 482,
+ "nao_aplicados": 1722
+}
