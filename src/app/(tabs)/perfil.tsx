@@ -100,7 +100,6 @@ export default function Perfil() {
         </View>
         <View style={{ flexDirection: 'row', gap: 12 }}>
           <Tile icon="heart-outline" label="Health" onPress={() => router.push('/health')} style={half} />
-          <Tile icon="watch-outline" label="Watches & Health" onPress={() => router.push('/settings/integrations')} style={half} />
         </View>
       </View>
       <Section title="Workouts" />

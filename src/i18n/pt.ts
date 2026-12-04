@@ -1072,7 +1072,7 @@ export const PT: Record<string, string> = {
   'Weekly volume': 'Volume semanal',
   'latest': 'último registro',
   'Last workout': 'Último treino',
-  "Watches & Health": "Relógios e Saúde",
+  "Health settings": "Ajustes de Saúde",
   "Recovery": "Recuperação",
   "Ready to push": "Pronto para forçar",
   "Train normally": "Treine normal",
