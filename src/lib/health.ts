@@ -318,7 +318,7 @@ async function hkFetch(start: Date, end: Date): Promise<{ days: DayHealth[]; tod
 
 // ---------- Dados de exemplo (só para ver as telas) ----------
 function rand(seed: number) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
-export function sampleData(daysBack = 30): { days: DayHealth[]; today: Intraday } {
+export function sampleData(daysBack = HISTORY_DAYS): { days: DayHealth[]; today: Intraday } {
   const rnd = rand(42);
   const days: DayHealth[] = [];
   const now = new Date();

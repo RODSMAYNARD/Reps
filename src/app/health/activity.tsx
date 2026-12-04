@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
-import { ActivityRings, CumulativeLine, fmtNum, HCard, HealthNotice, HTitle, KpiGrid, KpiTile, MC, RangeTabs, TrendChart, WeekRings, type IconName } from '../../components/HealthKit';
+import { ActivityRings, CumulativeLine, fmtNum, HCard, HealthNotice, HTitle, KpiGrid, KpiTile, MC, RANGE_OPTIONS, RangeTabs, rangeLabel, TrendChart, WeekRings, type IconName, type RangeId } from '../../components/HealthKit';
 import { Text } from '../../components/Text';
 import { weekdayShort } from '../../components/WeekStrip';
 import { Btn, Empty, Header, Screen } from '../../components/ui';
@@ -20,7 +20,7 @@ import type { Units } from '../../lib/types';
  * Números sempre no formato do idioma (`fmtNum`: 11.733 passos / 4,2 km em português).
  * Sem dado = '–' ou bloco escondido, nunca um 0 inventado.
  */
-type Range = '7' | '30';
+type Range = RangeId;
 
 const fmtN = (v: number | null | undefined) => fmtNum(v);
 const fmtDistU = (m: number, u: Units, digits = 1) => `${fmtNum(toDisplayDist(m, u), digits)} ${u.distance}`;
@@ -195,7 +195,7 @@ export default function Activity() {
   const moveClosed = moveVals.length ? moveVals.filter((v) => v >= goals.moveKcal).length : null;
   const distVals = rows.map((r) => r.d?.distanceM).filter((x): x is number => x != null);
   const totalDist = distVals.length ? distVals.reduce((a, b) => a + b, 0) : null;
-  const rangeLabel = range === '7' ? 'Last 7 days' : 'Last 30 days';
+  const periodLabel = rangeLabel(range);
 
   const goalSub = (v: number | undefined, goal: number) => { const p = pctOf(v, goal); return p == null ? undefined : `${fmtNum(p)}% ${tr('of goal')}`; };
   const met = (v: number | undefined, goal: number) => (v != null && v >= goal ? <Ionicons name="checkmark-circle" size={14} color={colors.success} /> : undefined);
@@ -292,7 +292,7 @@ export default function Activity() {
         )}
 
         <View style={{ marginTop: 8 }}>
-          <RangeTabs<Range> value={range} onChange={setRange} options={[{ id: '7', label: '7 days' }, { id: '30', label: '30 days' }]} />
+          <RangeTabs<Range> value={range} onChange={setRange} options={RANGE_OPTIONS} />
         </View>
 
         <HTitle title="Steps" right={<AvgRight text={avgSteps != null ? fmtN(avgSteps) : null} />} />
@@ -315,7 +315,7 @@ export default function Activity() {
           <TrendChart data={dist} kind="bar" color={MC.distance} format={fmtDist1} unit={` ${units.distance}`} />
         </HCard>
 
-        <HTitle title="Achievements" right={<TitleRight>{rangeLabel}</TitleRight>} />
+        <HTitle title="Achievements" right={<TitleRight>{periodLabel}</TitleRight>} />
         <HCard style={{ gap: 14 }}>
           <AchRow icon="flame" color={MC.calories} title="Step streak" detail={tr('Days in a row at goal')} value={streak == null ? '–' : `${fmtNum(streak)} ${tr(streak === 1 ? 'day' : 'days')}`} />
           <AchRow icon="trophy" color={MC.fat} title="Best step day" detail={best ? fmtDay(best.key) : undefined} value={best ? fmtN(best.steps) : '–'} />

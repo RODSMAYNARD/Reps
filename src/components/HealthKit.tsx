@@ -115,7 +115,14 @@ export function KpiGrid({ children }: { children: React.ReactNode[] }) {
   );
 }
 
-/** Abas de período (7 dias / 30 dias). */
+/** Períodos das telas de saúde (o histórico acumula no aparelho: ver `HISTORY_DAYS` em lib/health.ts). */
+export type RangeId = '7' | '30' | '90' | '180';
+export const RANGE_OPTIONS: { id: RangeId; label: string }[] = [
+  { id: '7', label: '7 days' }, { id: '30', label: '30 days' }, { id: '90', label: '90 days' }, { id: '180', label: '180 days' },
+];
+export const rangeLabel = (r: RangeId) => `Last ${r} days`;
+
+/** Abas de período (7 dias / 30 dias / 90 dias / 180 dias). */
 export function RangeTabs<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { id: T; label: string }[] }) {
   return (
     <View style={{ flexDirection: 'row', backgroundColor: colors.surface, borderRadius: radius.md, padding: 3, gap: 3 }}>
@@ -192,7 +199,7 @@ export function TrendChart({ data, kind = 'bar', color, height = 140, goal, band
                 return (
                   <>
                     <Polyline points={pts} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
-                    {data.map((d, i) => (d.value != null && isFinite(d.value) ? <Circle key={i} cx={i * slot + slot / 2} cy={y(d.value)} r={sel === i ? 5 : n > 14 ? 2 : 3.5} fill={color} /> : null))}
+                    {n <= 60 && data.map((d, i) => (d.value != null && isFinite(d.value) ? <Circle key={i} cx={i * slot + slot / 2} cy={y(d.value)} r={sel === i ? 5 : n > 14 ? 2 : 3.5} fill={color} /> : null))}
                   </>
                 );
               })()}

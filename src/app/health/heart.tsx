@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { Delta, DayLine, fmtNum, HCard, HealthNotice, HTitle, LegendRow, MC, RangeTabs, TrendChart, type TrendPoint } from '../../components/HealthKit';
+import { Delta, DayLine, fmtNum, HCard, HealthNotice, HTitle, LegendRow, MC, RANGE_OPTIONS, RangeTabs, TrendChart, type RangeId, type TrendPoint } from '../../components/HealthKit';
 import { Text } from '../../components/Text';
 import { Btn, Header, Screen } from '../../components/ui';
 import { dayKey, fmtClock, hrZones, HR_ZONES, setSample, todayKey, useHealth, type DayHealth } from '../../lib/health';
@@ -34,7 +34,7 @@ const VO2_BANDS = [
 ] as const;
 /** Nomes das zonas nesta tela ('Light' sozinho já é "Claro" no dicionário, por isso 'Easy'). */
 const ZONE_NAMES: Record<number, string> = { 1: 'Very light', 2: 'Easy', 3: 'Moderate', 4: 'Hard', 5: 'Maximum' };
-type Range = '7' | '30';
+type Range = RangeId;
 type Zone = (typeof HR_ZONES)[number];
 /** Média de 30 dias (`avg` some com poucos dias) e quantos dias tinham valor. */
 type Avg = { avg?: number; n: number };
@@ -212,7 +212,7 @@ export default function Heart() {
   const zonePct = sharePct(zones.map((z) => z.min));
 
   // Tendências: um ponto por dia do período (dia sem dado fica vazio, sem zero falso)
-  const n = range === '7' ? 7 : 30;
+  const n = Number(range);
   const keys = Array.from({ length: n }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (n - 1 - i)); return dayKey(d); });
   const byDate = new Map(h.days.map((d) => [d.date, d] as const));
   const series = (f: (d: DayHealth) => number | undefined): TrendPoint[] => keys.map((k) => ({ label: shortDate(k), value: f(byDate.get(k) ?? { date: k }) }));
@@ -292,7 +292,7 @@ export default function Heart() {
         )}
 
         {hasTrends && (
-          <RangeTabs<Range> value={range} onChange={setRange} options={[{ id: '7', label: '7 days' }, { id: '30', label: '30 days' }]} />
+          <RangeTabs<Range> value={range} onChange={setRange} options={RANGE_OPTIONS} />
         )}
 
         {rhr && (

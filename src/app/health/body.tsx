@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { Delta, fmtNum, HCard, HealthNotice, HTitle, InRangeChips, KpiTile, MC, RangeTabs, TrendChart, type IconName } from '../../components/HealthKit';
+import { Delta, fmtNum, HCard, HealthNotice, HTitle, InRangeChips, KpiTile, MC, RANGE_OPTIONS, RangeTabs, rangeLabel, TrendChart, type IconName, type RangeId } from '../../components/HealthKit';
 import { Text } from '../../components/Text';
 import { Btn, Header, Screen } from '../../components/ui';
 import { toDisplayWeight } from '../../lib/format';
@@ -18,7 +18,7 @@ import { colors } from '../../lib/theme';
  * na web o `adjustsFontSizeToFit` não encolhe nada, e "15,0 resp/min" numa string só cortava em 360 px.
  */
 
-type Range = '7' | '30';
+type Range = RangeId;
 type Field = 'weightKg' | 'bodyFatPct' | 'spo2' | 'respRate' | 'restingHr' | 'hrv';
 
 /** Arredonda para 1 casa (só para conta; o texto sai pelo `fmtNum`). */
@@ -177,7 +177,7 @@ export default function BodyVitals() {
     for (let i = h.days.length - 1; i >= 0; i--) { const v = h.days[i][f]; if (num(v)) return { v, date: h.days[i].date }; }
     return null;
   };
-  const periodLabel = range === '7' ? 'Last 7 days' : 'Last 30 days';
+  const periodLabel = rangeLabel(range);
 
   // Peso (na unidade do perfil; a conta é em kg, o texto sai com 1 casa no formato do idioma)
   const wLatest = latest('weightKg');
@@ -233,7 +233,7 @@ export default function BodyVitals() {
       <ScrollView testID="health-body" contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 40 }}>
         {h.isSample && <HealthNotice isSample onPress={goIntegrations} />}
 
-        <RangeTabs<Range> value={range} onChange={setRange} options={[{ id: '7', label: '7 days' }, { id: '30', label: '30 days' }]} />
+        <RangeTabs<Range> value={range} onChange={setRange} options={RANGE_OPTIONS} />
 
         <HTitle title="Body" />
         <MetricCard

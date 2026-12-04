@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type TextStyle } from 'react-native';
-import { Delta, fmtNum, HCard, HealthNotice, Hypnogram, HTitle, KpiGrid, KpiTile, LegendRow, MC, RangeTabs, Ring, StackBar, STAGE_COLOR, TrendChart, type IconName } from '../../components/HealthKit';
+import { Delta, fmtNum, HCard, HealthNotice, Hypnogram, HTitle, KpiGrid, KpiTile, LegendRow, MC, RANGE_OPTIONS, RangeTabs, Ring, StackBar, STAGE_COLOR, TrendChart, type IconName, type RangeId } from '../../components/HealthKit';
 import { Text } from '../../components/Text';
 import { Btn, Header, Screen } from '../../components/ui';
 import { bedtimeConsistency, dayKey, fmtClock, fmtSleep, setSample, sleepScore, todayKey, useHealth, vsBaseline, type DayHealth } from '../../lib/health';
@@ -11,7 +11,7 @@ import { colors } from '../../lib/theme';
 
 /** Sono: nota da noite, linha da noite na cama, estágios (hipnograma + faixas típicas), tendências de 7/30 dias, médias, dívida de sono e dicas. */
 
-type Range = '7' | '30';
+type Range = RangeId;
 type StageKey = 'deep' | 'light' | 'rem' | 'awake';
 type RangeStatus = 'ok' | 'low' | 'high';
 
@@ -143,7 +143,7 @@ export default function SleepScreen() {
   const next = pos >= 0 && pos < nights.length - 1 ? nights[pos + 1] : undefined;
 
   // Período das tendências e médias
-  const keys = lastKeys(range === '7' ? 7 : 30);
+  const keys = lastKeys(Number(range));
   const rangeNights = keys.map((k) => byDate.get(k)).filter((d): d is DayHealth => !!d && (d.sleepMin ?? 0) > 0);
   const staged = rangeNights.filter(hasBreakdown);
   const avgSleep = avg(rangeNights.map((d) => d.sleepMin!));
@@ -193,7 +193,7 @@ export default function SleepScreen() {
         )}
 
         <HTitle title="Trends" />
-        <RangeTabs<Range> value={range} onChange={setRange} options={[{ id: '7', label: '7 days' }, { id: '30', label: '30 days' }]} />
+        <RangeTabs<Range> value={range} onChange={setRange} options={RANGE_OPTIONS} />
         <HCard>
           <Text style={{ fontWeight: '700', color: colors.text }}>Time asleep</Text>
           <TrendChart key={range} data={sleepBars} color={MC.sleep} goal={goal > 0 ? goal / 60 : undefined} format={fmtHours} />
