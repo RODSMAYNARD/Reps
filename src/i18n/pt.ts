@@ -1336,6 +1336,8 @@ export const PT: Record<string, string> = {
   'Goals': 'Metas',
   'Edit goals': 'Editar metas',
   'Hidden': 'Ocultos',
+  'typical': 'típico',
+  'steady': 'estável',
   'Indicators': 'Indicadores',
   'Reset layout': 'Restaurar layout',
   'Move up': 'Subir',
