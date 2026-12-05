@@ -1588,4 +1588,10 @@ export const PT: Record<string, string> = {
   'Choose any exercise': 'Escolher qualquer exercício',
   'Library': 'Biblioteca',
   'No exercises match your equipment. Change the equipment or add exercises.': 'Nenhum exercício combina com seu equipamento. Mude o equipamento ou adicione exercícios.',
+  'Stress': 'Estresse',
+  'Relaxed': 'Relaxado',
+  'Mild': 'Suave',
+  'In your usual range': 'Na sua faixa habitual',
+  'Above your usual': 'Acima do habitual',
+  'Below your usual': 'Abaixo do habitual',
 };
