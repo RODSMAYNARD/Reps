@@ -1225,6 +1225,7 @@ export const PT: Record<string, string> = {
   'See your steps, calories and activity rings from your watch or band.': 'Veja seus passos, calorias e anéis de atividade do seu relógio ou pulseira.',
   'Move': 'Movimento',
   'No activity data for today yet.': 'Ainda sem dados de atividade hoje.',
+  'No activity data for this day.': 'Sem dados de atividade neste dia.',
   'Steps by hour': 'Passos por hora',
   'Peak': 'Pico',
   'Active calories': 'Calorias ativas',
