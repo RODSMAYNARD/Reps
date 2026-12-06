@@ -33,4 +33,9 @@ Object.assign(PT, {
   'Today': 'Hoje',
   'Not tested on every band model yet. Not a medical device.': 'Ainda não testado em todos os modelos de pulseira. Não é um dispositivo médico.',
   'bpm': 'bpm',
+  'Data sources': 'Fontes dos dados',
+  'No data received yet. Open your band\'s app, sync it, then tap Sync now.': 'Nenhum dado recebido ainda. Abra o app da sua pulseira, sincronize e toque em Sincronizar agora.',
+  'Last data': 'Último dado',
+  'Resting heart rate': 'FC de repouso',
+  'Oxygen saturation': 'Oxigenação',
 });

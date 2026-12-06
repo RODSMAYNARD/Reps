@@ -3,6 +3,7 @@
  * Importar ESTE arquivo primeiro em toda rota de saúde e em quem usa `lib/health`: o módulo só funciona depois do configureHealth.
  */
 import { configureHealth } from 'rods-health';
+import '../i18n/bandText'; // textos em pt da Pulseira e das fontes de dados (Ajustes de Saúde)
 import { BarChart, Btn, Dialog, Empty, Header, IconButton, Screen, Section, Sheet, TextLink, Toggle } from '../components/ui';
 import { PlainText, Text } from '../components/Text';
 import { DateScroller, DayHeader, weekdayShort } from '../components/WeekStrip';
