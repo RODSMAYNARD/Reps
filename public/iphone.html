@@ -77,6 +77,10 @@
   body[data-device="full"] .tools { top: auto; bottom: 8px; left: auto; right: 8px; }
   body[data-device="full"] .tools .menu { top: auto; bottom: 0; left: auto; right: calc(100% + 6px); }
   /* While recording, the pointer is drawn inside the phone (the browser capture leaves the real cursor out): a soft dot that shrinks when pressed, like a finger. */
+  #boot { position: absolute; left: 0; right: 0; top: var(--sb); bottom: 0; z-index: 1; background: #0d1210; color: #cfd8d3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 600 14px system-ui; transition: opacity .3s; }
+  #boot.off { opacity: 0; pointer-events: none; }
+  #boot i { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #2f3b36; border-top-color: #4c9dff; animation: bspin .8s linear infinite; }
+  @keyframes bspin { to { transform: rotate(360deg); } }
   #touch { position: absolute; left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: rgba(255,255,255,.55); border: 2px solid rgba(60,70,80,.55); box-shadow: 0 2px 10px rgba(0,0,0,.25); z-index: 9; pointer-events: none; opacity: 0; transition: opacity .12s, scale .1s; }
   body.recording #touch.on { opacity: 1; }
   #touch.down { scale: .7; background: rgba(255,255,255,.8); }
@@ -114,6 +118,11 @@
     <button type="button" class="ic" id="longshot" aria-label="Copiar a tela inteira (rolagem)" title="Screenshot longo: copia a tela inteira do app, com tudo o que está abaixo da rolagem (Ctrl+V cola)">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="13" rx="2"/><path d="M12 18.5v3.5M9.5 19.5 12 22l2.5-2.5"/></svg>
     </button>
+    <button type="button" class="ic" id="zfit" aria-label="Ajustar à tela" title="Ajustar: o celular ocupa a altura toda da janela (Ctrl+0 volta ao normal)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+    <button type="button" class="ic" id="zin" aria-label="Aumentar" title="Aumentar o zoom"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button type="button" class="ic" id="zout" aria-label="Diminuir" title="Diminuir o zoom"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
   </div>
   <div class="scale" id="scale">
     <div class="phone">
@@ -129,6 +138,7 @@
         </div>
         <div class="island"></div>
         <iframe id="app" src="/" title="Reps"></iframe>
+        <div id="boot"><i></i><span>Carregando o app…</span></div>
         <div class="kb" id="kb"></div>
         <div class="home"></div>
         <i id="touch"></i>
@@ -141,12 +151,13 @@
 
   // Fit the phone to the window (sizes come from the device's own CSS variables); Ctrl + wheel zooms on top of that.
   let zoom = Math.min(2.5, Math.max(0.4, parseFloat(store.get('p1-zoom')) || 1));
+  let fill = store.get('p1-fill') === '1'; // "Ajustar": o celular cresce até caber na janela (sem o teto de 100%)
   const fit = () => {
     const ph = document.querySelector('.phone'), bare = document.body.dataset.device === 'none' || document.body.dataset.device === 'full';
     // The toolbar is a column on the left: keep the phone clear of it on both sides so it stays centred.
     const side = bare ? 0 : 56;
     document.body.style.paddingTop = ''; document.body.style.boxSizing = 'border-box';
-    const k = bare ? 1 : Math.min(1, (innerHeight - 16) / (ph.offsetHeight + 4), (innerWidth - side * 2 - 8) / (ph.offsetWidth + 4)) * zoom;
+    const k = bare ? 1 : Math.min(fill ? Infinity : 1, (innerHeight - 16) / (ph.offsetHeight + 4), (innerWidth - side * 2 - 8) / (ph.offsetWidth + 4)) * zoom;
     const sc = document.getElementById('scale'), ex = Math.max(0, (k - 1) / 2);
     sc.style.transform = 'scale(' + k + ')';
     // The scaled phone grows past its layout box: margins make room for it, so the page scrolls instead of cropping it.
@@ -155,9 +166,19 @@
   addEventListener('resize', fit);
   const setZoom = z => { zoom = Math.min(2.5, Math.max(0.4, Math.round(z * 100) / 100)); store.set('p1-zoom', String(zoom)); fit(); };
   const onWheel = e => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); };
-  const onKey = e => { if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); setZoom(1); } };
+  const setFill = v => { fill = v; store.set('p1-fill', v ? '1' : '0'); };
+  const onKey = e => { if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); setFill(false); setZoom(1); } };
+  document.getElementById('zfit').onclick = () => { setFill(true); setZoom(1); };
+  document.getElementById('zin').onclick = () => setZoom(zoom * 1.12);
+  document.getElementById('zout').onclick = () => setZoom(zoom / 1.12);
   addEventListener('wheel', onWheel, { passive: false }); addEventListener('keydown', onKey);
   frame.addEventListener('load', () => { try { const w = frame.contentWindow; w.addEventListener('wheel', onWheel, { passive: false }); w.addEventListener('keydown', onKey); } catch (e) { /* ignore */ } });
+
+  // Tela de carregamento: o app demora para montar e o iframe ficava branco; some quando a raiz do app tem conteúdo.
+  const boot0 = document.getElementById('boot');
+  const bootTimer = setInterval(() => { try { const r = frame.contentDocument.getElementById('root'); if (r && r.childElementCount > 0 && r.innerText.trim().length > 0) { boot0.classList.add('off'); } } catch (e) { /* not ready */ } }, 400);
+  frame.addEventListener('load', () => { boot0.classList.remove('off'); });
+  setTimeout(() => boot0.classList.add('off'), 90000);
 
   // Like a phone: no desktop scrollbars inside the app (the wheel and drag still scroll).
   const hideBars = () => { try { const d = frame.contentDocument; if (!d || !d.head || d.getElementById('no-bars')) return; const s = d.createElement('style'); s.id = 'no-bars'; s.textContent = '*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}'; d.head.appendChild(s); } catch (e) { /* not ready */ } };
