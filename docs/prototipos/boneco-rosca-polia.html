@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Boneco Reps na polia</title>
+<meta name="claude:search" content="Teste de animação 3D de um boneco anatômico próprio, com músculos definidos, fazendo rosca arrastada na polia baixa, com o bíceps destacado em azul. Dá para girar, pausar, trocar o ângulo e ver como ficaria dentro de um app de academia." />
+<style>
+  /* palco quadrado grande, controles embaixo, prévia no tamanho do app ao final */
+  :root { --bg: #f2f3f6; --card: #ffffff; --ink: #16181d; --mute: #656b77; --line: #e2e5ea; --blue: #0a84ff; --soft: #8fc2f8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0d12; --card: #171b23; --ink: #eef0f4; --mute: #99a0ad; --line: #272c36; --blue: #2d8cff; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #0b0d12; --card: #171b23; --ink: #eef0f4; --mute: #99a0ad; --line: #272c36; --blue: #2d8cff; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+  h1 { margin: 0; font-size: 22px; }
+  .sub { margin: 0; color: var(--mute); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  #stage { position: relative; aspect-ratio: 1; overflow: hidden; touch-action: none; }
+  #stage canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+  #phase { margin: -4px 0 0; text-align: center; font-weight: 600; min-height: 1.45em; }
+  #wait { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #0066d1; border-color: #0066d1; color: #fff; } /* azul um tom abaixo: texto branco legível */
+  button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--mute); font-size: 14px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--blue); }
+  .dot.soft { background: var(--soft); }
+  h2 { margin: 6px 0 0; font-size: 16px; }
+  .app { display: flex; flex-wrap: wrap; gap: 20px; padding: 16px; align-items: center; justify-content: center; }
+  #big { width: 220px; height: 220px; border-radius: 16px; background: var(--bg); }
+  .item { display: flex; gap: 12px; align-items: center; }
+  #thumb { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
+  .item b { display: block; font-size: 15px; }
+  .item span { color: var(--mute); font-size: 13px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Rosca arrastada na polia</h1>
+    <p class="sub">Teste do boneco no estilo Reps. Não está no app.</p>
+  </div>
+  <div class="card" id="stage"><div id="wait">Esculpindo o boneco…</div></div>
+  <p id="phase"></p>
+  <div class="row">
+    <button id="play" aria-pressed="false">Pausar</button>
+    <button data-view="lado" aria-pressed="false">De lado</button>
+    <button data-view="tres" aria-pressed="true">Três quartos</button>
+    <button data-view="frente" aria-pressed="false">De frente</button>
+    <button data-view="perto" aria-pressed="false">De perto</button>
+    <button data-view="costas" aria-pressed="false">De costas</button>
+  </div>
+  <div class="legend"><span><i class="dot"></i>Bíceps (principal)</span><span><i class="dot soft"></i>Antebraço (ajuda)</span><span>Arraste o boneco para girar</span></div>
+  <h2>Como ficaria no app</h2>
+  <div class="card app">
+    <canvas id="big" width="440" height="440" aria-label="Animação no tamanho da tela do exercício"></canvas>
+    <div class="item">
+      <canvas id="thumb" width="132" height="132" aria-label="Miniatura da lista"></canvas>
+      <div><b>Rosca arrastada na polia</b><span>Bíceps · Polia</span></div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const wait = document.getElementById('wait');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); }
+catch (e) { wait.textContent = 'Este navegador não conseguiu desenhar em 3D.'; throw e; }
+renderer.setPixelRatio(1);
+renderer.setSize(960, 960, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+sun.position.set(2.4, 3.0, 1.2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.012;
+Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2.4, bottom: -1 });
+sun.shadow.radius = 4;
+const rim = new THREE.DirectionalLight(0xdbe8ff, 1.1);
+rim.position.set(-2.5, 2.2, -2);
+scene.add(sun, rim);
+
+/* mesmas cores dos ícones 3D do app */
+const std = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness, envMapIntensity: 0.85 });
+const MAT = { body: std(0xc9cdd3, 0.55), shoe: std(0x1f1f22, 0.5), steel: std(0xd9dce1, 0.26, 0.92), frame: std(0xbfc4cb, 0.4, 0.55), plate: std(0x2a2a2e, 0.5), blue: std(0x0a84ff, 0.42) };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const add = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
+const box = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r);
+
+/* =====================================================================
+   BONECO: cada músculo é um volume; os volumes são fundidos numa pele só.
+   Ossos: 0 tronco e pernas · 1/2 braço · 3/4 antebraço (direito/esquerdo)
+   ===================================================================== */
+const SIDES = [1, -1];
+const L1 = 0.31, L2 = 0.30, PALM = 0.055;                 // braço, antebraço, punho até o centro da pegada
+const ABD = (13 * Math.PI) / 180;                          // braços abertos só para esculpir
+const SHOULDER = (s) => V(s * 0.205, 1.425, -0.012);
+
+const prims = [];
+let nextMuscle = 0, bulk = 1;                               // engrossa os músculos de uma região
+/** volume oval de `a` até `b`, com largura e espessura; `n` aponta para fora do corpo */
+function muscle(bone, tag, a, b, width, thick, n, k = 0.012, id = nextMuscle++) {
+  const u = b.clone().sub(a), len = u.length(); u.normalize();
+  const w = n.clone().addScaledVector(u, -n.dot(u)).normalize();
+  const v = u.clone().cross(w);
+  const c = a.clone().add(b).multiplyScalar(0.5);
+  const r = [len / 2, (width * bulk) / 2, (thick * bulk) / 2];
+  prims.push({ type: 0, bone, tag, id, k, c: [c.x, c.y, c.z], ax: [u.x, u.y, u.z, v.x, v.y, v.z, w.x, w.y, w.z], r, reach: Math.max(...r) });
+}
+/** cilindro de pontas redondas, mais grosso numa ponta que na outra (miolo de osso) */
+function core(bone, a, b, r1, r2, k = 0.02, tag = 'core') {
+  prims.push({ type: 1, bone, tag, id: tag === 'core' ? -1 : nextMuscle++, k, a: [a.x, a.y, a.z], d: [b.x - a.x, b.y - a.y, b.z - a.z], r1, r2 });
+}
+
+function dist(p, x, y, z) {
+  if (p.type === 0) {
+    const dx = x - p.c[0], dy = y - p.c[1], dz = z - p.c[2], m = p.ax, r = p.r;
+    const u = (dx * m[0] + dy * m[1] + dz * m[2]) / r[0], v = (dx * m[3] + dy * m[4] + dz * m[5]) / r[1], w = (dx * m[6] + dy * m[7] + dz * m[8]) / r[2];
+    const k0 = Math.sqrt(u * u + v * v + w * w);
+    const k1 = Math.sqrt((u / r[0]) ** 2 + (v / r[1]) ** 2 + (w / r[2]) ** 2);
+    return k1 === 0 ? -Math.min(r[0], r[1], r[2]) : (k0 * (k0 - 1)) / k1;
+  }
+  const dx = x - p.a[0], dy = y - p.a[1], dz = z - p.a[2], d = p.d;
+  let t = (dx * d[0] + dy * d[1] + dz * d[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return Math.hypot(dx - d[0] * t, dy - d[1] * t, dz - d[2] * t) - (p.r1 + (p.r2 - p.r1) * t);
+}
+
+function anatomy() {
+  const F = V(0, 0, 1), B = V(0, 0, -1);
+  /* tronco: miolo */
+  muscle(0, 'core', V(0, 0.87, -0.006), V(0, 1.05, -0.004), 0.28, 0.17, F, 0.03);
+  muscle(0, 'core', V(0, 0.97, 0), V(0, 1.24, 0.002), 0.22, 0.152, F, 0.03);
+  muscle(0, 'core', V(0, 1.13, 0), V(0, 1.47, -0.01), 0.285, 0.178, F, 0.03);
+  muscle(0, 'core', V(-0.175, 1.40, -0.015), V(0.175, 1.40, -0.015), 0.11, 0.14, F, 0.03);
+  /* pescoço e cabeça */
+  core(0, V(0, 1.44, -0.018), V(0, 1.60, -0.006), 0.068, 0.056, 0.022, 'skin');
+  muscle(0, 'skin', V(0, 1.595, -0.004), V(0, 1.79, 0.0), 0.152, 0.178, F, 0.015, 900);
+  muscle(0, 'skin', V(0, 1.6, 0.022), V(0, 1.7, 0.03), 0.118, 0.12, F, 0.03, 900);
+  muscle(0, 'skin', V(0, 1.7, 0.084), V(0, 1.655, 0.092), 0.022, 0.02, F, 0.016, 900);
+
+  for (const s of SIDES) {
+    const P = (x, y, z) => V(s * x, y, z);
+    muscle(0, 'skin', P(0.073, 1.696, -0.006), P(0.076, 1.656, 0.0), 0.024, 0.014, P(1, 0, 0), 0.006, 900);      // orelha
+    muscle(0, 'm', P(0.052, 1.612, -0.012), P(0.012, 1.462, 0.052), 0.03, 0.026, P(0.6, 0, 1), 0.01);          // pescoço lateral
+    muscle(0, 'm', P(0.012, 1.585, -0.05), P(0.185, 1.45, -0.028), 0.085, 0.052, P(0, 0.7, -0.7), 0.016);      // trapézio
+    muscle(0, 'm', P(0.004, 1.50, -0.074), P(0.135, 1.425, -0.07), 0.07, 0.036, B, 0.01);
+    muscle(0, 'm', P(0.002, 1.19, -0.082), P(0.085, 1.42, -0.082), 0.052, 0.032, B, 0.008);
+    core(0, P(0.018, 1.452, 0.05), P(0.175, 1.452, 0.004), 0.0075, 0.008, 0.02, 'skin');                        // clavícula
+    core(0, P(0.02, 1.505, -0.026), P(0.175, 1.425, -0.02), 0.05, 0.04, 0.024);                                  // base do trapézio
+    muscle(0, 'm', P(0.004, 1.35, 0.08), P(0.17, 1.398, 0.034), 0.098, 0.048, P(0.15, 0, 1), 0.012);          // peitoral
+    muscle(0, 'm', P(0.008, 1.405, 0.074), P(0.17, 1.418, 0.034), 0.055, 0.042, P(0.15, 0.2, 1), 0.007);
+    for (const [y, h, z] of [[1.245, 0.05, 0.072], [1.19, 0.052, 0.072], [1.133, 0.054, 0.071]])               // abdômen
+      muscle(0, 'm', P(0.002, y, z), P(0.062, y + 0.004, z - 0.006), h, 0.032, F, 0.006);
+    muscle(0, 'm', P(0.03, 1.115, 0.064), P(0.018, 0.955, 0.06), 0.056, 0.036, F, 0.008);
+    muscle(0, 'm', P(0.108, 1.235, 0.032), P(0.088, 1.02, 0.046), 0.074, 0.05, P(1, 0, 0.7), 0.012);            // oblíquo
+    for (const [x, y] of [[0.128, 1.292], [0.126, 1.262], [0.12, 1.232]])                                       // serrátil
+      muscle(0, 'm', P(x - 0.036, y - 0.018, 0.062), P(x + 0.016, y + 0.008, 0.034), 0.022, 0.018, P(0.8, 0, 1), 0.009);
+    muscle(0, 'm', P(0.172, 1.39, -0.032), P(0.042, 1.10, -0.07), 0.112, 0.048, P(0.6, 0, -1), 0.016);          // grande dorsal
+    muscle(0, 'm', P(0.045, 1.362, -0.084), P(0.168, 1.40, -0.06), 0.085, 0.04, B, 0.008);                      // escápula
+    muscle(0, 'm', P(0.032, 0.99, -0.072), P(0.028, 1.23, -0.08), 0.05, 0.042, B, 0.008);                       // lombar
+    muscle(0, 'm', P(0.03, 0.975, -0.058), P(0.125, 0.862, -0.062), 0.145, 0.088, B, 0.018);                      // glúteo
+    muscle(0, 'm', P(0.108, 1.055, -0.025), P(0.142, 0.945, -0.022), 0.075, 0.07, P(1, 0, -0.3), 0.012);
+
+    /* pernas */
+    bulk = 1.17;
+    core(0, P(0.088, 0.93, -0.002), P(0.11, 0.51, 0.006), 0.074, 0.042, 0.022);
+    muscle(0, 'm', P(0.146, 0.905, 0.004), P(0.134, 0.535, 0.016), 0.078, 0.062, P(1, 0, 0.5), 0.01);           // quadríceps
+    muscle(0, 'm', P(0.108, 0.91, 0.05), P(0.112, 0.545, 0.042), 0.062, 0.05, F, 0.007);
+    muscle(0, 'm', P(0.07, 0.69, 0.028), P(0.096, 0.508, 0.032), 0.062, 0.056, P(-0.7, 0, 1), 0.008);
+    muscle(0, 'm', P(0.145, 0.945, 0.052), P(0.078, 0.55, 0.008), 0.026, 0.02, P(0, 0, 1), 0.006);
+    muscle(0, 'm', P(0.04, 0.905, 0.0), P(0.088, 0.63, 0.0), 0.088, 0.082, P(-1, 0, 0), 0.014);                 // adutores
+    muscle(0, 'm', P(0.118, 0.89, -0.04), P(0.136, 0.515, -0.018), 0.062, 0.058, P(0.5, 0, -1), 0.008);         // posterior
+    muscle(0, 'm', P(0.07, 0.88, -0.04), P(0.086, 0.515, -0.022), 0.06, 0.056, P(-0.4, 0, -1), 0.008);
+    muscle(0, 'm', P(0.11, 0.538, 0.04), P(0.111, 0.47, 0.034), 0.05, 0.034, F, 0.008);                         // joelho
+    core(0, P(0.11, 0.51, 0.006), P(0.11, 0.49, 0.006), 0.043, 0.041, 0.02);
+    core(0, P(0.11, 0.49, 0.006), P(0.125, 0.07, -0.012), 0.043, 0.031, 0.018, 'skin');
+    muscle(0, 'm', P(0.092, 0.49, -0.036), P(0.108, 0.255, -0.028), 0.07, 0.068, P(-0.5, 0, -1), 0.007);        // panturrilha
+    muscle(0, 'm', P(0.137, 0.488, -0.034), P(0.128, 0.285, -0.028), 0.062, 0.06, P(0.6, 0, -1), 0.007);
+    muscle(0, 'm', P(0.12, 0.38, -0.016), P(0.123, 0.15, -0.016), 0.066, 0.05, B, 0.012);
+    muscle(0, 'm', P(0.13, 0.468, 0.02), P(0.128, 0.19, 0.01), 0.036, 0.034, P(1, 0, 1), 0.008);                // canela
+    core(0, P(0.12, 0.2, -0.03), P(0.125, 0.085, -0.028), 0.013, 0.012, 0.012, 'skin');
+    bulk = 1;
+  }
+
+  /* braços, no referencial de cada osso: t = ao longo, o = para fora, f = para a frente */
+  SIDES.forEach((s, side) => {
+    const dir = V(s * Math.sin(ABD), -Math.cos(ABD), 0);
+    const out = V(s * Math.cos(ABD), Math.sin(ABD), 0);
+    const front = V(0, 0, 1);
+    const sh = SHOULDER(s), el = sh.clone().addScaledVector(dir, L1);
+    const U = (t, o, f) => sh.clone().addScaledVector(dir, t).addScaledVector(out, o).addScaledVector(front, f);
+    const A = (t, o, f) => el.clone().addScaledVector(dir, t).addScaledVector(out, o).addScaledVector(front, f);
+    const N = (o, f) => out.clone().multiplyScalar(o).addScaledVector(front, f);
+    const up = 1 + side, fo = 3 + side;
+    bulk = 1.12;
+
+    core(up, U(0.0, 0, 0), U(L1, 0, 0), 0.036, 0.027, 0.016);
+    muscle(up, 'm', U(-0.036, 0.0, 0), U(0.142, 0.016, 0.004), 0.082, 0.062, N(1, 0), 0.009);                   // deltoide lateral
+    muscle(up, 'm', U(-0.022, -0.012, 0.026), U(0.132, 0.012, 0.012), 0.058, 0.052, N(0.3, 1), 0.007);          // anterior
+    muscle(up, 'm', U(-0.018, -0.012, -0.028), U(0.125, 0.012, -0.012), 0.058, 0.05, N(0.3, -1), 0.007);        // posterior
+    muscle(up, 'bi', U(0.075, 0.011, 0.025), U(0.272, 0.005, 0.016), 0.04, 0.052, N(0, 1), 0.004);              // bíceps (2 cabeças)
+    muscle(up, 'bi', U(0.07, -0.016, 0.022), U(0.268, -0.002, 0.016), 0.038, 0.05, N(-0.3, 1), 0.004);
+    muscle(up, 'm', U(0.16, 0.025, 0.004), U(L1 + 0.004, 0.016, 0.006), 0.032, 0.034, N(1, 0), 0.005);          // braquial
+    muscle(up, 'm', U(0.055, 0.02, -0.024), U(0.235, 0.012, -0.022), 0.048, 0.046, N(0.6, -1), 0.006);          // tríceps
+    muscle(up, 'm', U(0.04, -0.014, -0.028), U(0.25, -0.002, -0.022), 0.048, 0.048, N(-0.4, -1), 0.006);
+    muscle(up, 'm', U(0.2, 0.0, -0.022), U(L1 + 0.01, 0.0, -0.022), 0.032, 0.022, N(0, -1), 0.01);
+    core(up, U(L1 - 0.012, 0, -0.01), U(L1 + 0.004, 0, -0.012), 0.027, 0.025, 0.014);                            // cotovelo
+
+    core(fo, A(0.0, 0, 0), A(L2, 0, 0), 0.028, 0.018, 0.012);
+    muscle(fo, 'fore', A(-0.05, 0.02, 0.008), A(0.17, 0.016, 0.01), 0.042, 0.04, N(1, 0.4), 0.007);
+    muscle(fo, 'fore', A(-0.012, -0.022, 0.01), A(0.19, -0.008, 0.012), 0.046, 0.04, N(-0.6, 1), 0.006);
+    muscle(fo, 'fore', A(0.012, 0.0, 0.021), A(0.205, 0.0, 0.012), 0.034, 0.028, N(0, 1), 0.005);
+    muscle(fo, 'fore', A(-0.004, 0.012, -0.019), A(0.19, 0.008, -0.01), 0.04, 0.034, N(0.4, -1), 0.006);
+    muscle(fo, 'skin', A(0.2, 0, 0), A(L2 + 0.015, 0, -0.004), 0.046, 0.032, N(0, 1), 0.012, 910);
+
+    /* mão fechada em volta da barra (barra no ponto t = L2 + PALM, f = 0) */
+    bulk = 1;
+    const c = L2 + PALM, R = 0.0235;
+    muscle(fo, 'skin', A(L2 - 0.008, 0, -0.006), A(c + 0.016, 0, -0.024), 0.074, 0.028, N(0, -1), 0.008, 910);
+    [-0.027, -0.009, 0.009, 0.027].forEach((x) => {
+      const q = (deg) => { const a = (deg * Math.PI) / 180; return A(c + R * Math.sin(a), x, -R * Math.cos(a)); };
+      [[20, 90, 0.0095], [90, 165, 0.009], [165, 235, 0.0082]].forEach(([a0, a1, r]) => core(fo, q(a0), q(a1), r, r * 0.95, 0.0035, 'skin'));
+    });
+    core(fo, A(L2 + 0.008, 0.032, -0.008), A(c - 0.02, 0.042, 0.016), 0.0135, 0.0105, 0.007, 'skin');            // polegar
+    core(fo, A(c - 0.02, 0.042, 0.016), A(c + 0.004, 0.03, 0.029), 0.0105, 0.0088, 0.004, 'skin');
+  });
+}
+
+/** Funde todos os volumes numa malha contínua (grade + "surface nets"). */
+function polygonize(h) {
+  const min = [-0.52, 0.04, -0.17], max = [0.52, 1.83, 0.17];
+  const dim = [0, 1, 2].map((i) => Math.ceil((max[i] - min[i]) / h) + 1);
+  const [nx, ny, nz] = dim;
+  const f = new Float32Array(nx * ny * nz).fill(1);
+  for (const p of prims) {
+    let lo, hi;
+    if (p.type === 0) { lo = p.c.map((c) => c - p.reach); hi = p.c.map((c) => c + p.reach); }
+    else { const r = Math.max(p.r1, p.r2); lo = p.a.map((a, i) => Math.min(a, a + p.d[i]) - r); hi = p.a.map((a, i) => Math.max(a, a + p.d[i]) + r); }
+    const m = p.k + 2 * h;
+    const i0 = lo.map((v, i) => Math.max(0, Math.floor((v - m - min[i]) / h)));
+    const i1 = hi.map((v, i) => Math.min(dim[i] - 1, Math.ceil((v + m - min[i]) / h)));
+    for (let z = i0[2]; z <= i1[2]; z++) for (let y = i0[1]; y <= i1[1]; y++) {
+      let n = i0[0] + nx * (y + ny * z);
+      for (let x = i0[0]; x <= i1[0]; x++, n++) {
+        const a = f[n], b = dist(p, min[0] + x * h, min[1] + y * h, min[2] + z * h);
+        const q = Math.max(p.k - Math.abs(a - b), 0) / p.k;
+        f[n] = Math.min(a, b) - q * q * p.k * 0.25;
+      }
+    }
+  }
+  const cell = new Int32Array(nx * ny * nz).fill(-1), pos = [];
+  const off = [0, 1, nx, nx + 1, nx * ny, nx * ny + 1, nx * ny + nx, nx * ny + nx + 1];
+  const EDGES = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  const val = new Float64Array(8);
+  for (let z = 0; z < nz - 1; z++) for (let y = 0; y < ny - 1; y++) for (let x = 0; x < nx - 1; x++) {
+    const n = x + nx * (y + ny * z);
+    let mask = 0;
+    for (let c = 0; c < 8; c++) { val[c] = f[n + off[c]]; if (val[c] < 0) mask |= 1 << c; }
+    if (mask === 0 || mask === 255) continue;
+    let sx = 0, sy = 0, sz = 0, count = 0;
+    for (const [a, b] of EDGES) {
+      if ((val[a] < 0) === (val[b] < 0)) continue;
+      const t = val[a] / (val[a] - val[b]);
+      sx += (a & 1) + ((b & 1) - (a & 1)) * t;
+      sy += ((a >> 1) & 1) + (((b >> 1) & 1) - ((a >> 1) & 1)) * t;
+      sz += ((a >> 2) & 1) + (((b >> 2) & 1) - ((a >> 2) & 1)) * t;
+      count++;
+    }
+    cell[n] = pos.length / 3;
+    pos.push(min[0] + (x + sx / count) * h, min[1] + (y + sy / count) * h, min[2] + (z + sz / count) * h);
+  }
+  const idx = [], step = [1, nx, nx * ny];
+  for (let z = 1; z < nz - 1; z++) for (let y = 1; y < ny - 1; y++) for (let x = 1; x < nx - 1; x++) {
+    const n = x + nx * (y + ny * z), inside = f[n] < 0;
+    for (let d = 0; d < 3; d++) {
+      if ((f[n + step[d]] < 0) === inside) continue;
+      const u = step[(d + 1) % 3], v = step[(d + 2) % 3];
+      const a = cell[n - u - v], b = cell[n - v], c = cell[n], e = cell[n - u];
+      if (a < 0 || b < 0 || c < 0 || e < 0) continue;
+      if (inside) idx.push(a, b, c, a, c, e); else idx.push(a, c, b, a, e, c);
+    }
+  }
+  /* alisa os degraus da grade */
+  const count = pos.length / 3;
+  let cur = Float32Array.from(pos);
+  const sum = new Float32Array(count * 3), deg = new Float32Array(count);
+  for (let it = 0; it < 3; it++) {
+    sum.fill(0); deg.fill(0);
+    for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = idx[t + e], b = idx[t + ((e + 1) % 3)];
+      for (let k = 0; k < 3; k++) { sum[a * 3 + k] += cur[b * 3 + k]; sum[b * 3 + k] += cur[a * 3 + k]; }
+      deg[a]++; deg[b]++;
+    }
+    const next = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) next[i * 3 + k] = deg[i] ? cur[i * 3 + k] * 0.4 + (sum[i * 3 + k] / deg[i]) * 0.6 : cur[i * 3 + k];
+    cur = next;
+  }
+  return { pos: cur, idx };
+}
+
+/** cor (sulcos entre músculos), ligação aos ossos e inchaço do bíceps, vértice a vértice */
+function dress({ pos, idx }) {
+  const count = pos.length / 3;
+  const color = new Float32Array(count * 3), bi = new Uint16Array(count * 4), bw = new Float32Array(count * 4), swell = new Float32Array(count * 3);
+  const C = (hex) => new THREE.Color(hex);
+  const TONE = { m: C(0xc3c7ce), core: C(0xb9bdc5), skin: C(0xc9cdd3), bi: C(0x0874ec), fore: C(0x84bbf5) };
+  const GROOVE = { m: C(0x8b909a), core: C(0x8b909a), skin: C(0xa9adb5), bi: C(0x064a98), fore: C(0x4e86c4) };
+  const SHORT = C(0x2d2e34), SHORT_LINE = C(0x1b1c20);
+  const near = prims.map((p) => {
+    if (p.type === 0) return [p.c[0], p.c[1], p.c[2], p.reach + 0.06];
+    return [p.a[0] + p.d[0] / 2, p.a[1] + p.d[1] / 2, p.a[2] + p.d[2] / 2, Math.hypot(...p.d) / 2 + Math.max(p.r1, p.r2) + 0.06];
+  });
+  const best = new Float64Array(5), c = new THREE.Color();
+  const frames = SIDES.map((s) => ({
+    sh: SHOULDER(s), dir: V(s * Math.sin(ABD), -Math.cos(ABD), 0), out: V(s * Math.cos(ABD), Math.sin(ABD), 0),
+  }));
+  for (let i = 0; i < count; i++) {
+    const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+    best.fill(1);
+    let d1 = 1, p1 = null;
+    const two = { skin: [1, 1, -3, -3], m: [1, 1, -3, -3] };   // 2 volumes mais próximos de cada família
+    for (let j = 0; j < prims.length; j++) {
+      const q = near[j];
+      if (Math.abs(x - q[0]) > q[3] || Math.abs(y - q[1]) > q[3] || Math.abs(z - q[2]) > q[3]) continue;
+      const p = prims[j], d = dist(p, x, y, z);
+      if (d < best[p.bone]) best[p.bone] = d;
+      if (p.tag === 'core') continue;
+      if (d < d1) { d1 = d; p1 = p; }
+      const t2 = two[p.tag === 'skin' ? 'skin' : 'm'];
+      if (d < t2[0]) { if (t2[2] !== p.id) { t2[1] = t2[0]; t2[3] = t2[2]; } t2[0] = d; t2[2] = p.id; }
+      else if (d < t2[1] && p.id !== t2[2]) { t2[1] = d; t2[3] = p.id; }
+    }
+    /* ossos: o peso cai conforme o vértice se afasta dos volumes daquele osso */
+    const dmin = Math.min(...best);
+    let total = 0, k = 0;
+    for (let b = 0; b < 5 && k < 4; b++) {
+      const v = Math.exp(-(best[b] - dmin) / 0.013);
+      if (v > 0.02) { bi[i * 4 + k] = b; bw[i * 4 + k] = v; total += v; k++; }
+    }
+    for (let j = 0; j < k; j++) bw[i * 4 + j] /= total;
+    /* cor */
+    const tag = p1 && d1 < 0.012 ? p1.tag : 'core';
+    const near2 = p1 ? two[p1.tag === 'skin' ? 'skin' : 'm'] : null;
+    const edge = near2 && d1 < 0.01 && near2[3] !== -3 ? Math.min(1, Math.max(0, (near2[1] - near2[0]) / 0.0075)) : tag === 'core' ? 0.82 : 1;
+    const shorts = best[0] === dmin && y > 0.7 && y < 1.062;
+    if (shorts) c.copy(SHORT_LINE).lerp(SHORT, y > 1.04 || y < 0.718 ? 0 : 0.35 + 0.65 * edge);
+    else c.copy(GROOVE[tag]).lerp(TONE[tag], tag === 'skin' ? 0.6 + 0.4 * edge : edge);
+    color.set([c.r, c.g, c.b], i * 3);
+    /* bíceps contraído: sobe e encurta */
+    for (const fr of frames) {
+      const dx = x - fr.sh.x, dy = y - fr.sh.y, dz = z - fr.sh.z;
+      const t = dx * fr.dir.x + dy * fr.dir.y, o = dx * fr.out.x + dy * fr.out.y;
+      if (t < 0.05 || t > 0.3 || Math.abs(o) > 0.06 || dz < 0) continue;
+      const front = Math.min(1, dz / 0.025);
+      const g = Math.exp(-(((t - 0.16) / 0.052) ** 2)) * front;
+      const pull = (0.16 - t) * 0.22 * front;
+      swell[i * 3] += fr.out.x * o * 0.22 * g + fr.dir.x * pull;
+      swell[i * 3 + 1] += fr.out.y * o * 0.22 * g + fr.dir.y * pull;
+      swell[i * 3 + 2] += 0.02 * g;
+    }
+  }
+  const mean = new Float32Array(count * 3), hits = new Float32Array(count);
+  for (let it = 0; it < 2; it++) {
+    mean.fill(0); hits.fill(0);
+    for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = idx[t + e], b = idx[t + ((e + 1) % 3)];
+      for (let k = 0; k < 3; k++) { mean[a * 3 + k] += color[b * 3 + k]; mean[b * 3 + k] += color[a * 3 + k]; }
+      hits[a]++; hits[b]++;
+    }
+    for (let i = 0; i < count * 3; i++) { const h = hits[(i / 3) | 0]; if (h) color[i] = color[i] * 0.45 + (mean[i] / h) * 0.55; }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(color, 3));
+  geo.setAttribute('skinIndex', new THREE.BufferAttribute(bi, 4));
+  geo.setAttribute('skinWeight', new THREE.BufferAttribute(bw, 4));
+  geo.morphAttributes.position = [new THREE.BufferAttribute(swell, 3)];
+  geo.morphTargetsRelative = true;
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Aponta o eixo Y do osso de `from` para `to`, sem torcer (a frente do braço continua à frente). */
+function aim(bone, from, to) {
+  const y = to.clone().sub(from).normalize();
+  const ref = y.clone().cross(V(1, 0, 0));
+  const z = ref.addScaledVector(y, -ref.dot(y)).normalize();
+  bone.position.copy(from);
+  bone.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(y.clone().cross(z), y, z));
+}
+
+/* ---------- barra, cabo e torre ---------- */
+const bar = new THREE.Group(); scene.add(bar);
+const cylX = (r, len) => new THREE.CylinderGeometry(r, r, len, 32).rotateZ(Math.PI / 2);
+add(bar, cylX(0.0125, 0.64), MAT.steel);
+for (const s of [-1, 1]) { add(bar, cylX(0.0165, 0.06), MAT.plate, s * 0.265); add(bar, cylX(0.019, 0.018), MAT.steel, s * 0.325); }
+add(bar, new THREE.TorusGeometry(0.022, 0.006, 12, 32).rotateY(Math.PI / 2), MAT.steel, 0, 0, 0.03);
+
+const rig = new THREE.Group(), tower = new THREE.Group(); scene.add(rig); rig.add(tower);
+const beam = (a, b, t = 0.055, mat = MAT.frame, to = tower) => { const m = add(to, box(t, a.distanceTo(b) + t, t, t * 0.28), mat); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); return m; };
+for (const x of [-0.24, 0.24]) { beam(V(x, 0.03, 0.98), V(x, 1.86, 0.98)); beam(V(x, 0.03, 0.62), V(x, 0.03, 1.06)); }
+beam(V(-0.24, 1.86, 0.98), V(0.24, 1.86, 0.98));
+beam(V(-0.24, 0.03, 0.66), V(0.24, 0.03, 0.66));
+for (const x of [-0.085, 0.085]) add(tower, new THREE.CylinderGeometry(0.01, 0.01, 1.8, 16), MAT.steel, x, 0.95, 0.98);
+for (let i = 0; i < 6; i++) add(tower, box(0.3, 0.052, 0.13, 0.012), MAT.plate, 0, 0.12 + i * 0.056, 0.98);
+const stack = new THREE.Group(); tower.add(stack);
+for (let i = 6; i < 10; i++) add(stack, box(0.3, 0.052, 0.13, 0.012), MAT.plate, 0, 0.12 + i * 0.056, 0.98);
+add(stack, box(0.05, 0.022, 0.03, 0.008), MAT.blue, 0, 0.12 + 6 * 0.056, 0.906);
+const wheel = (y, z, to) => { add(to, new THREE.TorusGeometry(0.05, 0.012, 16, 48).rotateY(Math.PI / 2), MAT.plate, 0, y, z); add(to, cylX(0.014, 0.05), MAT.steel, 0, y, z); };
+const LOW = V(0, 0.15, 0.66);
+wheel(LOW.y - 0.01, LOW.z + 0.05, rig); wheel(1.78, 0.92, tower);
+beam(V(0, 0.03, 0.72), V(0, 0.14, 0.72), 0.035, MAT.frame, rig);
+const cord = (to) => add(to, new THREE.CylinderGeometry(0.0055, 0.0055, 1, 10), MAT.plate);
+const stretch = (m, a, b) => { m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.y = a.distanceTo(b); m.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); };
+const cable = cord(rig), riser = cord(tower);
+
+for (const s of SIDES) {                                                        // tênis
+  add(scene, box(0.106, 0.072, 0.25, 0.034), MAT.shoe, s * 0.127, 0.056, 0.03);
+  add(scene, box(0.114, 0.028, 0.26, 0.013), MAT.body, s * 0.127, 0.015, 0.03);
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.12 }));
+floor.receiveShadow = true; scene.add(floor);
+
+/* ---------- movimento ---------- */
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);           // começa e termina sem tranco
+/* a mão sobe rente ao corpo: braços quase estendidos embaixo, barra na base do peito em cima */
+const PATH = new THREE.CatmullRomCurve3([V(0, 0.8, 0.15), V(0, 0.94, 0.168), V(0, 1.09, 0.158), V(0, 1.23, 0.172)]);
+let man = null, arms = [];
+
+function build() {
+  anatomy();
+  const geo = dress(polygonize(0.0049));
+  man = new THREE.SkinnedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.52, metalness: 0, envMapIntensity: 0.6 }));
+  man.castShadow = true; man.receiveShadow = true; man.frustumCulled = false;
+  const bones = [0, 1, 2, 3, 4].map(() => new THREE.Bone());
+  arms = SIDES.map((s, side) => {
+    const dir = V(s * Math.sin(ABD), -Math.cos(ABD), 0);
+    const sh = SHOULDER(s), el = sh.clone().addScaledVector(dir, L1);
+    const upper = bones[1 + side], fore = bones[3 + side];
+    aim(upper, sh, el); aim(fore, el, el.clone().add(dir));
+    return { s, upper, fore };
+  });
+  man.add(...bones);
+  scene.add(man);
+  man.updateMatrixWorld(true);
+  man.bind(new THREE.Skeleton(bones));
+}
+
+function pose(s) {
+  const grip = PATH.getPoint(s);
+  bar.position.copy(grip);
+  const l2 = L2 + PALM;
+  for (const a of arms) {
+    const shoulder = SHOULDER(a.s);
+    shoulder.z = mix(-0.012, -0.032, s);                               // ombro puxa um pouco para trás
+    const target = V(a.s * 0.205, grip.y, grip.z);
+    const dir = target.clone().sub(shoulder);
+    const d = Math.min(dir.length(), L1 + l2 - 0.001);
+    dir.normalize();
+    const k = (L1 * L1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - k * k));
+    const pole = V(a.s * 0.16, -0.25, -1);                              // cotovelo vai para trás
+    pole.addScaledVector(dir, -pole.dot(dir)).normalize();
+    const elbow = shoulder.clone().addScaledVector(dir, k).addScaledVector(pole, h);
+    aim(a.upper, shoulder, elbow);
+    aim(a.fore, elbow, shoulder.clone().addScaledVector(dir, d));
+  }
+  man.morphTargetInfluences[0] = s;
+  const hook = V(0, grip.y, grip.z + 0.052);
+  stretch(cable, hook, LOW);
+  const lift = hook.distanceTo(LOW) - PATH.getPoint(0).add(V(0, 0, 0.052)).distanceTo(LOW);
+  stack.position.y = Math.max(0, lift * 0.55);
+  stretch(riser, V(0, 0.12 + 9 * 0.056 + stack.position.y + 0.03, 0.98), V(0, 1.78, 0.97));
+}
+
+const UP = 1.6, HOLD = 0.35, DOWN = 2.2, REST = 0.15;
+function at(t) {
+  t %= UP + HOLD + DOWN + REST;
+  if (t < UP) return [ease(t / UP), 'Cotovelos para trás, barra rente ao corpo'];
+  if (t < UP + HOLD) return [1, 'Contraia o bíceps no topo'];
+  if (t < UP + HOLD + DOWN) return [1 - ease((t - UP - HOLD) / DOWN), 'Desça devagar até estender os braços'];
+  return [0, 'Desça devagar até estender os braços'];
+}
+
+/* ---------- câmera e controles ---------- */
+const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 30);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableZoom = false; controls.enablePan = false;
+controls.minPolarAngle = 0.9; controls.maxPolarAngle = 1.62;
+const WIDE = V(0, 0.93, 0.34);
+const VIEWS = {
+  lado: { a: 94, target: WIDE, r: 4.3, lift: 0.55 },
+  tres: { a: 56, target: WIDE, r: 4.3, lift: 0.55 },
+  frente: { a: 16, target: V(0, 0.93, 0.05), r: 3.9, lift: 0.4 },
+  perto: { a: 48, target: V(0.03, 1.2, 0.03), r: 2.05, lift: 0.18 },
+  costas: { a: 155, target: V(0, 0.93, 0.05), r: 3.9, lift: 0.4 },
+};
+function view(name) {
+  const v = VIEWS[name], a = (v.a * Math.PI) / 180;
+  controls.target.copy(v.target);
+  camera.position.set(v.target.x + Math.sin(a) * v.r, v.target.y + v.lift, v.target.z + Math.cos(a) * v.r);
+  tower.visible = name === 'lado' || name === 'tres' || name === 'costas';   // nas outras a torre taparia o boneco
+  controls.update();
+  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
+}
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => man && view(b.dataset.view)));
+const playBtn = document.getElementById('play');
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, clock = playing ? 0 : UP, prev = null;
+const setPlaying = (p) => { playing = p; playBtn.textContent = p ? 'Pausar' : 'Continuar'; playBtn.setAttribute('aria-pressed', String(!p)); };
+playBtn.addEventListener('click', () => setPlaying(!playing));
+setPlaying(playing);
+
+const phase = document.getElementById('phase');
+const big = document.getElementById('big').getContext('2d');
+const thumb = document.getElementById('thumb').getContext('2d');
+function draw() {
+  const [s, label] = at(clock);
+  pose(s);
+  if (phase.textContent !== label) phase.textContent = label;
+  renderer.render(scene, camera);
+  big.clearRect(0, 0, 440, 440);
+  big.drawImage(renderer.domElement, 0, 0, 440, 440);
+}
+function start() {
+  const began = performance.now();
+  build();
+  const built = Math.round(performance.now() - began);
+  wait.remove();
+  view('perto'); pose(1); rig.visible = false;                        // miniatura parada, no alto do movimento
+  renderer.render(scene, camera);
+  thumb.drawImage(renderer.domElement, 120, 100, 720, 720, 0, 0, 132, 132);
+  rig.visible = true;
+  view('tres'); draw();
+  renderer.setAnimationLoop((now) => {
+    if (playing && prev != null) clock += Math.min(0.1, (now - prev) / 1000);
+    prev = now;
+    draw();
+  });
+  window.reps = { built, vertices: man.geometry.attributes.position.count, freeze(t, v) { setPlaying(false); clock = t; if (v) view(v); draw(); } };
+}
+setTimeout(() => { try { start(); } catch (e) { wait.textContent = 'Não consegui montar o boneco: ' + e.message; throw e; } }, 30);
+</script>
+</body>
+</html>
