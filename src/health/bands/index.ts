@@ -14,6 +14,7 @@ export {
 } from './qc/driver';
 export { bleAvailable, createBleManager, ensureBlePermissions } from './qc/bleClient';
 export { addReading, shouldAutoMeasure, AUTO_MEASURE_AFTER_MS, type BloodPressureReading } from './history';
+export { measureInBackground, BACKGROUND_MEASURE_AFTER_MS, type BackgroundMeasure } from './background';
 
 /** Cria o driver da pulseira QC (H59…) ou null se o Bluetooth nativo não existe (Expo Go, web, build sem o módulo). */
 export function createBandDriver(): HealthBandDriver | null {

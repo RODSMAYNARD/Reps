@@ -40,6 +40,13 @@ Object.assign(PT, {
   'Oxygen saturation': 'Oxigenação',
   'Measure blood pressure': 'Medir pressão arterial',
   'Blood pressure history': 'Histórico de pressão',
+  'Measure with the app closed': 'Medir com o app fechado',
+  'About every hour. Android may delay it to save battery. Keep the band on and near the phone.': 'Mais ou menos de hora em hora. O Android pode atrasar para poupar bateria. Deixe a pulseira no pulso e perto do celular.',
+  'Your phone didn\'t allow background measurement. Check the battery settings for Reps.': 'Seu celular não permitiu a medição em segundo plano. Confira as configurações de bateria do Reps.',
+  'Last time with the app closed': 'Última vez com o app fechado',
+  'measured': 'mediu',
+  'no reading': 'sem leitura',
+  'band out of reach': 'pulseira fora de alcance',
   'Measured by itself when you open this screen, at most every 10 minutes.': 'Medida sozinha quando você abre esta tela, no máximo a cada 10 minutos.',
   'Measuring blood pressure… about 30 seconds. Stay still, with the band snug on your wrist and your arm at heart level.': 'Medindo a pressão arterial… cerca de 30 segundos. Fique parado, com a pulseira justa no pulso e o braço na altura do coração.',
 });

@@ -68,6 +68,15 @@ A afirmação inicial de que "a pulseira só fala com um app por vez" estava **e
 - Como todos recebem as respostas uns dos outros, o driver filtra por comando e, nas medições, por tipo. Se dois apps pedirem os **mesmos passos ou a mesma medição ao mesmo tempo**, as respostas podem se misturar (não observado).
 - iOS: não testado; o campo de endereço não aparece (o iOS não usa endereço).
 
+## Medição com o app fechado (código pronto em 2026-12-07, **ainda não testado**)
+- `expo-background-task` + `expo-task-manager` (WorkManager): pede para rodar a cada 60 min; o Android pode atrasar ou pular, conforme a economia de bateria do fabricante.
+- Regra no módulo (`background.ts`, 4 testes): pula se há medição de menos de 45 min; conecta pelo endereço pareado, mede, desconecta; se a tela já está conectada, usa a conexão dela.
+- Lado do app: `src/lib/band.ts`, importado pelo novo `index.js` (a tarefa precisa existir antes das rotas). Um driver único para tela e tarefa.
+- Tela: chave "Medir com o app fechado" (ligada por padrão quando há pulseira; só Android) e "Última vez com o app fechado" para conferir.
+- **Exige build novo.** No app instalado antes disso a chave aparece desligada, com "Precisa da versão mais nova do app" (conferido; o resto continua funcionando).
+- Testar com um build `preview`: o build de desenvolvimento depende do computador para carregar o código.
+- A conferir no aparelho: se roda com o app fechado, de quanto em quanto tempo, e se os temporizadores da medição funcionam sem tela.
+
 ## Como copiar para outro app (ProteinWay)
 1. Copie a pasta `src/health/bands/` inteira (inclui testes e a fixture) para o mesmo caminho no outro app. Ela só depende de `react-native` e, opcionalmente, de `react-native-ble-plx`.
 2. No outro app: instale `react-native-ble-plx` (`npx expo install react-native-ble-plx`), adicione o plugin no `app.json` (veja o do Reps: `isBackgroundEnabled: false`, `neverForLocation: true`, texto do Bluetooth) e as permissões Android `BLUETOOTH_SCAN` e `BLUETOOTH_CONNECT`. Precisa de build de desenvolvimento.

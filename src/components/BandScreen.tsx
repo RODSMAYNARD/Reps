@@ -2,8 +2,9 @@ import '../i18n/bandText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, ScrollView, View } from 'react-native';
-import { addReading, bleAvailable, createBandDriver, ensureBlePermissions, normalizeAddress, pickDay, shouldAutoMeasure, type BandDevice, type BloodPressureReading, type HealthBandDriver } from '../health/bands';
+import { ActivityIndicator, AppState, KeyboardAvoidingView, Linking, Platform, ScrollView, Switch, View } from 'react-native';
+import { bleAvailable, ensureBlePermissions, normalizeAddress, pickDay, shouldAutoMeasure, type BandDevice, type BloodPressureReading, type HealthBandDriver } from '../health/bands';
+import { appendReading, backgroundAvailable, backgroundEnabled, BAND_KEYS, getBandDriver, readHistory, setBackgroundEnabled, syncBackground, type BackgroundRun } from '../lib/band';
 import { tr, locale } from '../lib/i18n';
 import { colors, radius } from '../lib/theme';
 import { PlainText, Text, TextInput } from './Text';
@@ -12,11 +13,6 @@ import { Btn, Header, Screen } from './ui';
 type Status = 'idle' | 'searching' | 'connecting' | 'connected';
 interface Paired { id: string; name: string }
 interface LastSync { at: number; steps: number; distanceM: number; battery: number | null }
-
-const KEY_PAIRED = 'reps:band:paired';
-const KEY_SYNC = 'reps:band:last';
-const KEY_BP = 'reps:band:bp';
-const KEY_BP_HISTORY = 'reps:band:bp-history';
 
 const todayIso = () => {
   const d = new Date();
@@ -41,12 +37,15 @@ export default function BandScreen() {
   const [error, setError] = useState<string | null>(null);
   const [needsSettings, setNeedsSettings] = useState(false);
   const [address, setAddress] = useState('');
+  const [bgOn, setBgOn] = useState(true);
+  const [bgRun, setBgRun] = useState<BackgroundRun | null>(null);
+  const offRef = useRef<(() => void) | null>(null);
 
   const getDriver = useCallback((): HealthBandDriver | null => {
     if (driverRef.current) return driverRef.current;
-    const d = createBandDriver();
+    const d = getBandDriver();
     if (!d) return null;
-    d.onDisconnected(() => { setStatus('idle'); setError('The band disconnected.'); });
+    offRef.current = d.onDisconnected(() => { setStatus('idle'); setError('The band disconnected.'); });
     driverRef.current = d;
     return d;
   }, []);
@@ -61,7 +60,8 @@ export default function BandScreen() {
       // saiu da tela enquanto conectava: não ficar segurando a pulseira
       if (!aliveRef.current) { await d.disconnect(); return false; }
       setPaired(dev);
-      await AsyncStorage.setItem(KEY_PAIRED, JSON.stringify(dev));
+      await AsyncStorage.setItem(BAND_KEYS.paired, JSON.stringify(dev));
+      void syncBackground();
       setStatus('connected');
       setBattery((await d.battery()).level);
       return true;
@@ -82,7 +82,7 @@ export default function BandScreen() {
       const day = pickDay(await d.syncSteps(3), todayIso());
       const next: LastSync = { at: Date.now(), steps: day?.steps ?? 0, distanceM: day?.distanceM ?? 0, battery: b };
       setLast(next);
-      await AsyncStorage.setItem(KEY_SYNC, JSON.stringify(next));
+      await AsyncStorage.setItem(BAND_KEYS.sync, JSON.stringify(next));
     } catch {
       setError("Couldn't connect. Wake the band, keep it close and try again.");
     }
@@ -96,10 +96,9 @@ export default function BandScreen() {
     try {
       const r = await d.measureBloodPressure();
       if (r) {
-        const next = addReading(readingsRef.current, { ...r, at: Date.now() });
+        const next = await appendReading({ ...r, at: Date.now() });
         readingsRef.current = next;
         setReadings(next);
-        await AsyncStorage.setItem(KEY_BP_HISTORY, JSON.stringify(next));
       } else setError("Couldn't get a reading. Check the fit and try again.");
     } catch {
       setError('The band disconnected.');
@@ -107,16 +106,28 @@ export default function BandScreen() {
     busyRef.current = false; setBusy(null);
   }, []);
 
+  /** Histórico e última tentativa em segundo plano (a tarefa escreve enquanto a tela não está olhando). */
+  const reload = useCallback(async () => {
+    const history = await readHistory();
+    readingsRef.current = history;
+    setReadings(history);
+    const run = await AsyncStorage.getItem(BAND_KEYS.backgroundRun);
+    setBgRun(run ? JSON.parse(run) : null);
+  }, []);
+
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => { if (s === 'active') void reload(); });
+    return () => sub.remove();
+  }, [reload]);
+
   // Ao abrir a tela com uma pulseira já pareada: reconecta, sincroniza e mede a pressão sozinho.
   useEffect(() => {
     aliveRef.current = true;
     (async () => {
-      const [p, l, h, old] = await Promise.all([KEY_PAIRED, KEY_SYNC, KEY_BP_HISTORY, KEY_BP].map((k) => AsyncStorage.getItem(k)));
+      const [p, l] = await Promise.all([BAND_KEYS.paired, BAND_KEYS.sync].map((k) => AsyncStorage.getItem(k)));
       if (l) setLast(JSON.parse(l));
-      // `old` = única medição guardada pela versão anterior
-      const history: BloodPressureReading[] = h ? JSON.parse(h) : old ? [JSON.parse(old)] : [];
-      readingsRef.current = history;
-      setReadings(history);
+      await reload();
+      setBgOn(await backgroundEnabled());
       if (!p) return;
       const dev: Paired = JSON.parse(p);
       setPaired(dev);
@@ -126,8 +137,13 @@ export default function BandScreen() {
       await sync();
       if (aliveRef.current && shouldAutoMeasure(readingsRef.current, Date.now())) await measureBp();
     })().catch(() => {});
-    return () => { aliveRef.current = false; void driverRef.current?.disconnect(); };
-  }, [connect, sync, measureBp]);
+    return () => {
+      aliveRef.current = false;
+      offRef.current?.();
+      void driverRef.current?.disconnect();
+      driverRef.current = null;
+    };
+  }, [connect, sync, measureBp, reload]);
 
   const search = async () => {
     setError(null); setNeedsSettings(false);
@@ -169,7 +185,9 @@ export default function BandScreen() {
 
   const forget = async () => {
     await driverRef.current?.disconnect();
-    await AsyncStorage.multiRemove([KEY_PAIRED, KEY_SYNC, KEY_BP, KEY_BP_HISTORY]);
+    await AsyncStorage.multiRemove([BAND_KEYS.paired, BAND_KEYS.sync, BAND_KEYS.oldBp, BAND_KEYS.history, BAND_KEYS.backgroundRun]);
+    await syncBackground();
+    setBgRun(null);
     readingsRef.current = [];
     setPaired(null); setLast(null); setBattery(null); setHr(null); setReadings([]); setStatus('idle');
   };
@@ -250,6 +268,25 @@ export default function BandScreen() {
             <PlainText style={{ color: colors.faint, fontSize: 12, marginTop: 10 }}>
               {`${tr('Last sync')}: ${last ? new Date(last.at).toLocaleString() : tr('Never')}`}
             </PlainText>
+          </Card>
+        )}
+
+        {paired && Platform.OS === 'android' && (
+          <Card>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Text style={{ flex: 1, fontWeight: '700', color: colors.text, fontSize: 16 }}>Measure with the app closed</Text>
+              <Switch
+                value={backgroundAvailable && bgOn} disabled={!backgroundAvailable}
+                onValueChange={(v) => { setBgOn(v); void setBackgroundEnabled(v).then((ok) => { if (!ok) setError("Your phone didn't allow background measurement. Check the battery settings for Reps."); }); }}
+                trackColor={{ true: colors.primary }}
+              />
+            </View>
+            <Text style={{ color: colors.muted, marginTop: 6 }}>{backgroundAvailable ? 'About every hour. Android may delay it to save battery. Keep the band on and near the phone.' : 'Needs the latest app version'}</Text>
+            {backgroundAvailable && (
+              <PlainText style={{ color: colors.faint, fontSize: 12, marginTop: 8 }}>
+                {`${tr('Last time with the app closed')}: ${bgRun ? `${when(bgRun.at)} · ${tr(bgRun.outcome === 'measured' ? 'measured' : bgRun.outcome === 'no-reading' ? 'no reading' : 'band out of reach')}` : tr('Never')}`}
+              </PlainText>
+            )}
           </Card>
         )}
 
