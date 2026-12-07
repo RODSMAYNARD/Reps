@@ -2,11 +2,11 @@ import '../i18n/bandText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, ScrollView, View } from 'react-native';
-import { addReading, bleAvailable, createBandDriver, ensureBlePermissions, pickDay, shouldAutoMeasure, type BandDevice, type BloodPressureReading, type HealthBandDriver } from '../health/bands';
+import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, ScrollView, View } from 'react-native';
+import { addReading, bleAvailable, createBandDriver, ensureBlePermissions, normalizeAddress, pickDay, shouldAutoMeasure, type BandDevice, type BloodPressureReading, type HealthBandDriver } from '../health/bands';
 import { tr, locale } from '../lib/i18n';
 import { colors, radius } from '../lib/theme';
-import { PlainText, Text } from './Text';
+import { PlainText, Text, TextInput } from './Text';
 import { Btn, Header, Screen } from './ui';
 
 type Status = 'idle' | 'searching' | 'connecting' | 'connected';
@@ -40,6 +40,7 @@ export default function BandScreen() {
   const [busy, setBusy] = useState<'sync' | 'hr' | 'bp' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [needsSettings, setNeedsSettings] = useState(false);
+  const [address, setAddress] = useState('');
 
   const getDriver = useCallback((): HealthBandDriver | null => {
     if (driverRef.current) return driverRef.current;
@@ -66,7 +67,7 @@ export default function BandScreen() {
       return true;
     } catch {
       setStatus('idle');
-      setError("Couldn't connect. Make sure no other app is connected to the band and try again.");
+      setError("Couldn't connect. Wake the band, keep it close and try again.");
       return false;
     }
   }, [getDriver]);
@@ -83,7 +84,7 @@ export default function BandScreen() {
       setLast(next);
       await AsyncStorage.setItem(KEY_SYNC, JSON.stringify(next));
     } catch {
-      setError("Couldn't connect. Make sure no other app is connected to the band and try again.");
+      setError("Couldn't connect. Wake the band, keep it close and try again.");
     }
     busyRef.current = false; setBusy(null);
   }, []);
@@ -143,6 +144,16 @@ export default function BandScreen() {
     setStatus((s) => (s === 'searching' ? 'idle' : s));
   };
 
+  // Outro app segurando a pulseira: ela some da busca, mas o Android conecta pelo endereço.
+  const connectByAddress = async () => {
+    const id = normalizeAddress(address);
+    if (!id) return;
+    setError(null); setNeedsSettings(false);
+    if (!(await ensureBlePermissions())) { setError('Bluetooth permission is needed to find and connect to the band. Allow it in Settings.'); setNeedsSettings(true); return; }
+    const [a, b] = id.split(':').slice(-2);
+    if (await connect({ id, name: `H59_${a}${b}` })) { await sync(); await measureBp(); }
+  };
+
   const measure = async () => {
     const d = driverRef.current;
     if (!d || busyRef.current) return;
@@ -170,18 +181,14 @@ export default function BandScreen() {
   return (
     <Screen>
       <Header title={tr('Fitness band')} />
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }} keyboardShouldPersistTaps="handled">
         {!supported && (
           <Card tone="warn">
             <Text style={{ fontWeight: '700', color: colors.text }}>Needs the latest app version</Text>
             <Text style={{ color: colors.muted, marginTop: 4 }}>Bluetooth for the band only works in the full app (a development or store build), not in Expo Go or on the web.</Text>
           </Card>
         )}
-
-        <Card tone="warn">
-          <Text style={{ fontWeight: '700', color: colors.text }}>One app at a time</Text>
-          <Text style={{ color: colors.muted, marginTop: 4 }}>The band talks to only one app at a time. Close QWatch PRO, Gadgetbridge or any other app that uses it, and turn off their Bluetooth connection to the band, before connecting here.</Text>
-        </Card>
 
         {paired && (
           <Card>
@@ -262,6 +269,7 @@ export default function BandScreen() {
         {!paired && (
           <Card>
             <Text style={{ fontWeight: '700', color: colors.text, fontSize: 16 }}>Your band</Text>
+            <Text style={{ color: colors.muted, marginTop: 4 }}>You can keep other band apps, like QWatch PRO or Gadgetbridge, connected.</Text>
             <View style={{ marginTop: 12, gap: 8 }}>
               <Btn title={tr(status === 'searching' ? 'Searching…' : 'Search for band')} icon="bluetooth-outline" onPress={search} loading={status === 'searching'} disabled={!supported || status === 'searching' || status === 'connecting'} />
               {found.map((d) => (
@@ -269,6 +277,20 @@ export default function BandScreen() {
               ))}
               {searched && found.length === 0 && <Text style={{ color: colors.muted }}>No band found yet. Wake it up by tapping the screen and keep it close.</Text>}
               {status === 'searching' && <ActivityIndicator color={colors.primary} />}
+              {searched && found.length === 0 && Platform.OS === 'android' && (
+                <View style={{ gap: 8, marginTop: 8 }}>
+                  <Text style={{ color: colors.muted }}>A band that another app is using does not show up in the search. Connect by its address, shown in QWatch PRO (Device tab) or in Gadgetbridge.</Text>
+                  {/* campo e botão na mesma linha: o teclado não cobre o botão */}
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <TextInput
+                      value={address} onChangeText={setAddress} onSubmitEditing={connectByAddress} returnKeyType="go"
+                      placeholder="AA:BB:CC:DD:EE:FF" placeholderTextColor={colors.faint} autoCapitalize="characters" autoCorrect={false}
+                      style={{ flex: 1, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: 12, color: colors.text, fontSize: 16 }}
+                    />
+                    <Btn title={tr('Connect')} onPress={connectByAddress} loading={status === 'connecting'} disabled={!normalizeAddress(address) || status === 'connecting'} />
+                  </View>
+                </View>
+              )}
             </View>
           </Card>
         )}
@@ -282,6 +304,7 @@ export default function BandScreen() {
 
         <Text style={{ color: colors.faint, fontSize: 12, textAlign: 'center' }}>Not tested on every band model yet. Not a medical device.</Text>
       </ScrollView>
+      </KeyboardAvoidingView>
     </Screen>
   );
 }

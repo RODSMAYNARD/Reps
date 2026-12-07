@@ -2,7 +2,9 @@
  * Driver da pulseira QC (H59_9302). O gerenciador BLE (`react-native-ble-plx`) é INJETADO,
  * então tudo aqui roda em teste com um mock, sem Bluetooth real.
  *
- * A pulseira só fala com UM app por vez: QWatch PRO, Gadgetbridge ou outro precisam estar desconectados.
+ * No Android os apps do mesmo celular DIVIDEM a conexão: dá para conectar com QWatch PRO ou Gadgetbridge
+ * ligados (testado). Mas a pulseira conectada para de aparecer na busca; aí o primeiro pareamento é pelo
+ * endereço. Como todos recebem as notificações uns dos outros, filtramos por comando e tipo de medição.
  * Só enviamos comandos confirmados no log (hora, bateria, passos, histórico de FC, FC em tempo real).
  */
 import {
@@ -76,6 +78,12 @@ export class BandError extends Error {
 
 /** A pulseira anuncia como `H59_xxxx`. */
 export const isSupportedName = (name?: string | null) => !!name && /^H59_/i.test(name);
+
+/** Endereço Bluetooth digitado (com ou sem separadores) no formato do Android, ou null se não for um. */
+export function normalizeAddress(text: string): string | null {
+  const hex = text.trim().replace(/[\s:.-]/g, '').toUpperCase();
+  return /^[0-9A-F]{12}$/.test(hex) ? hex.match(/../g)!.join(':') : null;
+}
 
 interface Pending {
   opcode: number;
@@ -251,6 +259,7 @@ export class QcBandDriver implements HealthBandDriver {
     try {
       const frames = await this.request(cmdHeartRealtimeStart(), OP.HEART_REALTIME, (f) => {
         const p = parseHeartRealtime(f);
+        if (p.type !== REALTIME.HEART) return false; // outro app pode estar medindo a pressão
         return p.error !== 0 || p.bpm > 0;
       }, opts.timeoutMs ?? 40000);
       const last = parseHeartRealtime(frames[frames.length - 1]);

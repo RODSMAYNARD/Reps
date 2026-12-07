@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BandError, QcBandDriver, type BleCharacteristicLike, type BleDeviceLike, type BleManagerLike } from '../driver';
+import { BandError, QcBandDriver, normalizeAddress, type BleCharacteristicLike, type BleDeviceLike, type BleManagerLike } from '../driver';
 import { fromBase64, fromHex, toBase64, toHex, QC_NOTIFY_UUID, QC_SERVICE_UUID, QC_WRITE_UUID } from '../protocol';
 import { fixtureFrames } from './helpers';
 
@@ -85,6 +85,15 @@ test('FC em tempo real: ignora zeros e devolve 75 bpm', async () => {
   const { band, driver } = setup();
   band.responder = (hex) => (hex.startsWith('69')
     ? ['6901000000000000000000000000006a', '69010000000005030000000000000072', '6901004b0000140300000000000000cc']
+    : reply('', band)(hex));
+  await driver.connect('FAKE-ID');
+  assert.equal(await driver.measureHeartRate({ timeoutMs: 500 }), 75);
+});
+
+test('FC em tempo real: ignora a medição de pressão pedida por outro app', async () => {
+  const { band, driver } = setup();
+  band.responder = (hex) => (hex.startsWith('69')
+    ? ['6905004b6c4417030000000000000083', '6901004b0000140300000000000000cc']
     : reply('', band)(hex));
   await driver.connect('FAKE-ID');
   assert.equal(await driver.measureHeartRate({ timeoutMs: 500 }), 75);
@@ -182,4 +191,12 @@ test('busca: só lista H59_, sem repetir', async () => {
   scan()(null, mk('3', null));
   await done;
   assert.deepEqual(found, ['H59_9302']);
+});
+
+test('endereço digitado: aceita com ou sem separadores e recusa o resto', () => {
+  assert.equal(normalizeAddress(' aa:bb:cc:dd:ee:ff '), 'AA:BB:CC:DD:EE:FF');
+  assert.equal(normalizeAddress('AABBCCDDEEFF'), 'AA:BB:CC:DD:EE:FF');
+  assert.equal(normalizeAddress('aa-bb-cc-dd-ee-ff'), 'AA:BB:CC:DD:EE:FF');
+  assert.equal(normalizeAddress('AA:BB:CC:DD:EE'), null);
+  assert.equal(normalizeAddress('GG:BB:CC:DD:EE:FF'), null);
 });

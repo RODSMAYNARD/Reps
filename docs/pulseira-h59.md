@@ -7,7 +7,7 @@ Data: 04/12/2026. Primeiro teste na pulseira de verdade em 07/12/2026 (ver "Pres
 - **Protocolo** (`src/health/bands/qc/protocol.ts`): monta e confere os pacotes de 16 bytes, UUIDs, e os 5 comandos confirmados (hora, bateria, passos, histórico de batimentos, medir batimentos). Os pacotes gerados são idênticos, byte a byte, aos do log.
 - **Leitura das respostas** (`parsers.ts`): bateria (68% = `03 44`), passos e distância por intervalo, batimentos (histórico e medição ao vivo, ex.: 75 bpm).
 - **Driver** (`driver.ts`): procura só pulseiras `H59_…`, conecta, liga as notificações, acerta o relógio, e usa uma fila (um comando por vez, com tempo limite). Usa a biblioteca Bluetooth injetada, por isso dá para testar sem Bluetooth. `bleClient.ts` liga isso à biblioteca real e pede as permissões do Android.
-- **Tela "Pulseira"** (só esta parte é do Reps: `src/components/BandScreen.tsx` + textos em `src/i18n/bandText.ts`; usa o módulo só pelo `index.ts`; rota `/health/band`, aberta em **Ajustes > Band**): cartão com nome, status, bateria, botões Sincronizar e Medir frequência cardíaca, resumo de passos/distância e aviso grande de que a pulseira só fala com **um app por vez** (QWatch PRO e Gadgetbridge precisam estar desconectados). Em português e inglês, com o tema do Reps. Não usa código do Gadgetbridge.
+- **Tela "Pulseira"** (só esta parte é do Reps: `src/components/BandScreen.tsx` + textos em `src/i18n/bandText.ts`; usa o módulo só pelo `index.ts`; rota `/health/band`, aberta em **Ajustes > Band**): cartão com nome, status, bateria, botões Sincronizar e Medir frequência cardíaca, resumo de passos/distância. Funciona junto com QWatch PRO e Gadgetbridge conectados (ver "Convivência com outros apps"). Em português e inglês, com o tema do Reps. Não usa código do Gadgetbridge.
 - **Configuração:** dependência `react-native-ble-plx` no `package.json`, plugin no `app.json` (com `BLUETOOTH_SCAN` e `BLUETOOTH_CONNECT`). Precisa de **build de desenvolvimento**; não roda no Expo Go nem na web (a tela avisa).
 
 ## O que foi testado
@@ -53,12 +53,20 @@ Decifrada a partir do tráfego Bluetooth do QWatch PRO (log HCI do Android, só 
 - Com o app fechado não mede: exigiria serviço nativo e build novo.
 
 ## Como testar no celular (Android)
-1. Feche o QWatch PRO e o Gadgetbridge e desligue a conexão deles com a pulseira.
+1. Não precisa fechar o QWatch PRO nem o Gadgetbridge. Se a busca não achar a pulseira, é porque um deles a está usando: use o campo de endereço (Android).
 2. Gere um build de desenvolvimento (precisa da sua autorização; não rodei nenhum) e abra o app.
 3. **Ajustes > Band > Search for band** (acorde a pulseira tocando na tela). Aceite as permissões de Bluetooth.
 4. Toque em **Connect**: deve aparecer "Connected" e a bateria (compare com o app original).
 5. **Sync**: compare passos/distância com o QWatch. **Measure heart rate**: mantenha a pulseira justa e espere até ~40 s.
-6. Se não conectar, é quase sempre outro app ainda conectado à pulseira.
+6. Se não conectar, acorde a pulseira, deixe por perto e confira o Bluetooth.
+
+## Convivência com outros apps (testado em 2026-12-07, Android)
+A afirmação inicial de que "a pulseira só fala com um app por vez" estava **errada**. No Android, os apps do mesmo celular dividem uma só conexão Bluetooth.
+- Com Gadgetbridge e QWatch PRO conectados, o Reps conectou (pela pulseira já pareada), sincronizou passos e mediu a pressão (122/77, 120/79).
+- **A busca não acha** uma pulseira que outro app está usando (conferido: busca de 12 s vazia). A `react-native-ble-plx` no Android só lista conexões feitas por ela mesma.
+- Saída para o primeiro pareamento: **conectar pelo endereço** (aparece no cartão da busca quando nada é encontrado; endereço visível no QWatch PRO, aba Dispositivo, ou no Gadgetbridge). Testado: conectou, sincronizou e mediu (123/76).
+- Como todos recebem as respostas uns dos outros, o driver filtra por comando e, nas medições, por tipo. Se dois apps pedirem os **mesmos passos ou a mesma medição ao mesmo tempo**, as respostas podem se misturar (não observado).
+- iOS: não testado; o campo de endereço não aparece (o iOS não usa endereço).
 
 ## Como copiar para outro app (ProteinWay)
 1. Copie a pasta `src/health/bands/` inteira (inclui testes e a fixture) para o mesmo caminho no outro app. Ela só depende de `react-native` e, opcionalmente, de `react-native-ble-plx`.

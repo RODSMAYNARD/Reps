@@ -9,7 +9,7 @@ import type { DaySteps } from './types';
 
 export type { Battery, BloodPressure, DaySteps, HeartRateSample, StepsInterval } from './types';
 export {
-  BandError, QcBandDriver, isSupportedName,
+  BandError, QcBandDriver, isSupportedName, normalizeAddress,
   type BandDevice, type BleManagerLike, type HealthBandDriver, type QcDriverOptions,
 } from './qc/driver';
 export { bleAvailable, createBleManager, ensureBlePermissions } from './qc/bleClient';
