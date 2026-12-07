@@ -20,7 +20,22 @@ grep -q "flatMap(assets => assets.map(asset => ({ asset })))" "$F" || { echo "ea
 OUT="$(eas deploy --prod --non-interactive 2>&1)"
 ID="$(printf '%s' "$OUT" | grep -o 'rodsappz4u-reps--[a-z0-9]*\.expo\.app' | head -1 | sed 's/rodsappz4u-reps--//; s/\.expo\.app//')"
 [ -n "$ID" ] || { printf '%s\n' "$OUT" | tail -20; echo "Não achei o id da publicação"; exit 1; }
-eas deploy:alias --alias web --id "$ID" --non-interactive > /dev/null
 
-code="$(curl -s -o /dev/null -w '%{http_code}' https://rodsappz4u-reps--web.expo.app/)"
-echo "Publicado: $ID -> https://rodsappz4u-reps--web.expo.app (HTTP $code)"
+# A troca do alias às vezes não pega (2026-12-07, duas vezes): só é "publicado" quando o endereço entrega o pacote novo.
+URL=https://rodsappz4u-reps--web.expo.app
+WANT="$(grep -o 'index-[a-f0-9]*\.js' dist/index.html | head -1)" || true
+[ -n "$WANT" ] || { echo "Não achei o nome do pacote em dist/index.html"; exit 1; }
+for try in 1 2 3; do
+  eas deploy:alias --alias web --id "$ID" --non-interactive > /dev/null
+  for _ in 1 2 3 4 5 6; do
+    LIVE="$(curl -s --compressed "$URL/" | grep -o 'index-[a-f0-9]*\.js' | head -1)" || true
+    if [ "$LIVE" = "$WANT" ]; then
+      echo "Publicado e conferido: $ID -> $URL"
+      exit 0
+    fi
+    sleep 10
+  done
+  echo "A versão nova ainda não está no ar (tentativa $try de 3)"
+done
+echo "FALHOU: $URL continua entregando ${LIVE:-nada}; esperado $WANT (publicação $ID)"
+exit 1
