@@ -1,6 +1,6 @@
 # Pulseira H59_9302 no Rod's Health (Reps, depois ProteinWay)
 
-Data: 04/12/2026. **Nada disto foi testado na pulseira de verdade.** Só testes automáticos com a pulseira "de mentira" (mock) e com quadros reais gravados no log do seu celular.
+Data: 04/12/2026. Primeiro teste na pulseira de verdade em 07/12/2026 (ver "Pressão arterial"). Medir só a frequência cardíaca e conferir passos contra o QWatch ainda não foi feito.
 
 ## O que ficou pronto
 - **Módulo portátil** `src/health/bands/` (sem nada do Reps): `index.ts` (API pública), `types.ts` (tipos normalizados `Battery`, `HeartRateSample`, `StepsInterval`, `DaySteps`) e `qc/` (protocolo, parsers, driver, ponte Bluetooth, testes). Um teste (`portable.test.ts`) falha se alguém importar algo de fora da pasta.
@@ -35,7 +35,7 @@ Decifrada a partir do tráfego Bluetooth do QWatch PRO (log HCI do Android, só 
 - O resultado só é aceito se plausível (sistólica 60-260, diastólica 30-160, sistólica > diastólica).
 - Testes: 6 novos (comandos byte a byte, quadros reais do log, ignora zeros e quadros de FC, valor implausível, timeout encerra a medição). Total: 28.
 - A tela Pulseira ganhou **Measure blood pressure** (≈30 s) e guarda a última medição só no aparelho. **Não** grava no Health Connect (isso exigiria a permissão de escrita de pressão e build novo).
-- **Ainda sem teste na pulseira real pelo Reps** (só pelo log). Não é um dispositivo médico.
+- **Testado na pulseira real pelo Reps em 07/12/2026** (build de desenvolvimento): busca, conexão, bateria 62%, 551 passos / 0,37 km e pressão **124/80** (FC 69). A comparação com o QWatch no mesmo momento ainda falta. Não é um dispositivo médico.
 
 ## Como testar no celular (Android)
 1. Feche o QWatch PRO e o Gadgetbridge e desligue a conexão deles com a pulseira.

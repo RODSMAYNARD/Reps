@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, ScrollView, View } from 'react-native';
 import { bleAvailable, createBandDriver, ensureBlePermissions, pickDay, type BandDevice, type BloodPressure, type HealthBandDriver } from '../health/bands';
-import { tr } from '../lib/i18n';
+import { tr, locale } from '../lib/i18n';
 import { colors, radius } from '../lib/theme';
 import { PlainText, Text } from './Text';
 import { Btn, Header, Screen } from './ui';
@@ -141,7 +141,7 @@ export default function BandScreen() {
     setPaired(null); setLast(null); setBattery(null); setHr(null); setBp(null); setStatus('idle');
   };
 
-  const km = last ? (last.distanceM / 1000).toFixed(2) : null;
+  const km = last ? (last.distanceM / 1000).toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null;
 
   return (
     <Screen>
