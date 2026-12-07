@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image, Pressable, ScrollView, StyleProp, View, ViewStyle } from 'react-native';
 import { Text } from './Text';
 import { THUMBS } from '../data/thumbs';
-import { catKey, catName } from '../lib/catalog';
+import { catKey, catName, thumbId } from '../lib/catalog';
 import { useStore } from '../lib/store';
 import { substitutesFor } from '../lib/substitutes';
 import { colors, radius } from '../lib/theme';
@@ -39,7 +39,7 @@ export function SwapPanel({ currentId, originalId, exclude, onPick, onInfo, onMo
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 12, gap: 10, alignItems: 'flex-start' }}>
         {cards.map((c) => {
           const on = c.id === currentId;
-          const src = c.catalogId ? THUMBS[c.catalogId] : undefined;
+          const src = c.catalogId ? THUMBS[thumbId(c.catalogId)] : undefined;
           return (
             <Pressable key={c.id} onPress={() => onPick(c.id)} testID={`swap-card-${c.catalogId ?? 'x'}`} style={{ width: SIZE, alignSelf: 'flex-start' }}>
               <View style={{ width: SIZE, height: SIZE, borderRadius: 14, backgroundColor: '#FFFFFF', borderWidth: 2.5, borderColor: on ? colors.primary : 'transparent', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>

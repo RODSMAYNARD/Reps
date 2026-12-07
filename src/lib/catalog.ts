@@ -3,9 +3,11 @@ import { getLang } from './i18n';
 import { Exercise, ExerciseKind } from './types';
 
 /** Catálogo de exercícios embutido no app (texto do dataset MIT hasaneyldrm/exercises-dataset, traduzido). */
-export type CatItem = { id: string; n: string; en: string; m: string; e: string; k: ExerciseKind; t: string; s: string[]; i: string[]; pt?: { n: string; i: string[] }; a?: string[] };
+export type CatItem = { id: string; n: string; en: string; m: string; e: string; k: ExerciseKind; t: string; s: string[]; i: string[]; pt?: { n: string; i: string[] }; a?: string[]; img?: string };
 export const CATALOG = raw as CatItem[];
 export const CAT_BY_ID = new Map(CATALOG.map((c) => [c.id, c]));
+/** Id da miniatura: exercício criado por nós (id `N…`) pode emprestar a imagem de outro (`img`). */
+export const thumbId = (id: string) => CAT_BY_ID.get(id)?.img ?? id;
 export const CAT_BY_EN = new Map(CATALOG.map((c) => [c.en.toLowerCase(), c]));
 export const catKey = (c: CatItem) => `cat:${c.id}`;
 

@@ -118,6 +118,10 @@ keys = ('id', 'n', 'en', 'm', 'e', 'k', 't', 's', 'i', 'pt')
 extra = json.load(open(os.path.join(ROOT, 'data', 'proposals', 'catalog-new-exercises.json'), encoding='utf-8'))
 new = [{k: x[k] for k in keys} for x in extra if x['id'] in NEW_IDS]
 assert len(new) == len(NEW_IDS)
+IMG = {'N006': '0464'}  # a prancha usa a miniatura da "prancha frontal com giro" (a foto é uma prancha simples)
+for x in new:
+    if x['id'] in IMG:
+        x['img'] = IMG[x['id']]
 for x in new:
     assert x['m'] in vocab['m'] and x['e'] in vocab['e'] and x['t'] in vocab['t'], (x['id'], x['m'], x['e'], x['t'])
     assert len(x['i']) == len(x['pt']['i']), x['id']
