@@ -36,7 +36,15 @@ Decifrada a partir do tráfego Bluetooth do QWatch PRO (log HCI do Android, só 
 - Testes: 6 novos (comandos byte a byte, quadros reais do log, ignora zeros e quadros de FC, valor implausível, timeout encerra a medição). Total: 28.
 - A tela Pulseira ganhou **Measure blood pressure** (≈30 s) e guarda a última medição só no aparelho. **Não** grava no Health Connect (isso exigiria a permissão de escrita de pressão e build novo).
 - **Testado na pulseira real pelo Reps em 07/12/2026** (build de desenvolvimento): busca, conexão, bateria 62%, 551 passos / 0,37 km e pressão **124/80** (FC 69). Comparação com o QWatch PRO ("Uma medida chave") ~5 min depois: **123/78**, FC 69 (diferença de 1/2 mmHg) e os mesmos **551 passos**. Não é um dispositivo médico.
-- O QWatch também mostra uma pressão **automática de hora em hora** guardada na pulseira (ex.: 129/84 às 08:00). O Reps ainda não lê esse histórico (comando não decifrado).
+- O QWatch também mostra uma pressão **automática de hora em hora** guardada na pulseira (ex.: 129/84 às 08:00). O Reps não lê esse histórico (ver a seção abaixo).
+
+## Pressão "automática de hora em hora" do QWatch (investigado em 07/12/2026)
+**Não implementado, de propósito.** No tráfego capturado, a pulseira envia só **um número por hora**, e o QWatch mostra um par (sistólica/diastólica). Os pares exibidos não aparecem em nenhuma resposta da pulseira, então tudo indica (inferência) que o app os calcula.
+- Pedido: `0d 00…`. Resposta: `0d 00 AA MM DD <intervalo em min> <mapa de 24 bits das horas, little-endian>`, depois `0d 01 <um valor por hora>`, e `0d ff` quando não há mais.
+- Exemplos reais: 06/12 20h = `0x43` (67), QWatch mostra 124/89; 06/12 21h = `0x4e` (78), QWatch mostra 128/85. O 67 é igual à frequência cardíaca das 20:00; o 78 não bate com a das 21:00 (71), então o significado exato do número não está confirmado.
+- Depois de ler, o QWatch envia `0e 00…`, e a resposta seguinte vem vazia (`0d ff`): parece apagar o que foi lido. **O Reps não deve enviar `0e`.**
+- Ajuste do intervalo: `0c 01` lê (`0c 01 01 00 00 17 3b 3c` = ligado, 00:00 a 23:59, a cada 60 min).
+- A medição manual (`69 05`) é diferente: o par vem da própria pulseira.
 
 ## Como testar no celular (Android)
 1. Feche o QWatch PRO e o Gadgetbridge e desligue a conexão deles com a pulseira.
