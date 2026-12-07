@@ -29,9 +29,9 @@ Checagem de tipos feita só nos 3 arquivos puros (sem erros). **Não rodei** `ts
 
 ## Pressão arterial (2026-12-06)
 Decifrada a partir do tráfego Bluetooth do QWatch PRO (log HCI do Android, só leitura), com duas medições anotadas: **108/68** e **109/74**.
-- Iniciar:  (comando , tipo ). O byte  foi igual nas duas medições; **não sei o que significa** (talvez um parâmetro do usuário, como a idade). Fica como argumento de .
-- Resposta: . Zeros enquanto mede; em ~25 s aparecem o valor e a FC (por exemplo  = FC 75, 108/68). Os 2 bytes variáveis não foram interpretados.
-- Encerrar: , enviado ao fim (sem esperar resposta), como o QWatch faz.
+- Iniciar: `69 05 25 00…` (comando `0x69`, tipo `05`). O byte `0x25` foi igual nas duas medições; **não sei o que significa** (talvez um parâmetro do usuário, como a idade). Fica como argumento de `cmdBloodPressureStart(param = 0x25)`.
+- Resposta: `69 05 <erro> <FC> <sistólica> <diastólica> <2 bytes que variam> 00…`. Zeros enquanto mede; em ~25 s aparecem o valor e a FC (por exemplo `69 05 00 4b 6c 44…` = FC 75, 108/68). Os 2 bytes variáveis não foram interpretados.
+- Encerrar: `6a 05 00…`, enviado ao fim (sem esperar resposta), como o QWatch faz.
 - O resultado só é aceito se plausível (sistólica 60-260, diastólica 30-160, sistólica > diastólica).
 - Testes: 6 novos (comandos byte a byte, quadros reais do log, ignora zeros e quadros de FC, valor implausível, timeout encerra a medição). Total: 28.
 - A tela Pulseira ganhou **Measure blood pressure** (≈30 s) e guarda a última medição só no aparelho. **Não** grava no Health Connect (isso exigiria a permissão de escrita de pressão e build novo).
