@@ -46,6 +46,12 @@ Decifrada a partir do tráfego Bluetooth do QWatch PRO (log HCI do Android, só 
 - Ajuste do intervalo: `0c 01` lê (`0c 01 01 00 00 17 3b 3c` = ligado, 00:00 a 23:59, a cada 60 min).
 - A medição manual (`69 05`) é diferente: o par vem da própria pulseira.
 
+## Medição automática ao abrir a tela (07/12/2026)
+- Com a pulseira já pareada, abrir a tela Pulseira reconecta, sincroniza os passos e mede a pressão sozinho (no máximo a cada 10 minutos). Sair da tela solta a pulseira.
+- Histórico das medições (até 100, a tela mostra 10) guardado só no aparelho (`reps:band:bp-history`). Regras em `src/health/bands/history.ts` (portátil, com testes).
+- Conferido no celular: sem nenhum toque, 124/76 (71 bpm) e 570 passos. O intervalo de 10 minutos foi conferido só por teste automático.
+- Com o app fechado não mede: exigiria serviço nativo e build novo.
+
 ## Como testar no celular (Android)
 1. Feche o QWatch PRO e o Gadgetbridge e desligue a conexão deles com a pulseira.
 2. Gere um build de desenvolvimento (precisa da sua autorização; não rodei nenhum) e abra o app.

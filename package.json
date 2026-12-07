@@ -64,7 +64,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "test:bands": "node --import ./src/health/bands/qc/__tests__/register.mjs --test src/health/bands/qc/__tests__/protocol.test.ts src/health/bands/qc/__tests__/parsers.test.ts src/health/bands/qc/__tests__/driver.test.ts src/health/bands/qc/__tests__/portable.test.ts"
+    "test:bands": "node --import ./src/health/bands/qc/__tests__/register.mjs --test src/health/bands/qc/__tests__/protocol.test.ts src/health/bands/qc/__tests__/parsers.test.ts src/health/bands/qc/__tests__/driver.test.ts src/health/bands/qc/__tests__/portable.test.ts src/health/bands/qc/__tests__/history.test.ts"
   },
   "private": true
 }

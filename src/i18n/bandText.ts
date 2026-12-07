@@ -39,5 +39,7 @@ Object.assign(PT, {
   'Resting heart rate': 'FC de repouso',
   'Oxygen saturation': 'Oxigenação',
   'Measure blood pressure': 'Medir pressão arterial',
+  'Blood pressure history': 'Histórico de pressão',
+  'Measured by itself when you open this screen, at most every 10 minutes.': 'Medida sozinha quando você abre esta tela, no máximo a cada 10 minutos.',
   'Measuring blood pressure… about 30 seconds. Stay still, with the band snug on your wrist and your arm at heart level.': 'Medindo a pressão arterial… cerca de 30 segundos. Fique parado, com a pulseira justa no pulso e o braço na altura do coração.',
 });
