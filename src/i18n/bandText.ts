@@ -38,4 +38,6 @@ Object.assign(PT, {
   'Last data': 'Último dado',
   'Resting heart rate': 'FC de repouso',
   'Oxygen saturation': 'Oxigenação',
+  'Measure blood pressure': 'Medir pressão arterial',
+  'Measuring blood pressure… about 30 seconds. Stay still, with the band snug on your wrist and your arm at heart level.': 'Medindo a pressão arterial… cerca de 30 segundos. Fique parado, com a pulseira justa no pulso e o braço na altura do coração.',
 });

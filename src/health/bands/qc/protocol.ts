@@ -24,7 +24,12 @@ export const OP = {
   HEART_HISTORY: 0x15,
   STEPS: 0x43,
   HEART_REALTIME: 0x69,
+  /** `6a <tipo>` encerra uma medição em tempo real (visto no log do app de referência com tipo 05). */
+  REALTIME_STOP: 0x6a,
 } as const;
+
+/** Tipos de medição em tempo real do comando 0x69. 0x01 = FC e 0x05 = pressão arterial (confirmados no log). */
+export const REALTIME = { HEART: 0x01, BLOOD_PRESSURE: 0x05 } as const;
 
 export function checksum(bytes: ArrayLike<number>, length = FRAME_LEN - 1): number {
   let sum = 0;
@@ -127,6 +132,16 @@ export function cmdHeartHistory(dayStartUnix: number): Uint8Array {
   const t = Math.floor(dayStartUnix) >>> 0;
   return buildFrame(OP.HEART_HISTORY, [t & 0xff, (t >>> 8) & 0xff, (t >>> 16) & 0xff, (t >>> 24) & 0xff]);
 }
+
+/**
+ * `69 05 25 00…` inicia a medição de pressão arterial (igual ao log do app de referência).
+ * O byte `0x25` (37) foi enviado nas duas medições; não sei o que significa (talvez um parâmetro do usuário, como a idade),
+ * por isso ele é um argumento com o valor do log como padrão.
+ */
+export const cmdBloodPressureStart = (param = 0x25): Uint8Array => buildFrame(OP.HEART_REALTIME, [REALTIME.BLOOD_PRESSURE, param]);
+
+/** `6a <tipo> 00…` encerra a medição em tempo real (o app de referência envia `6a 05` ao fim da pressão). */
+export const cmdRealtimeStop = (type: number): Uint8Array => buildFrame(OP.REALTIME_STOP, [type]);
 
 /** `69 01 00…` inicia a medição de frequência cardíaca em tempo real. Igual ao log. */
 export const cmdHeartRealtimeStart = (): Uint8Array => buildFrame(OP.HEART_REALTIME, [0x01]);

@@ -16,6 +16,16 @@ export interface HeartRateSample {
   bpm: number;
 }
 
+/** Pressão arterial medida pela pulseira (estimativa de pulso; não é um aparelho médico). */
+export interface BloodPressure {
+  /** mmHg */
+  systolic: number;
+  /** mmHg */
+  diastolic: number;
+  /** bpm medido junto, quando a pulseira informa */
+  heartRate: number | null;
+}
+
 export interface StepsInterval {
   /** AAAA-MM-DD (data informada pela pulseira) */
   date: string;

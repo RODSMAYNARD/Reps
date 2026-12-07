@@ -7,7 +7,7 @@ import { createBleManager } from './qc/bleClient';
 import { QcBandDriver, type HealthBandDriver } from './qc/driver';
 import type { DaySteps } from './types';
 
-export type { Battery, DaySteps, HeartRateSample, StepsInterval } from './types';
+export type { Battery, BloodPressure, DaySteps, HeartRateSample, StepsInterval } from './types';
 export {
   BandError, QcBandDriver, isSupportedName,
   type BandDevice, type BleManagerLike, type HealthBandDriver, type QcDriverOptions,

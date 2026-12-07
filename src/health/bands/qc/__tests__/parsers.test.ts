@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  buildHeartSamples, parseBattery, parseHeartHistory, parseHeartRealtime, parseSteps, summarizeSteps,
+  buildHeartSamples, isPlausibleBloodPressure, parseBattery, parseBloodPressure, parseHeartHistory, parseHeartRealtime, parseSteps, summarizeSteps,
   type HeartHistoryFrame, type StepsFrame,
 } from '../parsers';
 import { fromHex } from '../protocol';
@@ -75,4 +75,20 @@ test('histórico de FC: sintético (pacote 1 com timestamp + 9 valores)', () => 
   assert.deepEqual(buildHeartSamples(frames), [
     { time: 1000, bpm: 60 }, { time: 1000 + 8 * 300, bpm: 61 }, { time: 1000 + 9 * 300, bpm: 70 }, { time: 1000 + 21 * 300, bpm: 71 },
   ]);
+});
+
+test('pressão arterial: quadros reais do log (108/68 e 109/74 no app de referência)', () => {
+  assert.deepEqual(parseBloodPressure(fromHex('6905004b6c4417030000000000000083')), { error: 0, heartRate: 75, systolic: 108, diastolic: 68 });
+  assert.deepEqual(parseBloodPressure(fromHex('6905004a6d4a1f030000000000000091')), { error: 0, heartRate: 74, systolic: 109, diastolic: 74 });
+  const medindo = parseBloodPressure(fromHex('6905000000000000000000000000006e'));
+  assert.equal(medindo.systolic, 0);
+  assert.equal(medindo.diastolic, 0);
+  assert.throws(() => parseBloodPressure(fromHex('6901000000000000000000000000006a')), /pressão/);
+});
+
+test('pressão arterial: só aceita valores plausíveis', () => {
+  assert.equal(isPlausibleBloodPressure(108, 68), true);
+  assert.equal(isPlausibleBloodPressure(0, 0), false);
+  assert.equal(isPlausibleBloodPressure(68, 108), false, 'sistólica menor que a diastólica');
+  assert.equal(isPlausibleBloodPressure(300, 90), false);
 });

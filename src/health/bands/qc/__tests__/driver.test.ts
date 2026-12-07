@@ -97,6 +97,34 @@ test('FC em tempo real: sem resposta devolve null (timeout)', async () => {
   assert.equal(await driver.measureHeartRate({ timeoutMs: 50 }), null);
 });
 
+test('pressão arterial: ignora zeros, devolve 108/68 e encerra a medição com 6a 05', async () => {
+  const { band, driver } = setup();
+  band.responder = (hex) => (hex.startsWith('6a') ? [] : hex.startsWith('69')
+    ? ['6905000000000000000000000000006e', '6905004b6c4417030000000000000083']
+    : reply('', band)(hex));
+  await driver.connect('FAKE-ID');
+  assert.deepEqual(await driver.measureBloodPressure({ timeoutMs: 500 }), { systolic: 108, diastolic: 68, heartRate: 75 });
+  assert.ok(band.written.includes('69052500000000000000000000000093'), 'enviou o início igual ao log');
+  assert.ok(band.written.includes('6a05000000000000000000000000006f'), 'enviou o encerramento');
+});
+
+test('pressão arterial: sem resposta devolve null e ainda encerra a medição', async () => {
+  const { band, driver } = setup();
+  band.responder = (hex) => (hex.startsWith('6a') ? [] : hex.startsWith('69') ? [] : reply('', band)(hex));
+  await driver.connect('FAKE-ID');
+  assert.equal(await driver.measureBloodPressure({ timeoutMs: 50 }), null);
+  assert.ok(band.written.includes('6a05000000000000000000000000006f'));
+});
+
+test('pressão arterial: ignora quadro de FC (tipo 01) e valor implausível vira null', async () => {
+  const { band, driver } = setup();
+  band.responder = (hex) => (hex.startsWith('6a') ? [] : hex.startsWith('69')
+    ? ['6901004b0000140300000000000000cc', '6905004a2d4a1f030000000000000051']
+    : reply('', band)(hex));
+  await driver.connect('FAKE-ID');
+  assert.equal(await driver.measureBloodPressure({ timeoutMs: 500 }), null);
+});
+
 test('timeout de comando vira BandError e a fila segue funcionando', async () => {
   const { band, driver } = setup(40);
   band.responder = (hex) => (hex.startsWith('03') ? [] : reply('', band)(hex));

@@ -6,12 +6,12 @@
  * Só enviamos comandos confirmados no log (hora, bateria, passos, histórico de FC, FC em tempo real).
  */
 import {
-  buildHeartSamples, parseBattery, parseHeartHistory, parseHeartRealtime, parseSteps, summarizeSteps,
+  buildHeartSamples, isPlausibleBloodPressure, parseBattery, parseBloodPressure, parseHeartHistory, parseHeartRealtime, parseSteps, summarizeSteps,
   type HeartHistoryFrame, type StepsFrame,
 } from './parsers';
-import type { Battery, DaySteps, HeartRateSample } from '../types';
+import type { Battery, BloodPressure, DaySteps, HeartRateSample } from '../types';
 import {
-  cmdBattery, cmdHeartHistory, cmdHeartRealtimeStart, cmdSetTime, cmdSteps, fromBase64, isValidFrame, toBase64, OP,
+  cmdBattery, cmdBloodPressureStart, cmdHeartHistory, cmdHeartRealtimeStart, cmdRealtimeStop, cmdSetTime, cmdSteps, fromBase64, isValidFrame, toBase64, OP, REALTIME,
   QC_BIG_NOTIFY_UUID, QC_BIG_SERVICE_UUID, QC_NOTIFY_UUID, QC_SERVICE_UUID, QC_WRITE_UUID,
 } from './protocol';
 
@@ -59,6 +59,8 @@ export interface HealthBandDriver {
   heartHistory(dayStartUnix: number): Promise<HeartRateSample[]>;
   /** Mede agora. Devolve bpm, ou null se não conseguiu a tempo (pulseira mal posicionada). */
   measureHeartRate(opts?: { timeoutMs?: number }): Promise<number | null>;
+  /** Mede a pressão arterial (leva ~25 s). Devolve null se não conseguiu a tempo ou se o valor não é plausível. */
+  measureBloodPressure(opts?: { timeoutMs?: number }): Promise<BloodPressure | null>;
   disconnect(): Promise<void>;
   onDisconnected(cb: () => void): () => void;
 }
@@ -257,6 +259,32 @@ export class QcBandDriver implements HealthBandDriver {
       if (e instanceof BandError && e.code === 'timeout') return null;
       throw e;
     }
+  }
+
+  async measureBloodPressure(opts: { timeoutMs?: number } = {}): Promise<BloodPressure | null> {
+    const isBp = (f: Uint8Array) => f[1] === REALTIME.BLOOD_PRESSURE;
+    try {
+      const frames = await this.request(cmdBloodPressureStart(), OP.HEART_REALTIME, (f) => {
+        if (!isBp(f)) return false; // quadro de outro tipo de medição: ignora
+        const p = parseBloodPressure(f);
+        return p.error !== 0 || (p.systolic > 0 && p.diastolic > 0);
+      }, opts.timeoutMs ?? 60000);
+      const last = parseBloodPressure(frames.filter(isBp).pop()!);
+      if (last.error !== 0 || !isPlausibleBloodPressure(last.systolic, last.diastolic)) return null;
+      return { systolic: last.systolic, diastolic: last.diastolic, heartRate: last.heartRate > 0 ? last.heartRate : null };
+    } catch (e) {
+      if (e instanceof BandError && e.code === 'timeout') return null;
+      throw e;
+    } finally {
+      await this.writeOnly(cmdRealtimeStop(REALTIME.BLOOD_PRESSURE)); // o app de referência encerra a medição ao fim
+    }
+  }
+
+  /** Escreve sem esperar resposta (comando de encerramento); erros são ignorados. */
+  private async writeOnly(frame: Uint8Array): Promise<void> {
+    try {
+      if (this.device && this.connected) await this.device.writeCharacteristicWithoutResponseForService(QC_SERVICE_UUID, QC_WRITE_UUID, toBase64(frame));
+    } catch { /* pulseira já desconectou: nada a encerrar */ }
   }
 
   // ---------- fila de comandos (um por vez) ----------

@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, ScrollView, View } from 'react-native';
-import { bleAvailable, createBandDriver, ensureBlePermissions, pickDay, type BandDevice, type HealthBandDriver } from '../health/bands';
+import { bleAvailable, createBandDriver, ensureBlePermissions, pickDay, type BandDevice, type BloodPressure, type HealthBandDriver } from '../health/bands';
 import { tr } from '../lib/i18n';
 import { colors, radius } from '../lib/theme';
 import { PlainText, Text } from './Text';
@@ -15,6 +15,7 @@ interface LastSync { at: number; steps: number; distanceM: number; battery: numb
 
 const KEY_PAIRED = 'reps:band:paired';
 const KEY_SYNC = 'reps:band:last';
+const KEY_BP = 'reps:band:bp';
 
 const todayIso = () => {
   const d = new Date();
@@ -31,7 +32,8 @@ export default function BandScreen() {
   const [battery, setBattery] = useState<number | null>(null);
   const [last, setLast] = useState<LastSync | null>(null);
   const [hr, setHr] = useState<number | null>(null);
-  const [busy, setBusy] = useState<'sync' | 'hr' | null>(null);
+  const [bp, setBp] = useState<(BloodPressure & { at: number }) | null>(null);
+  const [busy, setBusy] = useState<'sync' | 'hr' | 'bp' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [needsSettings, setNeedsSettings] = useState(false);
 
@@ -46,9 +48,10 @@ export default function BandScreen() {
 
   useEffect(() => {
     (async () => {
-      const [p, l] = await Promise.all([AsyncStorage.getItem(KEY_PAIRED), AsyncStorage.getItem(KEY_SYNC)]);
+      const [p, l, b] = await Promise.all([AsyncStorage.getItem(KEY_PAIRED), AsyncStorage.getItem(KEY_SYNC), AsyncStorage.getItem(KEY_BP)]);
       if (p) setPaired(JSON.parse(p));
       if (l) setLast(JSON.parse(l));
+      if (b) setBp(JSON.parse(b));
     })().catch(() => {});
     return () => { void driverRef.current?.disconnect(); };
   }, []);
@@ -115,10 +118,27 @@ export default function BandScreen() {
     setBusy(null);
   };
 
+  const measureBp = async () => {
+    const d = driverRef.current;
+    if (!d || busy) return;
+    setBusy('bp'); setError(null);
+    try {
+      const r = await d.measureBloodPressure();
+      if (r) {
+        const next = { ...r, at: Date.now() };
+        setBp(next);
+        await AsyncStorage.setItem(KEY_BP, JSON.stringify(next));
+      } else setError("Couldn't get a reading. Check the fit and try again.");
+    } catch {
+      setError('The band disconnected.');
+    }
+    setBusy(null);
+  };
+
   const forget = async () => {
     await driverRef.current?.disconnect();
-    await AsyncStorage.multiRemove([KEY_PAIRED, KEY_SYNC]);
-    setPaired(null); setLast(null); setBattery(null); setHr(null); setStatus('idle');
+    await AsyncStorage.multiRemove([KEY_PAIRED, KEY_SYNC, KEY_BP]);
+    setPaired(null); setLast(null); setBattery(null); setHr(null); setBp(null); setStatus('idle');
   };
 
   const km = last ? (last.distanceM / 1000).toFixed(2) : null;
@@ -169,6 +189,14 @@ export default function BandScreen() {
                   <View style={{ alignItems: 'center', paddingVertical: 4 }}>
                     <PlainText style={{ fontSize: 34, fontWeight: '800', color: colors.danger }}>{hr}</PlainText>
                     <Text style={{ color: colors.muted }}>bpm</Text>
+                  </View>
+                )}
+                <Btn title={tr('Measure blood pressure')} icon="pulse-outline" variant="secondary" onPress={measureBp} loading={busy === 'bp'} disabled={busy !== null} />
+                {busy === 'bp' && <Text style={{ color: colors.muted, textAlign: 'center' }}>Measuring blood pressure… about 30 seconds. Stay still, with the band snug on your wrist and your arm at heart level.</Text>}
+                {bp != null && (
+                  <View style={{ alignItems: 'center', paddingVertical: 4 }}>
+                    <PlainText style={{ fontSize: 34, fontWeight: '800', color: colors.text }}>{bp.systolic}/{bp.diastolic}</PlainText>
+                    <Text style={{ color: colors.muted }}>mmHg{bp.heartRate ? ` · ${bp.heartRate} bpm` : ''} · {new Date(bp.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text>
                   </View>
                 )}
                 <Btn title={tr('Disconnect')} variant="ghost" onPress={async () => { await driverRef.current?.disconnect(); setStatus('idle'); }} disabled={busy !== null} />

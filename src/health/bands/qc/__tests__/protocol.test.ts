@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  assertFrame, buildFrame, checksum, cmdBattery, cmdHeartHistory, cmdHeartRealtimeStart, cmdSetTime, cmdSteps,
+  assertFrame, buildFrame, checksum, cmdBattery, cmdBloodPressureStart, cmdHeartHistory, cmdHeartRealtimeStart, cmdRealtimeStop, cmdSetTime, cmdSteps,
   fromBase64, fromHex, isValidFrame, toBase64, toHex, QC_NOTIFY_UUID, QC_SERVICE_UUID, QC_WRITE_UUID,
 } from '../protocol';
 import { fixtureFrames } from './helpers';
@@ -44,4 +44,9 @@ test('hex e base64 ida e volta', () => {
   assert.deepEqual(fromBase64(toBase64(f)), f);
   assert.equal(toBase64(Uint8Array.from([1, 2, 3, 4])), 'AQIDBA==');
   assert.equal(toBase64(new TextEncoder().encode('Man')), 'TWFu');
+});
+
+test('comandos de pressão arterial iguais ao log do app de referência', () => {
+  assert.equal(toHex(cmdBloodPressureStart()), '69052500000000000000000000000093');
+  assert.equal(toHex(cmdRealtimeStop(0x05)), '6a05000000000000000000000000006f');
 });

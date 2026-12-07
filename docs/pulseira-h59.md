@@ -21,11 +21,21 @@ Checagem de tipos feita só nos 3 arquivos puros (sem erros). **Não rodei** `ts
 ## Pontos que precisam da sua decisão ou atenção
 1. **Diferença nos passos:** o README da pesquisa dizia que os passos do dia somavam 2.995. No log, o dia 03/12 soma **4.132 passos / 2.848 m** (16 pacotes) e 04/12 (parcial) chegou a 3.019. Os campos estão decodificados de forma consistente, mas confira na pulseira real contra o QWatch/Gadgetbridge antes de confiar no número.
 2. **Calorias** vêm num campo cuja escala não está confirmada (parece centésimos de kcal). Marquei como experimental e a tela **não mostra**.
-3. **Parar a medição de FC:** o log só mostra o comando de iniciar; o de parar não aparece, então **não envio** nenhum comando desconhecido. A pulseira deve encerrar sozinha; vale observar no teste.
+3. **Parar a medição de FC:** o log só mostra o comando de iniciar; o de parar não aparece, então **não envio** nenhum comando desconhecido para a FC. A pulseira deve encerrar sozinha; vale observar no teste. (Para a pressão arterial o log mostra o encerramento, `6a 05`, e ele é enviado; ver a seção abaixo.)
 4. **Lockfile:** adicionei `react-native-ble-plx` ao `package.json`, mas **não** atualizei o `package-lock.json`. Antes do build rode `npx expo install react-native-ble-plx` (ou `npm install`) e commite o lock.
 5. Sono, SpO2, estresse e VFC (serviço de dados grandes `de5bf728…`) **não** foram implementados: o formato ainda é inferido.
 6. Os dados lidos ainda não entram no módulo de saúde compartilhado (`rods-health`); a tela guarda só o último resumo no aparelho. Integrar exige mexer naquele repo (decisão sua).
 7. Para publicar na loja, ver a licença do protocolo QC (nota do README da pesquisa).
+
+## Pressão arterial (2026-12-06)
+Decifrada a partir do tráfego Bluetooth do QWatch PRO (log HCI do Android, só leitura), com duas medições anotadas: **108/68** e **109/74**.
+- Iniciar:  (comando , tipo ). O byte  foi igual nas duas medições; **não sei o que significa** (talvez um parâmetro do usuário, como a idade). Fica como argumento de .
+- Resposta: . Zeros enquanto mede; em ~25 s aparecem o valor e a FC (por exemplo  = FC 75, 108/68). Os 2 bytes variáveis não foram interpretados.
+- Encerrar: , enviado ao fim (sem esperar resposta), como o QWatch faz.
+- O resultado só é aceito se plausível (sistólica 60-260, diastólica 30-160, sistólica > diastólica).
+- Testes: 6 novos (comandos byte a byte, quadros reais do log, ignora zeros e quadros de FC, valor implausível, timeout encerra a medição). Total: 28.
+- A tela Pulseira ganhou **Measure blood pressure** (≈30 s) e guarda a última medição só no aparelho. **Não** grava no Health Connect (isso exigiria a permissão de escrita de pressão e build novo).
+- **Ainda sem teste na pulseira real pelo Reps** (só pelo log). Não é um dispositivo médico.
 
 ## Como testar no celular (Android)
 1. Feche o QWatch PRO e o Gadgetbridge e desligue a conexão deles com a pulseira.

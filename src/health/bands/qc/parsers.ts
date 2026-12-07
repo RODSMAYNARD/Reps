@@ -3,7 +3,7 @@
  * Tudo que for inferido está marcado `experimental` e NÃO deve ser mostrado ao usuário.
  */
 import type { Battery, DaySteps, HeartRateSample, StepsInterval } from '../types';
-import { assertFrame, fromBcd, OP } from './protocol';
+import { assertFrame, fromBcd, OP, REALTIME } from './protocol';
 
 export type { Battery, DaySteps, HeartRateSample, StepsInterval };
 
@@ -95,6 +95,23 @@ export function parseHeartRealtime(frame: ArrayLike<number>): HeartRealtime {
   const f = assertFrame(frame);
   if (f[0] !== OP.HEART_REALTIME) throw new Error('não é resposta de FC em tempo real');
   return { type: f[1], error: f[2], bpm: f[3] };
+}
+
+/**
+ * Resposta ao `69 05` (pressão arterial): `69 05 <erro> <FC> <sistólica> <diastólica> <2 bytes que variam> 00…`.
+ * Enquanto mede, sistólica e diastólica vêm 0. Confirmado com duas medições do app de referência (108/68 e 109/74).
+ */
+export interface BloodPressureRealtime { error: number; heartRate: number; systolic: number; diastolic: number }
+
+export function parseBloodPressure(frame: ArrayLike<number>): BloodPressureRealtime {
+  const f = assertFrame(frame);
+  if (f[0] !== OP.HEART_REALTIME || f[1] !== REALTIME.BLOOD_PRESSURE) throw new Error('não é resposta de pressão arterial');
+  return { error: f[2], heartRate: f[3], systolic: f[4], diastolic: f[5] };
+}
+
+/** Valor plausível (descarta lixo): sistólica 60-260, diastólica 30-160 e sistólica maior que a diastólica. */
+export function isPlausibleBloodPressure(systolic: number, diastolic: number): boolean {
+  return systolic >= 60 && systolic <= 260 && diastolic >= 30 && diastolic <= 160 && systolic > diastolic;
 }
 
 /**
