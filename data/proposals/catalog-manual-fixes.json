@@ -1,0 +1,391 @@
+{
+ "0139": {
+  "n": "Smith machine narrow underhand inverted row",
+  "pt_n": "Remada invertida supinada no Smith (pegada fechada)"
+ },
+ "0224": {
+  "pt_n": "Rosca de punho por trás do corpo na polia",
+  "i": [
+   "Stand with your back to a low pulley, holding the handle behind you with your arm extended.",
+   "Face your palm backward and keep your arm close to your side.",
+   "Curl your wrist to bring the handle up, without bending your elbow.",
+   "Hold briefly, then lower with control.",
+   "Finish your repetitions and switch sides if working one arm."
+  ],
+  "pt_i": [
+   "Fique de costas para a polia baixa, segurando o pegador atrás do corpo com o braço estendido.",
+   "Mantenha a palma voltada para trás e o braço junto ao corpo.",
+   "Flexione o punho para subir o pegador, sem dobrar o cotovelo.",
+   "Segure por um instante e desça com controle.",
+   "Termine as repetições e troque de lado se estiver usando um braço só."
+  ]
+ },
+ "0305": {
+  "n": "Dumbbell incline shrug v. 2",
+  "pt_n": "Encolhimento no banco inclinado com halteres"
+ },
+ "0316": {
+  "pt_n": "Crucifixo inclinado com halteres v. 2"
+ },
+ "0397": {
+  "t": "Forearms"
+ },
+ "0415": {
+  "n": "Dumbbell standing alternate front raise",
+  "pt_n": "Elevação frontal alternada em pé com halteres",
+  "i": [
+   "Stand with your feet shoulder-width apart, holding a dumbbell in each hand in front of your thighs.",
+   "Keep your torso upright and your core braced.",
+   "Raise one dumbbell straight in front of you until your arm is about parallel to the floor.",
+   "Pause briefly, then lower it with control.",
+   "Repeat with the other arm and keep alternating."
+  ],
+  "pt_i": [
+   "Fique em pé com os pés na largura dos ombros, segurando um halter em cada mão à frente das coxas.",
+   "Mantenha o tronco ereto e o abdômen contraído.",
+   "Eleve um halter à frente até o braço ficar aproximadamente paralelo ao chão.",
+   "Faça uma breve pausa e desça com controle.",
+   "Repita com o outro braço e continue alternando."
+  ]
+ },
+ "0432": {
+  "t": "Hamstrings"
+ },
+ "0434": {
+  "t": "Hamstrings"
+ },
+ "0459": {
+  "i": [
+   "Lie face down on a flat bench with your hips at the edge and hold the bench with your hands.",
+   "Extend your legs behind you, level with your body.",
+   "Brace your glutes and kick your legs up and down alternately in small, quick movements.",
+   "Keep your hips on the bench and avoid arching your lower back too much.",
+   "Continue for the desired number of repetitions."
+  ],
+  "pt_i": [
+   "Deite de bruços em um banco reto com o quadril na borda e segure o banco com as mãos.",
+   "Estenda as pernas para trás, na altura do corpo.",
+   "Contraia os glúteos e bata as pernas alternadamente, em movimentos curtos e rápidos.",
+   "Mantenha o quadril no banco e evite arquear demais a lombar.",
+   "Continue pelo número de repetições desejado."
+  ]
+ },
+ "0574": {
+  "n": "Landmine bent-over row",
+  "pt_n": "Remada curvada no landmine",
+  "e": "Barbell",
+  "i": [
+   "Anchor one end of the barbell and straddle it near the loaded end.",
+   "Bend your knees slightly and hinge at the hips with a flat back.",
+   "Grip the bar just below the plates with your arms extended.",
+   "Pull toward your torso, driving your elbows back and squeezing your shoulder blades.",
+   "Lower with control and repeat."
+  ],
+  "pt_i": [
+   "Prenda uma ponta da barra e posicione-se com ela entre as pernas, perto da anilha.",
+   "Flexione levemente os joelhos e incline o tronco pelo quadril, com as costas retas.",
+   "Segure a barra logo abaixo das anilhas, com os braços estendidos.",
+   "Puxe em direção ao tronco, levando os cotovelos para trás e juntando as escápulas.",
+   "Desça com controle e repita."
+  ]
+ },
+ "0589": {
+  "n": "Landmine one-arm bent-over row",
+  "pt_n": "Remada curvada unilateral no landmine",
+  "e": "Barbell"
+ },
+ "0628": {
+  "pt_n": "Monster walk"
+ },
+ "0642": {
+  "t": "Pectorals"
+ },
+ "0660": {
+  "pt_n": "Flexão de braço com pegada fechada sobre o halter"
+ },
+ "0815": {
+  "i": [
+   "Sit on the floor with your knees bent and your hands behind your hips, fingers pointing toward your body.",
+   "Press into your hands and feet to lift your hips off the floor.",
+   "Bend your elbows back to lower your body without resting your hips.",
+   "Extend your arms to come back up.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt_i": [
+   "Sente no chão com os joelhos flexionados e as mãos atrás do quadril, com os dedos apontando para o corpo.",
+   "Apoie-se nas mãos e nos pés para tirar o quadril do chão.",
+   "Flexione os cotovelos para trás, descendo o corpo sem apoiar o quadril.",
+   "Estenda os braços para subir.",
+   "Repita pelo número de repetições desejado."
+  ]
+ },
+ "0834": {
+  "pt_n": "Elevação frontal com anilha",
+  "i": [
+   "Stand with your feet shoulder-width apart, holding a weight plate with both hands in front of your thighs.",
+   "With your arms nearly straight, raise the plate in front of you to shoulder height.",
+   "Pause briefly without leaning back.",
+   "Lower the plate with control.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt_i": [
+   "Fique em pé com os pés na largura dos ombros, segurando uma anilha com as duas mãos à frente das coxas.",
+   "Com os braços quase estendidos, eleve a anilha à frente até a altura dos ombros.",
+   "Faça uma breve pausa sem inclinar o tronco para trás.",
+   "Desça a anilha com controle.",
+   "Repita pelo número de repetições desejado."
+  ]
+ },
+ "0853": {
+  "pt_n": "Rosca em pé com anilha",
+  "i": [
+   "Stand with your feet shoulder-width apart, holding a weight plate by its sides with both hands.",
+   "Keep your elbows close to your torso.",
+   "Curl the plate up toward your chest.",
+   "Squeeze your biceps briefly, then lower with control.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt_i": [
+   "Fique em pé com os pés na largura dos ombros, segurando uma anilha pelas laterais com as duas mãos.",
+   "Mantenha os cotovelos junto ao tronco.",
+   "Flexione os braços, subindo a anilha em direção ao peito.",
+   "Contraia o bíceps por um instante e desça com controle.",
+   "Repita pelo número de repetições desejado."
+  ]
+ },
+ "0858": {
+  "pt_n": "Corrida suspensa na barra",
+  "i": [
+   "Hang from a pull-up bar with an overhand grip and your arms extended.",
+   "Brace your abs to keep your body from swinging.",
+   "Raise one knee toward your chest.",
+   "As you lower it, raise the other knee, as if running in the air.",
+   "Keep alternating for the desired time or number of repetitions."
+  ],
+  "pt_i": [
+   "Pendure-se em uma barra fixa com pegada pronada e os braços estendidos.",
+   "Contraia o abdômen para o corpo não balançar.",
+   "Eleve um joelho em direção ao peito.",
+   "Enquanto desce esse joelho, eleve o outro, como se corresse no ar.",
+   "Continue alternando pelo tempo ou número de repetições desejado."
+  ]
+ },
+ "1623": {
+  "t": "Pectorals"
+ },
+ "1743": {
+  "t": "Pectorals"
+ },
+ "1750": {
+  "i": [
+   "Lie on your back on the floor with your knees bent and feet flat.",
+   "Hold the medicine ball at your chest with both hands.",
+   "Push the ball straight up explosively, extending your arms and releasing it.",
+   "Catch it with soft elbows and bring it back to your chest.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt_i": [
+   "Deite de costas no chão com os joelhos flexionados e os pés apoiados.",
+   "Segure a medicine ball junto ao peito com as duas mãos.",
+   "Empurre a bola para cima com explosão, estendendo os braços e soltando-a.",
+   "Pegue a bola com os cotovelos levemente flexionados e traga-a de volta ao peito.",
+   "Repita pelo número de repetições desejado."
+  ]
+ },
+ "1766": {
+  "i": [
+   "Kneel on a mat with your ankles firmly anchored under a bench or held by a partner.",
+   "Keep your body straight from your knees to your head and your hands in front of your chest.",
+   "Slowly lower your torso toward the floor, resisting with your hamstrings.",
+   "Catch yourself with your hands when you can no longer control the descent.",
+   "Push off lightly and pull yourself back up with your hamstrings.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt_i": [
+   "Ajoelhe em um colchonete com os tornozelos bem presos sob um banco ou segurados por um parceiro.",
+   "Mantenha o corpo reto dos joelhos à cabeça e as mãos à frente do peito.",
+   "Desça o tronco devagar em direção ao chão, resistindo com os posteriores de coxa.",
+   "Apoie as mãos quando não conseguir mais controlar a descida.",
+   "Dê um leve impulso com as mãos e puxe o corpo de volta com os posteriores.",
+   "Repita pelo número de repetições desejado."
+  ]
+ },
+ "1770": {
+  "i": [
+   "Sit on a bench with your legs apart and lean slightly forward.",
+   "Rest your working elbow against your inner thigh and grip behind one of your legs, near the knee.",
+   "Curl your arm, using the weight of the leg as resistance.",
+   "Squeeze your biceps briefly, then lower with control.",
+   "Finish your repetitions and switch arms."
+  ],
+  "pt_i": [
+   "Sente em um banco com as pernas afastadas e incline levemente o tronco à frente.",
+   "Apoie o cotovelo do braço que vai trabalhar na parte interna da coxa e segure por trás de uma das pernas, perto do joelho.",
+   "Flexione o braço, usando o peso da perna como resistência.",
+   "Contraia o bíceps por um instante e desça com controle.",
+   "Termine as repetições e troque de braço."
+  ]
+ },
+ "1772": {
+  "i": [
+   "Lie on your back on a flat bench with your legs extended.",
+   "Bend your elbows to about 90 degrees, with your upper arms supported beside your body.",
+   "Press your elbows into the bench to lift your upper back slightly off it.",
+   "Squeeze your shoulder blades together and hold briefly.",
+   "Lower with control and repeat."
+  ],
+  "pt_i": [
+   "Deite de costas em um banco reto com as pernas estendidas.",
+   "Flexione os cotovelos a cerca de 90 graus, com os braços apoiados ao lado do corpo.",
+   "Empurre os cotovelos contra o banco para tirar levemente a parte de cima das costas.",
+   "Junte as escápulas e segure por um instante.",
+   "Desça com controle e repita."
+  ]
+ },
+ "2142": {
+  "t": "Cardiovascular system"
+ },
+ "3156": {
+  "i": [
+   "Stand facing the wall bars, close to them, with your feet near the base.",
+   "Hold a bar at chest height with one hand.",
+   "Lean back until your arm is straight, keeping your body aligned.",
+   "Pull your chest toward the bar, driving your elbow back and squeezing your shoulder blade.",
+   "Lower with control, finish your repetitions and switch arms."
+  ],
+  "pt_i": [
+   "Fique de frente para o espaldar, bem perto, com os pés junto à base.",
+   "Segure uma barra na altura do peito com uma das mãos.",
+   "Incline o corpo para trás até o braço ficar estendido, mantendo o corpo alinhado.",
+   "Puxe o peito em direção à barra, levando o cotovelo para trás e contraindo a escápula.",
+   "Volte com controle, termine as repetições e troque de braço."
+  ]
+ },
+ "3158": {
+  "i": [
+   "Stand facing the wall bars, close to them, with your feet near the base.",
+   "Hold a bar at chest height with both hands close together.",
+   "Lean back until your arms are straight, keeping your body aligned.",
+   "Pull your chest toward the bar, driving your elbow back and squeezing your shoulder blade.",
+   "Lower with control and repeat."
+  ],
+  "pt_i": [
+   "Fique de frente para o espaldar, bem perto, com os pés junto à base.",
+   "Segure uma barra na altura do peito com as duas mãos próximas.",
+   "Incline o corpo para trás até os braços ficarem estendidos, mantendo o corpo alinhado.",
+   "Puxe o peito em direção à barra, levando o cotovelo para trás e contraindo a escápula.",
+   "Volte com controle e repita."
+  ]
+ },
+ "3162": {
+  "i": [
+   "Stand facing the wall bars, close to them, with your feet near the base.",
+   "Hold a bar at chest height with one hand.",
+   "Lean back until your arm is straight, keeping your body aligned.",
+   "Pull your chest toward the bar, driving your elbow back and squeezing your shoulder blade.",
+   "Lower with control, finish your repetitions and switch arms."
+  ],
+  "pt_i": [
+   "Fique de frente para o espaldar, bem perto, com os pés junto à base.",
+   "Segure uma barra na altura do peito com uma das mãos.",
+   "Incline o corpo para trás até o braço ficar estendido, mantendo o corpo alinhado.",
+   "Puxe o peito em direção à barra, levando o cotovelo para trás e contraindo a escápula.",
+   "Volte com controle, termine as repetições e troque de braço."
+  ]
+ },
+ "3200": {
+  "n": "Landmine bent-over row with V-bar",
+  "pt_n": "Remada curvada no landmine com triângulo",
+  "e": "Barbell"
+ },
+ "3221": {
+  "pt_n": "Elevação alternada de joelhos",
+  "i": [
+   "Stand tall with your elbows bent at your sides.",
+   "Lift one knee to about hip height.",
+   "Lower it with control and lift the other knee.",
+   "Keep a steady rhythm without leaning back.",
+   "Continue for the desired time or number of repetitions."
+  ],
+  "pt_i": [
+   "Fique em pé, ereto, com os cotovelos flexionados ao lado do corpo.",
+   "Eleve um joelho até aproximadamente a altura do quadril.",
+   "Desça com controle e eleve o outro joelho.",
+   "Mantenha um ritmo constante sem inclinar o tronco para trás.",
+   "Continue pelo tempo ou número de repetições desejado."
+  ]
+ },
+ "3287": {
+  "i": [
+   "Support yourself on the parallel bars with your arms straight and your body upright.",
+   "Brace your core and keep your shoulders away from your ears.",
+   "Bend your elbows to lower your body until your upper arms are about parallel to the floor.",
+   "Push back up until your arms are extended.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "pt_i": [
+   "Apoie-se nas barras paralelas com os braços estendidos e o corpo ereto.",
+   "Contraia o abdômen e mantenha os ombros longe das orelhas.",
+   "Flexione os cotovelos e desça até os braços ficarem aproximadamente paralelos ao chão.",
+   "Empurre de volta até estender os braços.",
+   "Repita pelo número de repetições desejado."
+  ]
+ },
+ "3292": {
+  "i": [
+   "Hang upside down from the rings with your arms straight and your body vertical.",
+   "Brace your core and glutes to keep your body aligned.",
+   "Without bending your elbows, move your shoulders to lift your body a few centimetres.",
+   "Lower with control to the starting position.",
+   "Advanced movement: learn it with supervision and a mat underneath."
+  ],
+  "pt_i": [
+   "Pendure-se de cabeça para baixo nas argolas, com os braços estendidos e o corpo na vertical.",
+   "Contraia o abdômen e os glúteos para manter o corpo alinhado.",
+   "Sem dobrar os cotovelos, mova os ombros para elevar o corpo alguns centímetros.",
+   "Volte com controle à posição inicial.",
+   "Movimento avançado: aprenda com supervisão e um colchão embaixo."
+  ]
+ },
+ "3296": {
+  "t": "Lats"
+ },
+ "3299": {
+  "t": "Deltoids"
+ },
+ "3300": {
+  "t": "Deltoids"
+ },
+ "3301": {
+  "t": "Deltoids"
+ },
+ "3302": {
+  "t": "Deltoids"
+ },
+ "3314": {
+  "t": "Deltoids"
+ },
+ "3315": {
+  "t": "Deltoids"
+ },
+ "3637": {
+  "pt_n": "Corrida no lugar com joelhos altos",
+  "i": [
+   "Stand tall with your elbows bent at your sides.",
+   "Run in place, driving one knee up to hip height at a time.",
+   "Swing the opposite arm with each step.",
+   "Land softly on the balls of your feet.",
+   "Continue for the desired time."
+  ],
+  "pt_i": [
+   "Fique em pé, ereto, com os cotovelos flexionados ao lado do corpo.",
+   "Corra no lugar, elevando um joelho de cada vez até a altura do quadril.",
+   "Balance o braço oposto a cada passada.",
+   "Aterrisse de leve na ponta dos pés.",
+   "Continue pelo tempo desejado."
+  ]
+ },
+ "3639": {
+  "t": "Abs"
+ }
+}

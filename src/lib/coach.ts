@@ -711,8 +711,8 @@ export function resolveName(all: Exercise[], name: string): Exercise | undefined
   const qt = nameTokens(name);
   let best: Exercise | undefined, score = 0, bestLen = 0;
   for (const e of all) {
-    const en = e.catalogId ? (CAT_BY_ID.get(e.catalogId)?.en ?? '').toLowerCase() : '';
-    for (const k of [norm(e.name), en]) {
+    const c = e.catalogId ? CAT_BY_ID.get(e.catalogId) : undefined;
+    for (const k of [norm(e.name), (c?.en ?? '').toLowerCase(), ...(c?.a ?? []).map(norm)]) { // `a` = nomes populares ("face pull", "agachamento búlgaro")
       if (!k) continue;
       const s0 = k === q ? 100 : k.includes(q) ? 60 - Math.min(40, k.length - q.length) : q.includes(k) && k.length > 5 ? 30 : 0;
       const s = Math.max(s0, tokenScore(qt, nameTokens(k)));

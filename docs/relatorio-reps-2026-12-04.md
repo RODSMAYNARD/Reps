@@ -151,3 +151,21 @@ As 8 respostas ruins viraram aceitáveis ou boas, e nenhuma resposta que era boa
 - Gasto desta rodada ≈ US$ 7,5; total do dia ≈ US$ 51 estimados (ver `docs/api-usage-2026-12-04.md`). Parei de usar a API aqui: nada depois de 18:42.
 - **Onde está:** `scripts/ai/opus_judge_prep.py`, `opus_catalog_tiebreak.py`, `translate_steps.py`; saídas em `data/proposals/`. Nenhum arquivo do app nem o catálogo foi alterado nesta rodada.
 
+
+## Adendo 3 — conferência com as fotos e aplicação no app (07/12)
+
+**O que estava errado no relatório acima**
+- As 482 correções "de alta confiança" não tinham sido revisadas uma segunda vez e foram feitas lendo só o texto. Contra as fotos, parte delas contradizia o exercício (equipamento, posição, polia).
+- **Agachamento búlgaro, face pull e hip thrust com barra já existiam** no catálogo, com outros nomes (`0410`/`0099`, `0233`, `0058`). Dos 9 "novos", só 3 faltavam de verdade: bird dog, prancha e supino no chão com halteres.
+
+**O que foi feito**
+- Todas as mudanças propostas para 754 exercícios foram conferidas contra a foto (aceitar, rejeitar ou reescrever). `catalog.fixed.json` **não** foi usado direto.
+- No app: nome em inglês de 59 exercícios, nome em português de 101, grupo muscular de 54, equipamento de 17, músculo alvo de 89, secundários de 102 e passo a passo de 543. Três exercícios novos (sem miniatura nem GIF). Nove ganharam nomes populares para a busca e o Coach.
+- Coach (função `coach` v7): saiu a frase que dizia que esses exercícios não existiam. O prompt não foi testado de novo com a IA depois dessa troca (o crédito acabou).
+
+**Limites**
+- As fotos são miniaturas paradas e pequenas. Os textos reescritos (cerca de 240) não foram revisados por um profissional.
+- Ficaram sem certeza, e não foram mexidos: `0484`, `0672`, `3318`, `3533`, `3638`.
+- Os GIFs © Gym visual seguem só para teste.
+
+**Como reaplicar:** `data-src/catalog-patch.json` + `python scripts/apply-catalog-patch.py` (depois de `build-catalog.py` e `fix-catalog-pt.py`).

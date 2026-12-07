@@ -3,7 +3,7 @@ import { getLang } from './i18n';
 import { Exercise, ExerciseKind } from './types';
 
 /** Catálogo de exercícios embutido no app (texto do dataset MIT hasaneyldrm/exercises-dataset, traduzido). */
-export type CatItem = { id: string; n: string; en: string; m: string; e: string; k: ExerciseKind; t: string; s: string[]; i: string[]; pt?: { n: string; i: string[] } };
+export type CatItem = { id: string; n: string; en: string; m: string; e: string; k: ExerciseKind; t: string; s: string[]; i: string[]; pt?: { n: string; i: string[] }; a?: string[] };
 export const CATALOG = raw as CatItem[];
 export const CAT_BY_ID = new Map(CATALOG.map((c) => [c.id, c]));
 export const CAT_BY_EN = new Map(CATALOG.map((c) => [c.en.toLowerCase(), c]));
@@ -24,7 +24,7 @@ const keyOf = (e: Exercise) => {
   let k = keys.get(e);
   if (!k) {
     const c = e.catalogId ? CAT_BY_ID.get(e.catalogId) : undefined;
-    k = { sort: e.name.toLowerCase(), hay: norm(e.name + ' ' + (c ? `${c.n} ${c.pt?.n ?? ''}` : '')) };
+    k = { sort: e.name.toLowerCase(), hay: norm(e.name + ' ' + (c ? `${c.n} ${c.pt?.n ?? ''} ${c.a?.join(' ') ?? ''}` : '')) };
     keys.set(e, k);
   }
   return k;
